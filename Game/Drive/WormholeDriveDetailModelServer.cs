@@ -21,6 +21,7 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
     private DateTime _switchedAt;
     private bool _copying;
     private const string NoBackup = "No backup";
+    private const string AutoDetect = "Auto-detect";
 
     public WormholeDriveDetailModelServer()
     {
@@ -33,6 +34,7 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
             AlarmChoices.Add(one.Name);
         Alarm = _drive.Alarm;
         Destination = _drive.Destination is { Length: > 0 } picked ? picked : null; // (picked before, and still what it opens to)
+        CoolantChoices.Add(AutoDetect);
         foreach (Rules.CoolantKind kind in Enum.GetValues<Rules.CoolantKind>())
             CoolantChoices.Add(Rules.CoolantPlan.Name(kind));
         (GateRight, GateUp, GateAhead, GateTurn) = (_drive.GatePlace.Right, _drive.GatePlace.Up, _drive.GatePlace.Ahead, _drive.GatePlace.Turn);
@@ -55,8 +57,9 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
         {
             _drive.WatchedAt = Environment.TickCount64;
             Server.PanelView view = Server.PanelView.Of(_drive);
-            Status = view.Status;
-            DetailTitle = view.NeedsFor;
+            string power = _drive.PowerReading();
+            Status = power + "\n" + view.Status;
+            DetailTitle = string.IsNullOrEmpty(view.NeedsFor) ? power : power + "\n" + view.NeedsFor;
             (Detail1, Level1) = Line(view, 0);
             (Detail2, Level2) = Line(view, 1);
             (Detail3, Level3) = Line(view, 2);
@@ -104,7 +107,7 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
     private void ShowCoolant(Server.PanelView view)
     {
         PicksCoolant = view.Rules.NeedsCooling(view.IsStation) && Rules.CoolantPlan.Chosen(view.Rules.Cooling);
-        string? first = _drive.Coolant is { } kind ? Rules.CoolantPlan.Name(kind) : null;
+        string first = _drive.Coolant is { } kind ? Rules.CoolantPlan.Name(kind) : AutoDetect;
         if (Coolant != first) Coolant = first;
         // (The backup is whichever the first one isn't.)
         string other = Rules.CoolantPlan.Name(Rules.CoolantPlan.Other(_drive.Coolant ?? Rules.CoolantKind.Ice));
@@ -213,6 +216,9 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
             case nameof(AlarmPresses) when AlarmPresses != _alarmSeen:
                 _alarmSeen = AlarmPresses;
                 _drive.Order = DriveOrder.TryAlarm;
+                break;
+            case nameof(Coolant) when Coolant == AutoDetect:
+                _drive.Coolant = null;
                 break;
             case nameof(Coolant) when Rules.CoolantPlan.Named(Coolant) is { } kind:
                 _drive.Coolant = kind;

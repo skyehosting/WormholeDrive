@@ -144,6 +144,7 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
         if (_hasCharger)
             Session.MarkEntityForClose(_charger);
         _hasCharger = false;
+        _receivedKw = 0;
     }
 
     /// <summary>How much the drive asks the grid for, in kW. It takes less if there isn't that much spare.</summary>
@@ -153,16 +154,26 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
         if (!_hasCharger || kilowatts == _chargeKw)
             return;
         _chargeKw = kilowatts;
+        if (kilowatts == 0) _receivedKw = 0;
         _charger.Set(ResourceNode.CreateConsumer(Electricity, (FixedPoint)kilowatts, ChargePriority, ResourceFlowType.Adaptive));
     }
 
     /// <summary>How often its grid has told it what power it gets. While this stands still, so does the grid.</summary>
     public long Flows { get; private set; }
+    private double _receivedKw;
+
+    public string PowerReading()
+    {
+        var definition = _block.Definition as PowerableBlockDefinition;
+        double standby = definition?.ConsumedResource is { } resource ? (double)resource.Amount : 0;
+        return Rules.DriveMeter.Describe(Working, standby, _receivedKw);
+    }
 
     [SparseUpdate(ChargeEvery)]
     [GridUpdateOrder.ResourceDistributorUpdate.CollectResults]
     private static void Charge(WormholeDriveComponent drive, in ResourceFlow flow)
     {
+        drive._receivedKw = drive._chargeKw > 0 ? (double)flow.CurrentFlow : 0;
         drive.StoredKj += (double)ResourceUnit.FlowValueToFrameValue(flow.CurrentFlow) * ChargeEvery;
         drive.Flows++;
     }

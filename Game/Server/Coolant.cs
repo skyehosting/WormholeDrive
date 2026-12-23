@@ -2,6 +2,7 @@ using Keen.Game2.Simulation.WorldObjects.CubeBlocks;
 using Keen.Game2.Simulation.WorldObjects.CubeBlocks.ResourceDistribution.Resources;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids.ResourceDistribution.Conveyors;
+using Keen.Game2.Simulation.WorldObjects.CubeGrids.ResourceDistribution.Resources;
 using Keen.Game2.Simulation.WorldObjects.Items;
 using Keen.VRage.DCS.Accessors;
 using Keen.VRage.DCS.Components;
@@ -20,7 +21,7 @@ namespace WormholeDrive.Game.Server;
 /// </summary>
 internal sealed class Coolant
 {
-    private static readonly StringId Hydrogen = StringId.Get("ResourceHydrogen"), Cargo = StringId.Get("Inventory");
+    private static readonly StringId Cargo = StringId.Get("Inventory");
     private static readonly Guid IceOre = new("6ae64849-8c10-4341-88da-dbe385cbb3bb");
     private const double LookAgain = 2; // seconds between looks at what the ship has
 
@@ -86,9 +87,10 @@ internal sealed class Coolant
 
     /// <summary>How many degrees what is at hand could take away in all, at the rules' figure for each.</summary>
     /// <param name="roughly">For the panel, which every drive has up to date all the time.</param>
-    public double Holds(WormholeDriveComponent drive, CoolantPlan plan, WormholeConfig rules, double now, bool roughly = false)
+    /// <param name="refresh">At opening time, check connections again unless already checked this tick.</param>
+    public double Holds(WormholeDriveComponent drive, CoolantPlan plan, WormholeConfig rules, double now, bool roughly = false, bool refresh = false)
     {
-        Found found = Known(drive, now, roughly ? 10 : LookAgain);
+        Found found = Known(drive, now, refresh ? 0 : roughly ? 10 : LookAgain);
         double degrees = 0;
         foreach (CoolantKind kind in Enum.GetValues<CoolantKind>())
         {
@@ -112,7 +114,7 @@ internal sealed class Coolant
                 // (In smaller lots as it fills: one that doesn't fit whole may be refused whole.)
                 for (double lot = wanted - put; lot >= 1 && put < wanted;)
                 {
-                    double got = box.TryGet<InventoryComponent>(Cargo) is { } cargo ? (double)cargo.AddItem(new ItemStack(ice, (FixedPoint)Math.Floor(Math.Min(lot, wanted - put)))) : 0;
+                    double got = Storage(box) is { } cargo ? (double)cargo.AddItem(new ItemStack(ice, (FixedPoint)Math.Floor(Math.Min(lot, wanted - put)))) : 0;
                     put += got;
                     if (got < Math.Floor(lot))
                         lot /= 2;
@@ -139,7 +141,7 @@ internal sealed class Coolant
             tank.ResourceEntity.GetWritePtr<ResourceContainerComponent.ResourceContainerData>().CurrentChargeValue = 0;
         if (Ice() is { } ice)
             foreach (Entity box in found.Containers)
-                box.TryGet<InventoryComponent>(Cargo)?.RemoveItemByDef(ice, null);
+                Storage(box)?.RemoveItemByDef(ice, null);
         Forget(drive);
     }
 
@@ -150,29 +152,41 @@ internal sealed class Coolant
         found.At = now;
         found.Tanks = [];
         foreach (Entity grid in drive.Grid.GetAllGridsInShip().Append(drive.Grid.Entity).Distinct())
-            if (!grid.Gone())
-                grid.TryGet<CubeGridComponent>()?.VisitAllBlocksWithComponent<ResourceContainerComponent>(tank =>
-                {
-                    if (tank.ResourceType.Name.Equals(Hydrogen) && !found.Tanks.Contains(tank))
+        {
+            if (grid.Gone() || grid.TryGet<CubeGridComponent>() is not { } ship) continue;
+            // Inspect named containers too. The game's default visitor only
+            // requests one component per block with an empty key.
+            foreach (CubeBlockComponent? block in ship.CubeBlockStorage.GetAllCubeBlocks())
+            {
+                if (block?.Entity is not { } entity || entity.Gone()) continue;
+                foreach (var component in entity.Components)
+                    if (component is ResourceContainerComponent tank && tank.ResourceType is { } type
+                        && TankResource.IsHydrogen(type.Name) && !found.Tanks.Contains(tank))
                         found.Tanks.Add(tank);
-                });
+            }
+        }
         found.Containers = Joined(drive);
     }
+
+    // Use the same inventory for discovery, measuring and taking ice. Some
+    // containers expose a default inventory without the vanilla alias.
+    private static InventoryComponent? Storage(Entity box) =>
+        box.TryGet<InventoryComponent>(Cargo) ?? box.TryGet<InventoryComponent>();
 
     /// <summary>The containers that touch the drive, and those that conveyors lead to from anything that does.</summary>
     private static List<Entity> Joined(WormholeDriveComponent drive)
     {
         List<Entity> touching = Touching(drive);
-        var found = touching.Where(b => b.TryGet<InventoryComponent>(Cargo) != null).ToHashSet();
+        var found = touching.Where(b => Storage(b) != null).ToHashSet();
         if (drive.Grid.Entity.TryGet<ConveyorSystemComponent>() is { } conveyors)
-            foreach (Entity block in touching)
+            foreach (Entity block in touching.Append(drive.Entity))
                 foreach (DEntity far in conveyors.TryGetGroup(block.DEntity)?.Blocks ?? [])
-                    if (Entity.TryGetFromDataEntity((Scene: drive.World.Scene, Entity: far)) is { } box && box != drive.Entity && !box.Gone() && box.TryGet<InventoryComponent>(Cargo) != null)
+                    if (Entity.TryGetFromDataEntity((Scene: drive.World.Scene, Entity: far)) is { } box && box != drive.Entity && !box.Gone() && Storage(box) != null)
                         found.Add(box);
         return found.ToList();
     }
 
-    private static List<Entity> Beside(WormholeDriveComponent drive) => Touching(drive).Where(b => b.TryGet<InventoryComponent>(Cargo) != null).ToList();
+    private static List<Entity> Beside(WormholeDriveComponent drive) => Touching(drive).Where(b => Storage(b) != null).ToList();
 
     /// <summary>Every block that touches the drive, whichever of its walls does.</summary>
     private static List<Entity> Touching(WormholeDriveComponent drive)
@@ -206,7 +220,8 @@ internal sealed class Coolant
         return beside.ToList();
     }
 
-    private static bool Open(ResourceContainerComponent tank) => !tank.Entity.Gone() && tank.Mode != ContainerMode.Charge;
+    private static bool Open(ResourceContainerComponent tank) => !tank.Entity.Gone() &&
+        tank.Mode != ContainerMode.Charge && tank.ResourceEntity.Has<ResourceNode>();
 
     private static double FromTanks(Found found, double litres)
     {
@@ -220,9 +235,16 @@ internal sealed class Coolant
             FixedPoint take = FixedPoint.Min((FixedPoint)(litres - got), tank.CurrentChargeValue);
             if (take <= 0)
                 continue;
-            // The same way the drive takes power out of batteries; the tank's own update then follows.
-            tank.ResourceEntity.GetWritePtr<ResourceContainerComponent.ResourceContainerData>().CurrentChargeValue -= take;
+            var resource = tank.ResourceEntity;
+            if (!resource.TryGet<ResourceNode>(out var node)) continue;
+            ref var data = ref resource.GetWritePtr<ResourceContainerComponent.ResourceContainerData>();
+            var remaining = data.CurrentChargeValue - take;
+            var demand = TankResource.RefillDemand(data.Mode, data.MaxCapacity, remaining,
+                data.Definition.Value.MaxChargingRate, node.MaxResourcesIn);
+            data.CurrentChargeValue = remaining;
             got += (double)take;
+            if (demand > node.MaxResourcesIn)
+                resource.GetWritePtr<ResourceNode>().MaxResourcesIn = demand;
         }
         return got;
     }
@@ -234,7 +256,7 @@ internal sealed class Coolant
             double fetch = Math.Max(Math.Ceiling(wanted - found.Melting), 25); // a handful at a time, not a crumb every frame
             foreach (Entity box in found.Containers)
             {
-                if (fetch <= 0 || box.Gone() || box.TryGet<InventoryComponent>(Cargo) is not { } cargo)
+                if (fetch <= 0 || box.Gone() || Storage(box) is not { } cargo)
                     continue;
                 FixedPoint has = cargo.CountItem(ice);
                 if (has <= 0)
@@ -249,7 +271,7 @@ internal sealed class Coolant
         return used;
     }
 
-    private static double Holds(Found found, ItemDefinition ice) => found.Melting + found.Containers.Where(c => !c.Gone()).Sum(c => c.TryGet<InventoryComponent>(Cargo) is { } cargo ? (double)cargo.CountItem(ice) : 0);
+    private static double Holds(Found found, ItemDefinition ice) => found.Melting + found.Containers.Where(c => !c.Gone()).Sum(c => Storage(c) is { } cargo ? (double)cargo.CountItem(ice) : 0);
 
     private ItemDefinition? Ice() => _ice ??= Singleton<DefinitionManager>.Instance.TryGetDefinition<ItemDefinition>(IceOre, out ItemDefinition? item) ? item : null;
 }

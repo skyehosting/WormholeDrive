@@ -644,7 +644,7 @@ internal sealed class WormholeServer
         if (!Rules.CoolantWarning || !Rules.NeedsCooling(station: false))
             return null;
         JumpQuote quote = _opener.Quote(drive);
-        double needs = quote.Heat.Degrees * quote.Heat.Load, has = _coolant.Holds(drive, Plan(drive), Rules, _now);
+        double needs = quote.Heat.Degrees * quote.Heat.Load, has = _coolant.Holds(drive, Plan(drive), Rules, _now, refresh: true);
         if (has >= needs || _warned.Remove(drive, out double told) && _now - told < OverrideWithin)
             return null;
         _warned[drive] = _now;
@@ -771,7 +771,7 @@ internal sealed class WormholeServer
         HeatState heat = OpenedGate(km, metres);
         var core = new CoreHeat(Rules);
         double while1 = 600 * core.HoldingGate(km) * heat.Load; // ten minutes of it
-        double has = _coolant.Holds(drive, Plan(drive), Rules, _now) + _coolant.Holds(partner, Plan(partner), Rules, _now);
+        double has = _coolant.Holds(drive, Plan(drive), Rules, _now, refresh: true) + _coolant.Holds(partner, Plan(partner), Rules, _now, refresh: true);
         if (has >= heat.Degrees * heat.Load + while1 || _warned.Remove(drive, out double told) && _now - told < OverrideWithin)
             return null;
         _warned[drive] = _now;
@@ -1110,6 +1110,11 @@ internal sealed class WormholeServer
         if (Rules.DrainBatteries && power.BatteryKwh > 0.5)
             text.Append($" (+ {ShipOpener.Energy(power.BatteryKwh)} in batteries)");
         text.AppendLine();
+        if (Rules.NeedsCooling(station) && drive.Watched)
+        {
+            var aboard = _coolant.Aboard(drive, _now, Rules.PanelCheckSeconds);
+            text.AppendLine($"Available coolant: {aboard.Ice:N0} kg ice / {aboard.Hydrogen:N0} L hydrogen");
+        }
         string[] destinations = [];
         if (station)
         {

@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Tests of the rules, which know nothing about the game except its vector type. They run without starting it. -->
+  <!-- Offline rules and adapter tests. Tank tests use the game's fixed-point resource units. -->
   <Import Project="..\..\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\..\Game2Dir.local.props')" />
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -14,10 +14,13 @@
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
     <Reference Include="VRage.Library"><HintPath>$(Game2Dir)\VRage.Library.dll</HintPath></Reference>
+    <Reference Include="Game2.Simulation"><HintPath>$(Game2Dir)\Game2.Simulation.dll</HintPath></Reference>
     <Compile Include="..\..\Rules\**\*.cs" LinkBase="Rules" />
     <!-- The player's view of a trip, run for real against stand-ins (RideStubs.cs). -->
     <Compile Include="..\..\Game\Client\RideView.cs" LinkBase="Game" />
     <Compile Include="..\..\Game\Effects\FarSkyMaterial.cs" LinkBase="Game" />
+    <Compile Include="..\..\Game\Drive\PanelChoice.cs" LinkBase="Game" />
+    <Compile Include="..\..\Game\Server\TankResource.cs" LinkBase="Game" />
     <Compile Include="..\..\Game\Effects\FieldMesh.cs" LinkBase="Game" />
     <Compile Include="..\..\Game\Effects\EffectSettings.cs" LinkBase="Game" />
     <Reference Include="VRage.Render"><HintPath>$(Game2Dir)\VRage.Render.dll</HintPath></Reference>
