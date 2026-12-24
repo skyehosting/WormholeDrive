@@ -26,6 +26,7 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
     private const double PreloadAhead = 6, StrandedCheckEvery = 5;
 
     private readonly List<Trip> _trips = new();
+    private readonly List<DockReport> _dockChecks = new();
     private readonly List<Coasting> _coasting = new();
     private readonly List<Emerging> _emerging = new();
     private readonly DarkPassage _dark = new(session, news);
@@ -127,6 +128,7 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
         var from = new WorldTransform(profile.Centre, frame);
         WorldTransform to = from;
         Trip? trip = null;
+        DockedMove? entry = null;
         double speedIn = Math.Max(1, group.SpeedAlong(mouth.Door.Axis));
         Vector3 was = (Vector3)(mouth.Door.Axis * speedIn);
         try
@@ -160,7 +162,22 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
             {
                 Log.Write($"Someone afloat aboard couldn't be steadied, they come along all the same: {ex.Message}");
             }
-            group.Move(from, to, (Vector3)(axis * (cruise + 60 * (course.Along(1 / 60.0, false) - course.Along(0, false)))));
+            var initialVelocity = (Vector3)(axis * (cruise + 60 * (course.Along(1 / 60.0, false) - course.Along(0, false))));
+            _dockChecks.RemoveAll(c => c.Root == group.Root);
+            var dock = DockedGrids.Capture(session, group.Root, group.Grids);
+            WorldTransform led;
+            if (dock != null)
+            {
+                entry = new DockedMove(dock, now, null);
+                led = entry.Queue(session, group, from, to, initialVelocity, null);
+                gyros.Hold();
+                dampers.Hold();
+            }
+            else
+            {
+                group.Move(from, to, initialVelocity);
+                led = group.Root.Data.GetWorldTransform();
+            }
             if (_blocked.Contains(lane))
                 untouched.Let(TransitLanes.PassageOf(lane), group.Members, now); // (in the same moment: not one step of the world in there as something solid)
             var crew = new Crew(group);
@@ -177,7 +194,6 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
             {
                 Log.Write($"A save made during this trip will bring the ship straight out at its exit: {ex.Message}");
             }
-            WorldTransform led = group.Root.Data.GetWorldTransform();
             var ride = new RideNews(id, lane, mouth.Door.Axis, mouth.Id, exit.Id, mouth.Door.Centre - profile.Centre, Emerges(mouth.Hole, early: false) ? Inside(flown.HalfLength, exit) : -Clear(flown.HalfLength),
                 mouth.Cycle.Radius, exit.Cycle.Radius, speedIn, speed, path.Distance / 1000, voyage.Seconds, 0)
             {
@@ -188,6 +204,7 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
             };
             trip = new Trip(id, group, lane, frame)
             {
+                Dock = dock, Crossing = entry,
                 News = ride, Crew = crew, StartedAt = now, Wreck = wreck, Dampers = dampers, Cruise = cruise, Still = still, TunnelRadius = mouth.Cycle.Radius,
                 Storm = dark && rules.DarkDamage > 0 ? _dark.Gather(group, 2 * flown.HalfLength, voyage.Seconds, DarkShare(rules)) : null, EntranceId = mouth.Key, Course = course, Bubble = bubble, TunnelSince = since,
                 Turned = led.Orientation, Straight = straight, FromMiddle = led.Position - to.Position, ExitSpeed = speed, Gyros = gyros, Voyage = voyage, Hole = mouth.Hole, ExitMouth = exit, HalfLength = flown.HalfLength, Width = flown.Width,
@@ -197,7 +214,10 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
         {
             // All or none: whoever was moved already goes back to the others.
             Log.Write($"Trip not started, the ship couldn't be taken in whole: {ex}");
-            group.MoveBack(to, from, was, lane);
+            if (entry == null)
+                group.MoveBack(to, from, was, lane);
+            else
+                entry.Cancel();
             if (shared.Count == 0)
                 ReleaseLane(lane);
             gyros.Release();
@@ -209,7 +229,8 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
         _trips.Add(trip);
         WormholeDrive.WormholePlugin.Say($"Trip {trip.Id} begins: {group.Members.Count} travelling {path.Distance / 1000:0} km, {voyage.Seconds:0} s.");
         Log.Write($"Trip {trip.Id}{(dark ? " (dark)" : "")}{(trip.Still ? " (held steady)" : "")}: {group.Members.Count} travelling {path.Distance / 1000:0} km in lane {lane}{(shared.Count > 0 ? $" behind {shared.Count} more ({-trip.Course.Home:0} m back)" : "")}, {voyage.Seconds:0.0} s, in at {speedIn:0} m/s, out at {speed:0}, {gyros.Count} gyros off, set up in {System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalMilliseconds:0.0} ms.");
-        Fly(trip, rules, now, 1 / 60.0);
+        if (entry == null)
+            Fly(trip, rules, now, 1 / 60.0);
         news.ToPeople(group.People, new News { Ride = trip.News });
         return true;
     }
@@ -264,6 +285,7 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
     public void Tick(double now, double seconds)
     {
         WormholeConfig rules = config();
+        _dockChecks.RemoveAll(c => c.Finished(session, now, untouched.All, _emerging.Any(e => e.Trip?.Id == c.Trip)));
         foreach (Trip trip in _trips.ToList())
         {
             try
@@ -453,6 +475,38 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
             Finish(trip, now);
             return;
         }
+        if (trip.Crossing is { } move)
+        {
+            // This can still be the update that queued the move.
+            if (move.Waiting(now))
+                return;
+            trip.Crossing = null;
+            if (move.Failure != null)
+            {
+                Log.Write($"Trip {trip.Id}: docked crossing failed: {move.Failure}");
+                if (move.Landed == null || ++trip.ExitFailures >= 3)
+                {
+                    // The existing stranded-lane recovery owns any remaining travellers.
+                    Finish(trip, now);
+                }
+                // On exit keep the lane and landing reservation. Re-evaluate the
+                // live group on the next tick, including any genuine undocking.
+                return;
+            }
+            if (move.Landed is { } landed)
+            {
+                landed(now);
+                try
+                {
+                    var check = new DockReport(trip.Id, move.Assembly, trip.Group.People, now);
+                    if (!check.Finished(session, now, untouched.All, _emerging.Any(e => e.Trip == trip)))
+                        _dockChecks.Add(check);
+                }
+                catch (Exception ex) { Log.Write($"Trip {trip.Id} dock report unavailable: {ex.Message}"); }
+                return;
+            }
+            trip.Crew?.Moved(now);
+        }
         trip.Crew?.Keep(now, seconds);
         PassThroughLane(trip, now);
         Fly(trip, rules, now, 0);
@@ -622,7 +676,20 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
         var velocity = (Vector3)(axis * trip.ExitSpeed);
         // What was blown off it comes out with it and drifts on as it did; only the ship and its crew are flown out.
         List<Entity> adrift = trip.Group.Members.Skip(own).ToList();
-        trip.Group.Move(new WorldTransform(here.Centre, trip.Frame), new WorldTransform(centre, outFrame), velocity, adrift);
+        var from = new WorldTransform(here.Centre, trip.Frame);
+        var to = new WorldTransform(centre, outFrame);
+        var dock = DockedGrids.Capture(session, trip.Group.Root, trip.Group.Grids);
+        if (dock == null)
+            trip.Group.Move(from, to, velocity, adrift);
+        else
+        {
+            // Saved trips can resume without an in-memory entrance snapshot.
+            if (trip.Dock is { } original && original.SameMembers(dock))
+                dock = original;
+            var exit = new DockedMove(dock, now, arrived => Landed(trip, rules, arrived, here, axis, shift, centre, velocity, adrift));
+            exit.Queue(session, trip.Group, from, to, velocity, adrift);
+            trip.Crossing = exit;
+        }
         // In the same moment: a single step of the world in there as something solid would cost it most of its speed.
         if (trip.ExitMouth is { } through && Emerges(trip))
             untouched.Let(through.Key, trip.Group.Members, now);
@@ -630,6 +697,13 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
             // Out anywhere else (steered out, thrown out of the dark passage, rescued): where no room was found it may stand in rock
             // or a ship. It passes through it until it is clear, as out of a mouth, never shoved out of it by the game.
             untouched.Let(TransitLanes.PassageOf(trip.Lane), trip.Group.Members, now);
+        if (trip.Crossing == null)
+            Landed(trip, rules, now, here, axis, shift, centre, velocity, adrift);
+    }
+
+    private void Landed(Trip trip, WormholeConfig rules, double now, ShipProfile here, Vector3D axis,
+        Vector3D shift, Vector3D centre, Vector3 velocity, List<Entity> adrift)
+    {
         trip.Group.Leave(adrift);
         _carried.UnionWith(trip.Group.ReleaseTheFloating());   // no tether to the ship once they are out (but for those out of the game)
         if (trip.Wreck && trip.Group.Root.Data.TryGet<RigidBodyData>(out RigidBodyData rolls))
@@ -677,6 +751,8 @@ internal sealed class TripRunner(Session session, Func<WormholeConfig> config, S
 
     private void Drop(Trip trip)
     {
+        trip.Crossing?.Cancel();
+        trip.Crossing = null;
         trip.Stage = TripStage.Done;
         _trips.Remove(trip);
         try

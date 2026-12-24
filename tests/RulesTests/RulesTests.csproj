@@ -27,4 +27,7 @@
     <Reference Include="VRage.Core"><HintPath>$(Game2Dir)\VRage.Core.dll</HintPath></Reference>
     <Reference Include="VRage.DCS"><HintPath>$(Game2Dir)\VRage.DCS.dll</HintPath></Reference>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Game\DockPlacement.cs" LinkBase="Game" />
+  </ItemGroup>
 </Project>

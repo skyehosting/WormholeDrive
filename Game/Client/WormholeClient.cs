@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Keen.Game2.Client.GameSystems.CameraSystems;
 using Keen.Game2.Client.GameSystems.PlayerControl;
+using Keen.Game2.Client.WorldObjects.CubeBlocks.Cockpit;
 using Keen.Game2.Client.UI.InGame;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids;
 using Keen.Game2.Simulation.WorldObjects.Movement;
@@ -593,11 +594,23 @@ internal sealed class WormholeClient : IDisposable
             _alarms.Hear(alarm, _now);
         if (news.Strike is { } strike)
             _strikes.Add(strike);
-        if (news.Boarding is { } boarding && (boarding.On || _ride != null))
-            Riding().Board(boarding);
+        Entity? PilotedGrid() => _session.Get<ClientPlayersSessionComponent>()?.LocalPlayerController
+            ?.GetTopControllable<CockpitControllableComponent>()?.Entity.GetRoot() ?? _followed;
+        if (news.Boarding is { } boarding)
+        {
+            if (boarding.On || _ride != null)
+                Riding().Board(boarding);
+            try { DockedReplica.Board(_session, boarding, boarding.On ? PilotedGrid() : null); }
+            catch (Exception ex) { Log.Write($"Dock approach unavailable: {ex.Message}"); }
+        }
         if (news.Ride is { } ride)
         {
             Riding().Begin(ride);
+            try
+            {
+                DockedReplica.Start(_session, ride, PilotedGrid());
+            }
+            catch (Exception ex) { Log.Write($"Dock replica tracking unavailable: {ex.Message}"); }
             (_leading, _alone) = (null, ride.Alone); // (it may be another ship than before)
             LoadAhead(ride);
         }
@@ -984,6 +997,7 @@ internal sealed class WormholeClient : IDisposable
             _ownPassage.Tick(own.Key, Vector3D.Dot(eye - through.Stands, through.Backwards ? -through.Inwards : through.Inwards), _followed, now);
         else
             _ownPassage.Tick(null, 0, _followed, now);
+        DockedReplica.View(_session, _ride == null && _ownExit < 0 && frame.Hidden == null && !_ownPassage.Active);
         _bodyWatch.Tick(_followed, now);
         if (frame.Crossed || frame.Cut)
         {
@@ -1178,6 +1192,7 @@ internal sealed class WormholeClient : IDisposable
         if (_disposed)
             return;
         _disposed = true;
+        DockedReplica.Stop(_session);
         // First what the rest of the game would go on living with: its sun, its exposure, the player's view. And each on its own:
         // one that fails as the world comes down must not keep the others from being let go.
         Release("the sun", _tunnelLight);

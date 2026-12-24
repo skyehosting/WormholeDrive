@@ -190,6 +190,8 @@ internal static class Hooks
     {
         if (Simulates.GetValue(__instance, s => new StrongBox<bool>(IsServer(s))).Value)
             WormholeServer.Update(__instance);
+        else
+            DockedReplica.Tick(__instance);
     });
 
     /// <summary>As a world's physics starts, just before it reads which layers touch.</summary>

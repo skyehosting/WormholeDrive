@@ -24,7 +24,7 @@ internal sealed class Floaters(ServerNews news)
 
     public void Tick(IReadOnlyCollection<Trip> trips, double now, double seconds)
     {
-        foreach (var lane in trips.Where(t => t.Voyage != null && t.Stage != TripStage.Done && t.Group.Alive).GroupBy(t => t.Lane).ToList())
+        foreach (var lane in trips.Where(t => t.Crossing == null && t.Voyage != null && t.Stage != TripStage.Done && t.Group.Alive).GroupBy(t => t.Lane).ToList())
         {
             List<Trip> here = lane.ToList();
             List<Trip> ships = here.Where(t => t.IsShip).ToList();

@@ -12,6 +12,9 @@ internal sealed class Trip(long id, Travellers group, int lane, Quaternion frame
 {
     public long Id { get; } = id;
     public Travellers Group { get; } = group;
+    public DockedGrids? Dock { get; init; }
+    public DockedMove? Crossing { get; set; }
+    public int ExitFailures { get; set; }
     /// <summary>Not someone travelling on their own.</summary>
     public bool IsShip => Group.Root.TryGet<Keen.Game2.Simulation.WorldObjects.CubeGrids.CubeGridComponent>() != null;
     public int Lane { get; } = lane;
