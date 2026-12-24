@@ -1,0 +1,2 @@
+# The game compares every content file with the length and checksum in contentcache.vrb: git must leave their line ends alone.
+WormholeContent/** -text
