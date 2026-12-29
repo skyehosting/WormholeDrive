@@ -2,8 +2,8 @@ namespace WormholeDrive.Rules;
 
 /// <summary>
 /// Tells which players have an older plugin. A game from 0.9.0 on says hello, with its version, as soon as the server has said what it
-/// knows; one before that can't. Whoever hasn't said it after a while plays with one of those. Whoever said a version that lacks blocks
-/// (<see cref="VersionNotes"/>) is due after the same while: they were told at once, but perhaps behind the loading screen.
+/// knows; one before that can't. Whoever hasn't said it after a while plays with one of those. Whoever said a version that lacks something
+/// of this server's blocks (<see cref="VersionNotes.StoresIce"/>) is due after the same while: they were told at once, but perhaps behind the loading screen.
 /// </summary>
 public sealed class OlderGames(double wait = 30)
 {
@@ -13,14 +13,14 @@ public sealed class OlderGames(double wait = 30)
 
     public void Greeted(long player, double now)
     {
-        if (!_told.Contains(player) && (!_versions.TryGetValue(player, out string? version) || VersionNotes.Lacks(version)))
+        if (!_told.Contains(player) && (!_versions.TryGetValue(player, out string? version) || !VersionNotes.StoresIce(version)))
             _greeted[player] = now;
     }
 
     public void SaidHello(long player, string version)
     {
         _versions[player] = version;
-        if (!VersionNotes.Lacks(version))
+        if (VersionNotes.StoresIce(version))
             _greeted.Remove(player);
     }
 

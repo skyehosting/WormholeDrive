@@ -190,7 +190,7 @@
       <li>Start the game.</li>
     </ol>
     <p>For multiplayer, keep SE2 Online switched on in the loader. Every player needs the same version of WormholeDrive as the server. If yours isn't the server's, take that very one from <a href="https://github.com/skyehosting/WormholeDrive/releases">all releases</a>: the loader's catalog can be a version behind for a while.</p>
-    <p><strong>Coming from 0.8.32 or older?</strong> Copy your world before you start the game: once the new version has saved a world with a wormhole generator in it, the old ones can't open it any more. See <a href="#updating">Updating</a>.</p>
+    <p><strong>Coming from 0.8.32?</strong> Your worlds open with everything you have built, and they can go back to 0.8.32 as well. See <a href="#updating">Updating</a>.</p>
     <h3>On a dedicated server</h3>
     <ol class="plain">
       <li>Put the <code>WormholeDrive</code> folder into the server's folder. Its full path must not contain spaces.</li>
@@ -217,7 +217,7 @@
     <h3>Step by step</h3>
     <ol class="plain">
       <li>Build a ship generator, give it power and let it charge.</li>
-      <li>Bring something to cool it: hydrogen in your tanks, or a container with ice touching the generator.</li>
+      <li>Bring something to cool it: hydrogen in your tanks, or ice in a container that touches the generator or that its conveyors reach.</li>
       <li>Leave the planet. Wormholes cannot open inside gravity, and no planet may be in the way when you just jump ahead.</li>
       <li>Point the ship where you want to go. Set the <strong>jump distance</strong> in the generator's panel.</li>
       <li>Check the details area. If anything is <span class="red">red</span>, you do not have enough of it yet.</li>
@@ -336,7 +336,7 @@
     <figure><a href="wiki/paint.jpg" title="Open the picture in full size"><img src="wiki/paint.jpg" width="1800" height="1409" alt="The six generators as they come and in white, black, red and blue" loading="lazy"></a><figcaption>Each generator as it comes, then painted white, black, red and blue. The small picture shows it from far away.</figcaption></figure>
     <p>A ship generator comes in its own colour, not in the one your palette has. Pick a colour while you hold it, or paint it later: only its big outer plates take it. The machine inside, edges, labels, lights and ports stay as they are.</p>
     <p>Parts: the second number completes the block. Which they are is under <a href="#parts">Building costs</a>.</p>
-    <p>All these numbers are settings: a server can change them for each generator on its own, and every trip's time at once with <code>TravelTime</code>. See <a href="#config">config.json</a>.</p>
+    <p>All these numbers are settings, but for the sizes and the ice storage: a server can change them for each generator on its own, and every trip's time at once with <code>TravelTime</code>. See <a href="#config">config.json</a>.</p>
     <h3>What the lights say</h3>
     <p>The mirror, the small displays on the sides and the lamps all show the same colour.</p>
     <div class="grid four">
@@ -353,7 +353,7 @@
     <p>The number in the mirror is the jump distance the generator is set to. On the Industrial it is on the round panel beside the mirror. The Military has blast blades before its mirror: they snap shut and open again whenever its colour changes. The armour of a Prototech is made of plates: they breathe slowly while it is ready, stand open while a wormhole is, and lie still when it is off.</p>
     <h3>Conveyor ports</h3>
     <figure><a href="wiki/ports.jpg" title="Open the picture in full size"><img src="wiki/ports.jpg" width="1800" height="1080" alt="Conveyor tubes joined to the ports of three generators" loading="lazy"></a><figcaption>The game's own tubes on a Performance, an Industrial and a Prototech Military.</figcaption></figure>
-    <p>The ports are the game's own, so its conveyor tubes fit on them. Through them the generator takes ice out of any container it is linked with. Without ice it takes hydrogen from the ship's tanks. See <a href="#cooling">Cooling</a>.</p>
+    <p>The ports are the game's own, so its conveyor tubes fit on them. Through them the generator pulls ice out of the containers it is linked with, into a storage of its own. Without ice it takes hydrogen from the ship's tanks. See <a href="#cooling">Cooling</a>.</p>
     <h3>Which generator</h3>
     {{drive-longest}}
     <p>Coolant: ice in tonnes, or below it the litres of hydrogen you can use instead. The charging time is with all the power the generator can take. For comparison: the game's 2.5 m reactor makes 20 MW and the 7.5 m one 160 MW. With less it only takes longer. A wider ship can jump as far, but it pays more and charges longer.</p>
@@ -386,6 +386,13 @@
       <li><strong>Ice:</strong> in a container that touches the generator, or in any container its conveyors reach. Connectors, rotors, pistons and hinges are no obstacle, nor are sorters that let ice through towards the generator.</li>
       <li><strong>Hydrogen:</strong> from your ship's tanks. Tanks set to stockpile are left alone.</li>
     </ul>
+    <h3 id="ice-storage">The generator's own ice storage</h3>
+    <p>Every generator has a storage inside that takes ice and nothing else. While it cools with ice, it pulls as much out of your containers as its heat takes, and melts it there. If more is needed than fits in, the rest follows bit by bit. So it goes on cooling after you have undocked from the station that gave you the ice, or when a pipe breaks. What it doesn't need stays in the containers, for a second generator or your gas generators.</p>
+    <p>How much fits in is in the tables of <a href="#drives">the ship generators</a> and of <a href="#machines">the two station generators</a>. For the ship generators that is enough for one jump as far as they reach, with a ship of this width: 20 m for the Performance, 50 m for the Industrial, 120 m for the Military, and 30, 75 and 180 m for their Prototechs. The panel says how much ice there is in all, and how much of it is in the generator.</p>
+    <p>It pulls nothing in while it is cold, while it cools with hydrogen, or in creative. Nor does it while it is switched off, unless the server has <code>SwitchedOffCools</code> false. You can put ice in and take it out by hand, as with any container. Gas generators and other machines leave it alone.</p>
+    <p class="note"><strong>Before you take a generator down,</strong> take the ice out. If you grind it down, the ice in it is lost, as with the game's own gas generators and reactors. If it is destroyed, the ice drops out.</p>
+    <p>The older generators, which are no longer in the G menu, have no such storage. They melt the ice straight out of the containers.</p>
+    <h3>How much it takes</h3>
     {{ship-coolant}}
     <p>A Performance and its Prototech run hotter and take a tenth more. How fast a generator cools depends on its class: see <a href="#drives">The ship generators</a>.</p>
     <p class="note"><strong>Not enough coolant?</strong> The generator warns you first. Press open again within 15 seconds to go anyway.</p>
@@ -511,7 +518,7 @@
     <p>Pick the one you like: they cost the same, reach as far and take the same power and coolant. Two linked stations can have one of each. Each keeps a small wormhole in its ball. It glows light blue while the generator is ready, orange while the gate is open and red while it charges or cools. The more it works, the brighter it burns and the more lightning runs into it.</p>
     <p>You can hear it too: like every generator it hums, softly while it is ready and louder while its gate is open.</p>
     <p>When a ship goes through the gate, the wormhole in the ball presses outwards. It swells and burns brighter until it has settled again. The Cage turns its rings faster to hold it. The Vessel's plates give a little, then draw in and turn on their rods.</p>
-    <table class="pair classes"><caption>What is different</caption><tr><th scope="col"></th><th scope="col">Cage</th><th scope="col">Vessel</th></tr><tr><td>Wide, high, long</td><td>5 x 5 x 5 m</td><td>5 x 7.5 x 5 m</td></tr><tr><td>What moves</td><td>three rings turn round the ball</td><td>rods pull the armour plates off a globe of glass</td></tr><tr><td>Conveyor ports</td><td>one large at the back, two small on the left and on the right</td><td>three large: at the back, on the left and on the right</td></tr><tr><td>Other blocks fit on</td><td>every side but the front</td><td>the bottom, and the back and both sides of its foot</td></tr></table>
+    <table class="pair classes"><caption>What is different</caption><tr><th scope="col"></th><th scope="col">Cage</th><th scope="col">Vessel</th></tr><tr><td>Wide, high, long</td><td>5 x 5 x 5 m</td><td>5 x 7.5 x 5 m</td></tr><tr><td>What moves</td><td>three rings turn round the ball</td><td>rods pull the armour plates off a globe of glass</td></tr><tr><td>Conveyor ports</td><td>one large at the back, two small on the left and on the right</td><td>three large: at the back, on the left and on the right</td></tr><tr><td>Its own ice storage</td><td>{{cage-ice}}</td><td>{{vessel-ice}}</td></tr><tr><td>Other blocks fit on</td><td>every side but the front</td><td>the bottom, and the back and both sides of its foot</td></tr></table>
     <p>Only their grey plates take paint. The older station generator is no longer in the G menu, but a station that has one keeps it, and it can be linked with the new ones.</p>
     <h3>How far</h3>
     <p>As far as you like: into the next sector, right across the star system, or to a station outside all sectors. The further apart the two stations are, the more power and coolant their gate takes, to open and for as long as it stands. A trip takes longer too: {{GateSecondsPer1000Km}} seconds for every 1,000 km. A server can set a limit with <code>StationMaxKm</code>. One that was set up before version 0.13 keeps its 4,000 km until its admin changes that.</p>
@@ -525,7 +532,7 @@
     {{gate-open}}
     {{gate-power}}
     <h3 id="gate-cooling">Your gate needs cooling</h3>
-    <p>Opening heats the cores of both generators, and an open gate goes on heating them. Join containers with ice to the generator's conveyor ports, or keep hydrogen in the station's tanks. The panel says what opening takes, and warns you if you have less.</p>
+    <p>Opening heats the cores of both generators, and an open gate goes on heating them. Join containers with ice to the generator's conveyor ports, or keep hydrogen in the station's tanks. While the gate is open the generator keeps up to ten minutes' worth of ice in <a href="#ice-storage">its own ice storage</a>, out of those containers. The panel says what opening takes, and warns you if you have less.</p>
     {{gate-opening}}
     {{gate-coolant}}
     <p><strong>Failsafe shutdown:</strong> a gate with no coolant at either end sounds its alarm, and the panel counts down. Then it shuts itself down before anything explodes. You can turn that off in each generator's panel. The gate then stays open longer, but the generator explodes when its core goes critical.</p>
@@ -601,8 +608,11 @@
     <p>With <code>EmitSignal</code> false no signature shows on a HUD, but it is still in the list. With <code>Signatures</code> false nobody overhears anything.</p>
     <h3 id="updating">Updating</h3>
     <p>Stop the server, replace the <code>WormholeDrive</code> folder, and start it again. Update the server first, then the players: everyone needs the same version. Whoever has an older one misses what is new, and may not be able to load a world with a generator their version doesn't have.</p>
-    <p><strong>Copy your world first</strong> if you come from 0.8.32 or anything else before 0.13.0: its whole folder, and your <code>config.json</code>. Once this version has saved a world with a wormhole generator in it, an old one or a new one, those versions can't open that world any more. Going back takes the copy of the world, the old <code>config.json</code> and the old <code>WormholeDrive</code> folder together.</p>
-    <p><strong>Worlds keep their generators through updates.</strong> When an update gives a generator a new look, those you have built show it. Should an update put a new block in the place of an old one, your worlds, ships and blueprints change over as they are loaded: same place, same way round, with the settings, the paint and the owner they had. That goes for newer versions only: as said above, those from before 0.13.0 can't open your world any more.</p>
+    <p><strong>Your worlds can go back to 0.8.32.</strong> It opens a world that 0.14.0 has saved. The three generators that 0.8.32 has stand there as they stood, with their settings, and a station gate that was open opens again. The newer generators don't exist in 0.8.32: it leaves them out, with the ice in them, and loads the rest. A ship or station that was held together only by one of them comes apart. Once 0.8.32 has saved the world, they are gone for good. A copy of the world's folder and of your <code>config.json</code> from before is still the surest way back. Put that <code>config.json</code> back too, or set <code>StationMaxKm</code> in the new one to 4000: 0.8.32 reads 0, any distance, as 1 km. Your list of places is gone once 0.8.32 has saved the world.</p>
+    <p><strong>A world last saved by 0.13.0 to 0.13.13</strong> doesn't open in 0.8.32. Open it with 0.14.0 and save it once, then it does.</p>
+    <p><strong>Without the plugin</strong> a world with a wormhole generator in it doesn't open, whatever version saved it. Put the plugin back, and it does.</p>
+    <p><strong>Worlds keep their generators through updates.</strong> When an update gives a generator a new look, those you have built show it. Should an update put a new block in the place of an old one, your worlds, ships and blueprints change over as they are loaded: same place, same way round, with the settings, the paint and the owner they had.</p>
+    <p><strong>Coming from 0.13?</strong> Since 0.14.0 each generator but the three oldest has <a href="#ice-storage">an ice storage of its own</a>. Those you have built get theirs, empty, as the world is loaded. Everything else about them stays, and there is no new setting. You can still go back to 0.13.13: it opens your world with all its generators, only the ice inside them is gone, and a failsafe that was switched off or a width of its own is as in a new generator there.</p>
     <p><strong>The blocks have new names.</strong> A Wormhole Generator was called Wormhole Jump Drive up to 0.8.32, and Wormhole Drive up to 0.13.11. It is the same block: what you have built, your blueprints and your settings stay as they are, and a block you gave a name of your own keeps it. The G menu still finds it by <code>drive</code> and <code>jump</code>. The settings keep their old names, such as <code>OneDrivePerShip</code>, and so does the mod itself.</p>
     <p>What belongs to "my faction" needs SE2 Online: without it the game itself has every player in one faction.</p>
     <p><strong>Your settings are safe.</strong> An update only adds settings that are new. It never changes a value that you have set, even if the mod's own default has changed. A setting that has a new name or place takes its value along, and the log says where it went. Your file as it was is kept as <code>config.json.old</code>. To use the newest default for a setting, copy it from the <a href="#config">list below</a>.</p>
@@ -650,6 +660,8 @@
       <dd>Somebody shut the tunnel. Both its ends are in your generator's list: pick one and jump again, or press <strong>Call for help</strong>.</dd>
       <dt>My generator exploded.</dt>
       <dd>It ran out of coolant. Keep ice or hydrogen aboard and set a backup coolant. A server can switch explosions off with <code>CriticalExplodes</code>.</dd>
+      <dt>A lot of ice is gone from my containers.</dt>
+      <dd>Your generator has melted it, or holds what its heat still needs in <a href="#ice-storage">its own ice storage</a>. The rest stays in your containers.</dd>
       <dt>My frame rate drops near wormholes.</dt>
       <dd>Lower <code>Steps</code> in <code>effects.json</code>, for example to 16.</dd>
       <dt>The flashes or the shaking bother me.</dt>

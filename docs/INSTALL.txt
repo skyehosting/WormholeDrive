@@ -62,17 +62,29 @@ WormholeDrive.dll (no spaces in the path).
 -----------------------------------------------------------------------------
 UPDATES
 -----------------------------------------------------------------------------
-COMING FROM 0.8.32, OR ANYTHING BEFORE 0.13.0: COPY YOUR WORLD FIRST, its whole
-folder, and config.json. Once this version has saved a world with a wormhole
-generator in it, an old one or a new one, those versions can't open it any more.
-Going back takes the copy of the world, the old config.json and the old
-WormholeDrive folder together.
-
 To update, close the game (or stop the server) and replace the whole
 WormholeDrive folder. Worlds keep their generators through updates: when one gets
 a new look, those you have built show it. Should an update put a new block in the
 place of an old one, your worlds, ships and blueprints change over as they are
 loaded, with the place, the settings, the paint and the owner they had.
+
+COMING FROM 0.13: since 0.14.0 each generator but the three oldest has a storage
+for ice of its own. Those you have built get theirs, empty, as the world is loaded.
+You can still go back to 0.13.13: it opens your world with all its generators, only
+the ice inside them is gone, and a failsafe that was switched off or a width of its
+own is as in a new generator there.
+
+COMING FROM 0.8.32: your worlds open, with everything you have built. They can go
+back to 0.8.32 too: it opens a world that 0.14.0 has saved, with the three
+generators it has as they stood. The newer ones don't exist there: 0.8.32 leaves
+them out, and once it has saved the world, they are gone for good. Take the old
+config.json back with it (a copy of it and of the world is the surest way back).
+
+A world last saved by 0.13.0 to 0.13.13 has to be opened and saved once by 0.14.0
+before 0.8.32 can open it.
+
+WITHOUT THE PLUGIN a world with a wormhole generator in it doesn't open, whatever
+version saved it. Put the plugin back, and it does.
 
 A server writes to its console and log, and players get an in-game notice, when a
 newer release is out (checked on GitHub every 12 hours; nothing but the request is

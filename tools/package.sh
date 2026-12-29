@@ -1,8 +1,15 @@
 # Builds everything and lays out the release: release/WormholeDrive/ (what players and servers install) and a zip of it.
-#   bash tools/package.sh            (add --content to rebuild the block with Keen's builder first)
+#   GOBACK=<folder> bash tools/package.sh            (add --content to rebuild the block with Keen's builder first)
+# GOBACK is the folder with the published 0.8.32 (WormholeDrive.dll and its content, unpacked from that release's zip; it is kept outside of git).
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 GAME="C:/Program Files (x86)/Steam/steamapps/common/SpaceEngineers2/Game2"
+# The compiler that stays in memory has been seen to load the game's code generator wrongly and to build without what it writes. That stops a build now (WormholeDrive.csproj), and this keeps it from happening.
+export UseSharedCompilation=false
+# Every release has to leave worlds that the published 0.8.32 can open (the catalog's condition), and that is tried further down with that very DLL: said now, not after ten minutes.
+if [ "$GOBACK" = none ]; then echo "NOT CHECKED: whether worlds can go back to 0.8.32 (GOBACK=none). NOT TO BE PUBLISHED LIKE THIS"
+elif [ ! -f "$GOBACK/WormholeDrive.dll" ]; then echo "NOT RELEASED: the published 0.8.32 is missing, so nobody can tell whether worlds can go back to it (GOBACK=<its folder>; GOBACK=none goes without)"; exit 1
+elif [ "$(sha256sum < "$GOBACK/WormholeDrive.dll" | cut -c1-64)" != e16ec4c6709628091611f2fbbeb36ecb7541473f958c7114644038c91b56adab ]; then echo "NOT RELEASED: what is in GOBACK isn't the 0.8.32 that was published"; exit 1; fi
 # The self-contained shaders are kept in the repo (the catalog builds from source without node): made fresh here.
 for shader in WormholePixel WormholeGlass DriveLight; do node tools/inline_shader.js Shaders/Wormhole/$shader.hlsl WormholeContent/Shaders/Wormhole/$shader.hlsl; done
 # The site's wiki says what this version's settings and prices are.
@@ -49,7 +56,7 @@ dotnet build tools/shadercheck -c Release --nologo -v q > obj/build-shadercheck.
 for part in 0 1 2 3 4 5; do dotnet run -c Release --no-build --project tools/shadercheck -- "$(cygpath -w "$OUT/WormholeContent")" $part/6 > obj/shadercheck-$part.txt & SHADERS="$SHADERS $!"; done
 dotnet run -c Release --project tools/patchcheck -- "$GAME" "$(cygpath -w "$OUT/WormholeDrive.dll")" > obj/patchcheck.txt & PATCHES=$!
 bash tools/contentcheck/run.sh > obj/contentcheck-shown.txt & CONTENT=$!
-for one in $SHADERS; do wait $one || true; done; wait $PATCHES || true; wait $CONTENT
+for one in $SHADERS; do wait $one || true; done; wait $PATCHES || true; wait $CONTENT || true
 # Nor with a shader the game's own compiler won't take (it would show as a wormhole that isn't there).
 cat obj/shadercheck-[0-5].txt > obj/shadercheck.txt
 # (All six have to have come to their end without a failure, and together to have compiled every one there is.)
@@ -57,7 +64,7 @@ awk '/ compiled, 0 failed/ {good++; done += $1} /^part .* out of / {all = $NF} E
 # Nothing is released with a hook that doesn't fit the game.
 sed -n 's/^INSIDE|//p' obj/patchcheck.txt   # (what Keen changed inside the methods we use: to be looked at, it stops nothing)
 tail -1 obj/patchcheck.txt; grep -q "ALL CHECKS PASSED" obj/patchcheck.txt || { grep -E "OFF|FAIL|on=False" obj/patchcheck.txt | head; echo "NOT RELEASED"; exit 1; }
-grep -E "G MENU|BLASTS|DRIVE OK|COST OK|BLUEPRINT OK|BLOCK SAFE|PORT OK|MIRROR OK|DISPLAY OK|CORE OK|MOVING OK|HUNG OK|COLOUR OK|ESCORT OK 3664853177|FAIL|drive component present|unlocked at start" obj/contentcheck-shown.txt
+grep -E "G MENU|BLASTS|DRIVE OK|COST OK|BLUEPRINT OK|STORAGE OK|BLOCK SAFE|PORT OK|MIRROR OK|DISPLAY OK|CORE OK|MOVING OK|HUNG OK|COLOUR OK|ESCORT OK 3664853177|FAIL|drive component present|unlocked at start" obj/contentcheck-shown.txt
 # So many drives, ports (each on the server and in the player's game) and mirrors we have (tools/contentcheck/OurDrives.cs): every one of them has to come through.
 read -r DRIVES PORTS MIRRORS MOVING CORES < <(sed -n 's/^OURS //p' obj/contentcheck-shown.txt)
 all() { [ "${2:-0}" -gt 0 ] && [ "$(grep -c "^$1" obj/contentcheck-shown.txt)" = "$2" ] || { echo "NOT RELEASED: $3"; exit 1; }; }
@@ -65,8 +72,10 @@ all() { [ "${2:-0}" -gt 0 ] && [ "$(grep -c "^$1" obj/contentcheck-shown.txt)" =
 all "BLOCK SAFE" "$DRIVES" "a drive block is no longer the one players have (tools/contentcheck/BlockSheet.cs)"
 # Nor with a server's costs that are forgotten in the next world.
 all "COST OK" 2 "a block doesn't cost what the server's config says (tools/contentcheck/CostProbe.cs)"
-# Nor with a drive that comes full or hot out of a blueprint in survival.
-all "BLUEPRINT OK" "$DRIVES" "a blueprint of a drive brings its charge along (tools/contentcheck/SurvivalProbe.cs)"
+# Nor with a drive that comes full, hot or with ice out of a blueprint in survival.
+all "BLUEPRINT OK" "$DRIVES" "a blueprint of a drive brings its charge or its ice along (tools/contentcheck/SurvivalProbe.cs)"
+# Nor with a storage for ice that takes something else, holds more or less, or isn't the last part of its block.
+all "STORAGE OK" "$DRIVES" "the storage of a generator is not as it should be (tools/contentcheck/StorageProbe.cs)"
 # Nor with one whose conveyor port joins less than the game's own does, or whose mirror would show its lights the wrong way.
 all "PORT OK" "$PORTS" "a drive's conveyor port doesn't fit the game's (tools/contentcheck/PortProbe.cs)"
 all "MIRROR OK" "$MIRRORS" "a drive's mirror lies wrong (tools/contentcheck/MirrorProbe.cs)"
@@ -84,6 +93,10 @@ OLDWORLDS="${OLDWORLDS:-tools/selftest/oldworlds}"
 if [ "$OLDWORLDS" = none ]; then echo "NOT CHECKED: worlds of older versions"
 elif [ ! -f "$OLDWORLDS/run.sh" ]; then echo "NOT RELEASED: the trial with worlds of older versions isn't in this source (OLDWORLDS=<its folder> says where it is, OLDWORLDS=none goes without)"; exit 1
 else bash "$OLDWORLDS/run.sh" "$OUT/WormholeDrive.dll" || { echo "NOT RELEASED: a world of an older version doesn't come back as it was"; exit 1; }; fi
+# Nor when players could not go back: a world, blueprints and an open gate that this very DLL saves, opened by the 0.8.32 that was published.
+if [ "$GOBACK" = none ]; then echo "NOT CHECKED: whether worlds can go back to 0.8.32 (GOBACK=none). NOT TO BE PUBLISHED LIKE THIS"
+elif [ ! -f "$OLDWORLDS/run.sh" ]; then echo "NOT RELEASED: the trial of going back isn't in this source (GOBACK=none goes without)"; exit 1
+else bash "$OLDWORLDS/run.sh" back "$OUT/WormholeDrive.dll" "$GOBACK/WormholeDrive.dll" || { echo "NOT RELEASED: a world of this version can't go back to 0.8.32"; exit 1; }; fi
 # The server's start command: the game's own plugin loader must find us through it.
 dotnet build tools/startcheck -c Release --nologo -v q > obj/build-startcheck.txt || { cat obj/build-startcheck.txt; exit 1; }
 DOTNET_STARTUP_HOOKS="$(cygpath -w "$OUT/WormholeDrive.dll")" tools/startcheck/bin/Release/net10.0-windows/startcheck.exe "$GAME" "$(cygpath -w "${TMPDIR:-/tmp}/wormhole-startcheck")" </dev/null > obj/startcheck.txt 2>&1 || true

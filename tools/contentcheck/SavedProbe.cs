@@ -1,7 +1,8 @@
 using System.Reflection; using Keen.Game2.Simulation.WorldObjects.CubeBlocks; using Keen.VRage.Library.Definitions; using Keen.VRage.Library.Filesystem; using Keen.VRage.Library.Localization; using Keen.VRage.Library.Utils;
 /// Does this build still understand everything that released versions have written into players' worlds (SavedRecord)? Nothing may be gone or be something else, but for a block that the plugin's
 /// list replaces by one that fits exactly where it stood. What is new has to go on record before it is released: what isn't on it, the next version could lose unseen.
-/// WORMHOLE_SAVED=new puts it there.
+/// WORMHOLE_SAVED=new puts it there. Only what a generator saves of itself is closed for good: that has to be what 0.8.32 has, no more and no less (SavedRecord.GoBackTo),
+/// and the generators that 0.8.32 knows get no part more either.
 sealed class SavedProbe(Assembly plugin) {
   readonly List<SavedThing> _now = new SavedThings(plugin).All(), _record = SavedRecord.Read(); readonly Successors _successors = new(plugin); readonly HashSet<string> _wrong = [];
 
@@ -9,7 +10,8 @@ sealed class SavedProbe(Assembly plugin) {
   void Wrong(string sentence) { if (_wrong.Add(sentence)) Console.WriteLine($"FAIL|saved: {sentence}"); }
 
   void Judge() {
-    var fresh = _now.Where(n => !_record.Any(r => r.SameAs(n) && (r.Is == n.Is || !IsAnId(n)))).ToList();
+    JudgeFields(); JudgeParts();
+    var fresh = _now.Where(n => n.File != SavedRecord.Fields && !_record.Any(r => r.SameAs(n) && (r.Is == n.Is || !IsAnId(n)))).ToList();
     if (Environment.GetEnvironmentVariable("WORMHOLE_SAVED") == "new") { SavedRecord.Add(fresh); Console.WriteLine($"SAVED RECORD: {fresh.Count} lines added, {_record.Count} were there"); return; }
     if (_record.Count == 0) { Wrong("the record is empty (tools/contentcheck/saved)"); return; }
     var blocks = _record.Where(IsBlock).ToArray();
@@ -22,6 +24,25 @@ sealed class SavedProbe(Assembly plugin) {
     foreach (var group in fresh.GroupBy(n => (n.File, n.Of))) Wrong($"new and not on record yet (WORMHOLE_SAVED=new bash tools/contentcheck/run.sh puts it in saved/{group.Key.File}.txt): {group.Key.Of}: {string.Join(", ", group.Take(6).Select(n => n.Name))}{(group.Count() > 6 ? $" and {group.Count() - 6} more" : "")}");
     if (_wrong.Count == 0) Console.WriteLine($"SAVED OK: all {_record.Count} things that worlds hold since {_record.Select(r => r.Since).MinBy(Version.Parse)} are there as they were ({blocks.Length} blocks, {string.Join(", ", _record.Where(r => r.File != SavedRecord.Blocks).GroupBy(r => r.File).Select(g => $"{g.Count()} {g.Key}"))}); {_successors.All.Count} IDs replaced");
   }
+  /// The game refuses a world in which a generator has a field, or anything else of ours, that the plugin of that moment doesn't have. So who goes back to the version that is out would lose
+  /// the whole world by any field that came since, and the new one can only be as that version is.
+  void JudgeFields() {
+    const string why = $"{SavedRecord.GoBackTo} doesn't open a world with it, so nobody could go back. A new setting goes behind the drive's name (Rules/SavedName.cs)";
+    var was = _record.Where(r => r.File == SavedRecord.Fields).ToList(); var now = _now.Where(n => n.File == SavedRecord.Fields).ToList();
+    foreach (var late in was.Where(r => r.Since != SavedRecord.GoBackTo)) Wrong($"saved/{SavedRecord.Fields}.txt has {late.Name} since {late.Since}: {why}");
+    foreach (string type in new SavedThings(plugin).Saved.Where(t => was.All(r => r.Of != t))) Wrong($"{type} is saved, and is new: {why}");
+    foreach (var more in now.Where(n => was.Any(r => r.Of == n.Of) && !was.Any(r => r.SameAs(n)))) Wrong($"the saved field {more.Name} of {more.Of.Split('.')[^1]} is new: {why}");
+    foreach (string type in was.Select(r => r.Of).Distinct()) if (was.Where(r => r.Of == type).Select(r => r.Name) is var order && now.Where(n => n.Of == type).Select(n => n.Name) is var here && order.Order().SequenceEqual(here.Order()) && !order.SequenceEqual(here)) Wrong($"the saved fields of {type.Split('.')[^1]} stand in another order than in {SavedRecord.GoBackTo}");
+  }
+
+  /// A part more on a block that this version has would be dropped there without a word, with all that is in it. The blocks that came later it doesn't know at all: they are left out whole,
+  /// so only they may get more parts, as they got the storage for ice in 0.14.0.
+  void JudgeParts() {
+    foreach (var block in _record.Where(r => IsBlock(r) && r.Since == SavedRecord.GoBackTo))
+      foreach (var more in _now.Where(n => n.File == SavedRecord.Blocks && n.Of == block.Of && n.Name.StartsWith("part ") && !_record.Any(r => r.SameAs(n) && r.Since == SavedRecord.GoBackTo)))
+        Wrong($"{block.Of} has a {more.Name[5..]} that it didn't have in {SavedRecord.GoBackTo}: what is saved in it would be lost to who goes back. Only blocks that {SavedRecord.GoBackTo} doesn't know may get another part");
+  }
+
   static bool IsBlock(SavedThing thing) => thing is { File: SavedRecord.Blocks, Name: "block" };
   /// (A block that is replaced under the same name has another ID, definition and text, and a tile of the menu another ID: the old ones stay on record beside the new. A part's key may not change.)
   static bool IsAnId(SavedThing thing) => thing.File == SavedRecord.Menu || thing.File == SavedRecord.Blocks && !thing.Name.StartsWith("part ");

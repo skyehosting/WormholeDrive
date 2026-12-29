@@ -1,5 +1,6 @@
 """Everything the game needs to know of one of our drives as a block: definitions, tile in the build menu, compositions, prefabs."""
 from definitions import CATEGORIES, CB, SLOT_BLOCK, SLOT_BREAK, SLOT_MODEL, TERMINAL, BuildStages, G, base, dummy
+from ice_storage import IceStorage
 
 CONVEYORS = "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.ResourceDistribution.Conveyors.ConveyorComponent"
 CONVEYOR_RULES, CONVEYOR_HOLE = "aac92875-aa46-4d0f-af17-4b95e80364c6", "29d45e5b-2ddf-4ba5-9031-885260550947"    # the game's own: how any block with ports works, and what a port is
@@ -64,10 +65,10 @@ class DriveBlock:
         self._defs.write(self.name + "_Block", CB + "PowerableBlockDefinitionObjectBuilder", block)
 
     def _halves(self):
-        """The server's and the client's: the reactor's, with who may use it, conveyors and what moves put in (the drive itself: add_plugin_parts.py)."""
+        """The server's and the client's: the reactor's, with who may use it, conveyors, its storage for ice and what moves put in (the drive itself: add_plugin_parts.py)."""
         n = self.name; own = {SLOT_BLOCK: n + "_Block", SLOT_MODEL: n + "_BlockModel", SLOT_BREAK: n + "_Breakable"}; permissions, animation, parts, conveyors = (G("slot" + s) for s in ("Permissions", "Anim", "Subparts", "Conveyors"))
-        moves = (animation, "Game2:Keen.Game2.Simulation.GameSystems.RigidAnimations.FunctionalBlockAnimationControllerComponent", None, "FunctionalBlockAnimationControllerComponent"); ports = (conveyors, CONVEYORS, CONVEYOR_RULES, "ConveyorComponent")
-        self._defs.composition(n + "_ServerComposition", "d6b1a072-ef93-47fe-836d-165b00dac2dc", own, [(permissions, CB + "BlockPermissionsComponent", None, "BlockPermissionsComponent"), moves, ports])
+        moves = (animation, "Game2:Keen.Game2.Simulation.GameSystems.RigidAnimations.FunctionalBlockAnimationControllerComponent", None, "FunctionalBlockAnimationControllerComponent"); ports = (conveyors, CONVEYORS, CONVEYOR_RULES, "ConveyorComponent"); ice = IceStorage(n, self._drive.name); ice.write(self._defs)
+        self._defs.composition(n + "_ServerComposition", "d6b1a072-ef93-47fe-836d-165b00dac2dc", own, [(permissions, CB + "BlockPermissionsComponent", None, "BlockPermissionsComponent"), moves, ports, ice.part])
         self._defs.composition(n + "_ClientComposition", "5931874e-15e7-4b21-aee9-68a125b76778", own, [(parts, "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsComponent", G(n + "_ConditionalSubParts"), "ConditionalSubPartsComponent"), moves, ports])
-        self._defs.prefab(n + "_Server", "1fa87190-7256-4125-9fda-29ce92b98f86", n + "_ServerComposition", [(permissions, {"$Type": CB + "BlockPermissionsObjectBuilder", "AccessType": None, "AccessGroup": None}), (animation, None), (conveyors, None)])
+        self._defs.prefab(n + "_Server", "1fa87190-7256-4125-9fda-29ce92b98f86", n + "_ServerComposition", [(permissions, {"$Type": CB + "BlockPermissionsObjectBuilder", "AccessType": None, "AccessGroup": None}), (animation, None), (conveyors, None), ice.empty])
         self._defs.prefab(n + "_Client", "57ffe0a6-678c-4090-afc8-b344b970f474", n + "_ClientComposition", [(parts, None), (animation, None), (conveyors, None)]); self._defs.binding(n)

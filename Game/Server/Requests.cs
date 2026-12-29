@@ -83,7 +83,7 @@ internal sealed class Requests(Session session, WhoIsWhere people, DriveAccess a
             return;
         string version = hello.Name ?? "?"; // (a build that doesn't know its own: it is new enough to say hello)
         _older.SaidHello(client.Id, version);
-        if (VersionNotes.Lacks(version))
+        if (!VersionNotes.StoresIce(version))
             news.To(client, new News { Notice = VersionNotes.ToPlayer(version, PluginVersion.Text) });
         if (_logged.Count < 500 && _logged.Add($"hello {client.Id} {PlaceBook.Clean(hello.Name)}"))
             Log.Write($"{NameOf(client)} plays with WormholeDrive {PlaceBook.Clean(hello.Name)}.");
@@ -95,7 +95,7 @@ internal sealed class Requests(Session session, WhoIsWhere people, DriveAccess a
     /// <summary>Whether a player's game is known to be older than 0.9.0.</summary>
     public bool Older(ClientId client) => _older.Silent(client.Id);
 
-    /// <summary>Every second: tells whoever plays with a version that lacks blocks this server has, once.</summary>
+    /// <summary>Every second: tells whoever plays with a version that lacks something of the blocks this server has, once.</summary>
     public void Tick(double now)
     {
         if (now - _lookedAt < 1 && now >= _lookedAt)

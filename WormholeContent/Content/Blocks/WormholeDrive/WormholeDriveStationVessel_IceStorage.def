@@ -1,0 +1,21 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "935b38dc-2e47-54c9-9960-e1c8d262d870",
+    "MaxStacks": null,
+    "MaxMass": 16800,
+    "WhitelistedItems": [
+      "6ae64849-8c10-4341-88da-dbe385cbb3bb"
+    ],
+    "WhitelistedTypes": "PresetAll",
+    "InventoryName": "WormholeIceStorage",
+    "PreventStockpilingFromRemovingItems": true,
+    "PreventStockpilingFromAddingItems": true,
+    "ExcludeFromCapacityStats": false
+  }
+}

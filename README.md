@@ -27,26 +27,26 @@ SE2 Online.
 
 ### The ship generators
 
-Only one works on a ship at a time. Their conveyor ports are the game's own, and take the ice a generator is cooled with.
+Only one works on a ship at a time. Their conveyor ports are the game's own. Through them a generator pulls the ice it is cooled with out of your containers, into a storage of its own.
 
 Three classes, each for a kind of ship: quick and short, far and slow, and one between the two. Each has a Prototech generator, a smaller
 block, white until you paint it, that does the same half as far again and opens half as wide again, charges and cools one and a half times as fast, and costs far more to build.
 Each comes in its own colour. Paint takes to its big outer plates only: labels, lights, edges and the machine inside stay as they are.
 
-| | Made for | 1,000 km take | Charges with | Stores | Cools, a second | Ports | Parts |
-|---|---|---|---|---|---|---|---|
-| **Performance** (Vesper Driveworks) | fighters, scouts | 24 s | 12 MW | 0.8 MWh | 14° | one small, back | 14 + 6 |
-| **Industrial** (Karrow Heavy Works) | haulers, miners | 35 s | 20 MW | 5.4 MWh | 10° | one large, back | 44 + 18 |
-| **Military** (Halberd Ordnance) | warships | 48 s | 24 MW | 22 MWh | 8° | two large, back and right | 116 + 48 |
-| **Prototech Performance** | fighters, scouts | 20 s | 18 MW | 1.2 MWh | 21° | one small, back | 66 + 28 |
-| **Prototech Industrial** | haulers, miners | 30 s | 30 MW | 10 MWh | 15° | one large, back | 225 + 87 |
-| **Prototech Military** | warships | 40 s | 36 MW | 42 MWh | 12° | one large, back | 422 + 175 |
+| | Made for | 1,000 km take | Charges with | Stores | Cools, a second | Ice inside | Ports | Parts |
+|---|---|---|---|---|---|---|---|---|
+| **Performance** (Vesper Driveworks) | fighters, scouts | 24 s | 12 MW | 0.8 MWh | 14° | 3,500 kg | one small, back | 14 + 6 |
+| **Industrial** (Karrow Heavy Works) | haulers, miners | 35 s | 20 MW | 5.4 MWh | 10° | 9,000 kg | one large, back | 44 + 18 |
+| **Military** (Halberd Ordnance) | warships | 48 s | 24 MW | 22 MWh | 8° | 20,000 kg | two large, back and right | 116 + 48 |
+| **Prototech Performance** | fighters, scouts | 20 s | 18 MW | 1.2 MWh | 21° | 5,000 kg | one small, back | 66 + 28 |
+| **Prototech Industrial** | haulers, miners | 30 s | 30 MW | 10 MWh | 15° | 15,000 kg | one large, back | 225 + 87 |
+| **Prototech Military** | warships | 40 s | 36 MW | 42 MWh | 12° | 35,000 kg | one large, back | 422 + 175 |
 
 Parts: what it needs to work + what completes it. No trip takes less than about 12 s: its exit has to open first.
 A wormhole is 2.5 times as wide as the ship, or up to 5 times if the pilot wants it, as far as the generator can. A large ship gets the widest
 the generator can open, as long as that is at least 1.5 times as wide as the ship, for the power of one 2.5 times as wide. A full generator has the power for its widest wormhole over its longest jump.
 
-Every one of these numbers is a setting, for each generator on its own; `TravelTime` makes every trip longer or shorter.
+Every one of these numbers but the ice inside is a setting, for each generator on its own; `TravelTime` makes every trip longer or shorter.
 
 Mirror, displays and lamps show how a generator stands: **light blue** ready, **orange** opening a wormhole or holding one, **red** charging or
 cooling (the ring fills like a gauge), **dark** off. The older 7.5 m generator, its small version and the older station generator have left the G menu;
@@ -59,7 +59,9 @@ what is built and blueprints that have one keep working.
 - **Docked ships come along** as they are docked, and ships that fly in one after another share the tunnel and see each other in it.
 - **Known Signatures:** the panel keeps a list of the stations and points you have found. Pick one, and the wormhole leads there, whichever way
   your ship points.
-- **It needs cooling:** ice or hydrogen. Without either the generator overheats and explodes.
+- **It needs cooling:** ice or hydrogen. While it cools with ice it pulls what its heat takes out of your containers into its own storage, so it goes on
+  after you have undocked, and the rest is left for others.
+  Without either the generator overheats and explodes.
 - **Never fly in from behind:** the orange back leads into a dark passage full of lightning that tears at your ship. A flickering *DANGER!* at the top of
   your screen warns you in time.
 - **On a station** a station generator holds a gate open to another station's generator, however far away, for as long as both can power and cool it.
@@ -161,12 +163,24 @@ Close the game (or stop the server) and replace the whole `WormholeDrive` folder
 block in the place of an old one, your worlds, ships and blueprints change over as they are loaded: same place, same way round, with the settings, the
 paint and the owner they had.
 
-### Updating from 0.8.32, or anything before 0.13.0
-**Copy your world first,** its whole folder, and your `config.json`. Once 0.13.0 or later has saved a world with a wormhole generator in it,
-an old one or a new one, the older versions can't open that world any more. Going back takes the copy of the world, the old `config.json` and the old
-`WormholeDrive` folder together.
+**Coming from 0.13:** since 0.14.0 each generator but the three oldest has a storage for ice of its own, and those you have built get theirs, empty, as
+the world is loaded. You can still go back to 0.13.13: it opens your world with all its generators, only the ice inside them is gone, and a failsafe that
+was switched off or a wormhole's own width is as in a new generator there.
 
-What you have built stays, and so do your settings. The blocks have a new name: a *Wormhole Jump Drive* is a *Wormhole Generator* now. What else is
+### Your worlds can go back to 0.8.32
+A world that 0.14.0 has saved opens in 0.8.32 too. The three generators that 0.8.32 has stand there as they stood, with their settings, and a station gate
+that was open opens again. The newer generators don't exist in 0.8.32: it leaves them out and loads the rest, and what was held together only by one of them
+comes apart. Once 0.8.32 has saved the world, they are gone for good.
+
+- **A world last saved by 0.13.0 to 0.13.13** doesn't open in 0.8.32. Open it with 0.14.0 and save it once, then it does.
+- **Without the plugin** a world with a wormhole generator in it doesn't open, whatever version saved it. Put the plugin back, and it does.
+
+### Updating from 0.8.32, or anything before 0.13.0
+Your worlds open, with everything you have built. They can go back to 0.8.32 as well, without the newer generators (see above). A copy of the world's folder
+and of your `config.json` is still the surest way back. Put that `config.json` back too: 0.8.32 reads a `StationMaxKm` of 0, any distance, as 1 km. Your list of places
+is gone once 0.8.32 has saved the world.
+
+Your settings stay too. The blocks have a new name: a *Wormhole Jump Drive* is a *Wormhole Generator* now. What else is
 different is in [docs/README.md](docs/README.md#updating-from-0832-or-anything-before-0130).
 
 ### What does it cost? (benchmark)

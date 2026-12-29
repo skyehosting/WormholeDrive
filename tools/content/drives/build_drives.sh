@@ -4,7 +4,8 @@
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"; W="$(cygpath -m "$HERE")"; OUT="$HERE/../../../obj"; mkdir -p "$OUT"; O="$(cygpath -m "$(cd "$OUT" && pwd)")"
 BLENDER="${BLENDER:-C:/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe}"
-fresh() { cat "$HERE"/*.py "$HERE"/../needle/{solids,blender_mesh}.py | sha256sum | cut -c1-32; }
+# (Not from the two that only write definitions. And whatever line ends git has given the files here: they are the same files.)
+fresh() { for one in "$HERE"/*.py "$HERE"/../needle/{solids,blender_mesh}.py; do case "$one" in */drive_block.py | */ice_storage.py) ;; *) cat "$one" ;; esac; done | tr -d '\r' | sha256sum | cut -c1-32; }
 NOW="$(fresh)"; [ "$(cat "$OUT/DriveModels/made_from" 2>/dev/null)" = "$NOW" ] && { echo "drives unchanged"; exit 0; }
 # (LOG: where it writes, when several run at once.)
 blender() { local log="$OUT/${LOG:-blender}.log"; timeout 900 nice -n 10 "$BLENDER" -b --factory-startup --python-exit-code 1 -t 6 -P "$W/$1" -- "${@:2}" > "$log" 2>&1 || true; grep -aE "^MADE|^DONE|^TOUCH|Error|error|line [0-9]+" "$log" || true; grep -aq "^DONE\|^PORT" "$log" && ! grep -aq "script failed" "$log"; }

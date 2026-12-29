@@ -41,11 +41,15 @@ static class Harness {
       var set = t.GetAwaiter().GetResult(); Console.WriteLine($"PUSHED {s} in {sw.Elapsed.TotalSeconds:0.0}s"); return set;
     }
     foreach (var s in new[] { "Core", "World" }) {
-      try { var set = Push(s); if (s == "Core") Probe.Core(); else { SavedProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1]))); Probe.World(); OurDrive.Count(); MovingProbe.Run(); HungProbe.Run(); PlacedColourProbe.Run(); DriveProbe.Run(); SurvivalProbe.Run(); BlockSheetProbe.Run(); PortProbe.Run(); BalanceReport.Run(); ModelReport.Run(Path.GetDirectoryName(Path.GetFullPath(extra[0]))); EscortProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1])));
+      try { var set = Push(s); if (s == "Core") Probe.Core(); else { SavedProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1]))); Probe.World(); OurDrive.Count(); MovingProbe.Run(); HungProbe.Run(); PlacedColourProbe.Run(); DriveProbe.Run(); SurvivalProbe.Run(); StorageProbe.Run(); BlockSheetProbe.Run(); PortProbe.Run(); BalanceReport.Run(); ModelReport.Run(Path.GetDirectoryName(Path.GetFullPath(extra[0]))); EscortProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1])));
           // (Last: as for a world with other mods, all of the game's definitions are thrown away and made anew.)
           CostProbe.Run(() => { IDisposable old = null; Singleton<DefinitionManager>.Instance.PopDefinitionSet(set, d => old = d); old?.Dispose(); Push(s); }); } }
-      catch (Exception e) { Console.WriteLine($"PUSH {s} FAILED: " + e.ToString()[..Math.Min(6000, e.ToString().Length)]); break; }
+      catch (Exception e) { Console.WriteLine($"FAIL|the game can't load our content ({s}): " + e.ToString()[..Math.Min(6000, e.ToString().Length)]); break; }
     }
+    // (Whether each file is the one that was built, the game finds out on the side, and writes what isn't into its log: run.sh looks there.)
+    var files = FileSystem.Content.Validator; var since = System.Diagnostics.Stopwatch.StartNew(); bool all;
+    do host.UpdateQueue.ProcessQueue(); while (!(all = files.WaitForPendingFileIntegrityChecks(TimeSpan.FromMilliseconds(50))) && since.Elapsed.TotalMinutes < 1);
+    host.UpdateQueue.ProcessQueue(); if (!all) Console.WriteLine("FAIL|the game was not done looking at our files after a minute");
     Log.Default?.Flush(); Console.Out.Flush();
     Environment.Exit(0); return 0;
   }

@@ -28,8 +28,12 @@ internal sealed class TeleportMarks
         if (_marks.Count == 0)
             return;
         foreach ((Entity grid, KeptMark mark) in _marks.ToList())
+        {
             if (grid.Gone() || !mark.Step(now) || !Mark(grid))
                 _marks.Remove(grid);
+            else
+                Hooks.SolidInPlace.Run(() => PartsAfterJump.Look(grid.Data));
+        }
     }
 
     private bool Mark(Entity grid)

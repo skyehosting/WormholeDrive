@@ -75,7 +75,7 @@ internal sealed class Wormhole
     /// <summary>One that stands again to let out who was saved in it, still belonging to the drives their note names.</summary>
     public static Wormhole Restored(long id, TripNote note) => new(id, null, null, note.Kilometres)
     {
-        DarkSeconds = note.Dark ? note.Seconds : null, Again = true, Owners = note.Owners ?? [], OwnersGate = note.OwnersGate, Kind = note.Drive, Round = note.Round ?? [], Goal = FlightGoal.From(note.Goal),
+        DarkSeconds = note.Dark ? note.Seconds : null, Again = true, Owners = [.. (note.Owners ?? []).Select(o => SavedName.Read(o).Id)], OwnersGate = note.OwnersGate, Kind = note.Drive, Round = note.Round ?? [], Goal = FlightGoal.From(note.Goal),
     };
 
     /// <summary>Digs the dark passage: in by the back of one of another wormhole's mouths, out at an exit of its own.</summary>

@@ -37,6 +37,7 @@ internal sealed class GateRestore(GateLinks gates)
                 End(drive); // the other end has moved on: this end must not stay "linked" with no gate
                 continue;
             }
+            drive.LinkTo(partner); // (while the gate waits, for power say, a save has to know the other end as well)
             if (string.CompareOrdinal(drive.GateId, partner.GateId) > 0 || server.Holding(partner) != null)
                 continue;
             if (GateLinks.SameStation(drive, partner))

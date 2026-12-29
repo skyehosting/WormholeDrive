@@ -46,8 +46,10 @@ internal static class Hooks
     public static Feature Dangers = null!;
     public static Feature PassThrough = null!;
     public static Feature OneWeight = null!;
+    public static Feature PartLater = null!;
     public static Feature AtRest = null!;
     public static Feature InOneStep = null!;
+    public static Feature SolidInPlace = null!;
     public static Feature StationNetwork = null!;
     public static Feature SaveTrips = null!;
     public static Feature NoFastTravel = null!;
@@ -59,6 +61,7 @@ internal static class Hooks
     public static Feature HalfShading = null!;
     public static Feature OwnColours = null!;
     public static Feature Successors = null!;
+    public static Feature Versions = null!;
 
     private static readonly ConditionalWeakTable<Session, StrongBox<bool>> Simulates = new();
 
@@ -189,7 +192,16 @@ internal static class Hooks
         {
             f.Prefix("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "ProcessSharedMotionTypeChanges", typeof(Hooks), nameof(BeforeJoined), args: Type.EmptyTypes);
             f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "_bodyMotionTypeChanges");
+            f.Need("who is joined to others (SharedMotionData)", () => JoinOnArrival.Possible);
             f.Postfix("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "ComputeGroupMassProperties", typeof(Hooks), nameof(AfterWeighed));
+            f.NeedProperty(typeof(SessionComponent), "Session");
+        });
+        // Off, a ship from which something undocks in the very step of its jump is solid metres beside where it is seen from then on.
+        PartLater = Feature.Define("Ships that undock as they jump are taken apart once they are there", f =>
+        {
+            f.Prefix("Keen.VRage.Physics.Havok.Constraints.HavokSharedMotionConstraintManager", "Process", typeof(Hooks), nameof(BeforeParted), args: Type.EmptyTypes);
+            f.NeedField("Keen.VRage.Physics.Havok.Constraints.HavokSharedMotionConstraintManager", "_multiEntity");
+            f.NeedField("Keen.VRage.Physics.Havok.Constraints.HavokSharedMotionConstraintManager", "_pendingRemovals");
             f.NeedProperty(typeof(SessionComponent), "Session");
         });
         AtRest = Feature.Define("Nothing flies past its place as it jumps (players)", f =>
@@ -208,6 +220,14 @@ internal static class Hooks
             f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "_groups");
             f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionGroupInfo", "Bodies");
             f.NeedProperty("Keen.VRage.Physics.Havok.HavokSessionComponent", "SharedMotion");
+        });
+        // Off, a part of a ship that is built or changes shape in flight can stay solid beside where it is seen, and all of them after a jump:
+        // then its ports can't be used.
+        SolidInPlace = Feature.Define("Parts of a moving ship are solid where they are seen", f =>
+        {
+            f.Postfix(SectionPlaces.Owner, SectionPlaces.Makes, typeof(Hooks), nameof(AfterPartsMade));
+            f.Need("the way to move a part of a ship's body", () => SectionPlaces.Possible);
+            f.Need("the way to have a ship's parts looked at", () => PartsAfterJump.Possible);
         });
         Hotbar = Feature.Define("Wormhole drive hotbar actions", f =>
             f.Postfix("Keen.Game2.Simulation.WorldObjects.CubeBlocks.Toolbar.BlockToolbarServerComponent", "TryGetDetailModelType", typeof(Hooks), nameof(FindPanel)));
@@ -277,6 +297,18 @@ internal static class Hooks
             foreach (string gone in SuccessorReader.Missing())
                 f.Need($"{gone} in what a save keeps", () => false);
         });
+        // Off, a drive can't be built between a player and a server of which only one has a storage for ice in it, and a world in which such a one was projected may not load.
+        Versions = Feature.Define("Drives of versions with and without a storage for ice", f =>
+        {
+            const string Stories = "Keen.Game2.Simulation.GameSystems.BlockPlacement.BlockPlacerNetworkStories", Read = "Keen.VRage.DCS.ObjectBuilders.EntityObjectBuilderObjectBuilder+Serializer";
+            foreach (string read in new[] { "DeserializeInto", "DeserializeIntoSlow" })
+                f.Postfix(Read, read, typeof(OtherVersions), "Arrived", pick: m => m.GetParameters() is [{ ParameterType.Name: "BinaryDeserializationContext&" }, { ParameterType.Name: "EntityObjectBuilderObjectBuilder&" }, _]);
+            f.Prefix(Stories, "PlaceStandalone", typeof(OtherVersions), "PlacedAlone");
+            f.Prefix(Stories, "PlaceOnGrid", typeof(OtherVersions), "PlacedOnGrid");
+            f.Prefix(Stories, "PlaceOnProjection", typeof(OtherVersions), "PlacedOnProjection");
+            f.Prefix(typeof(Keen.VRage.DCS.Serialization.EOBUpdateContext), "PrepareMigrations", typeof(OtherVersions), "BeforeSave");
+            f.Prefix(typeof(Keen.VRage.DCS.Serialization.EOBUpdateContext), "Migrate", typeof(OtherVersions), "BeforeBlock");
+        });
         // Off, a drive is placed in the palette's colour like any other block.
         OwnColours = Feature.Define("Our drives are placed in their own colours (players)", f =>
         {
@@ -301,13 +333,19 @@ internal static class Hooks
         if (Simulates.GetValue(__instance, s => new StrongBox<bool>(IsServer(s))).Value)
             WormholeServer.Update(__instance);
         else
+        {
             DockedReplica.Tick(__instance);
+            SolidInPlace.Run(() => PartsAfterJump.Tick(__instance));
+        }
     });
 
     /// <summary>As a world's physics starts, just before it reads which layers touch.</summary>
     private static void BeforeLayerTable(Keen.VRage.Core.Game.Definitions.EntityLayerConfiguration configuration) => PassLayers.Add(configuration);
 
     private static bool BeforeJoined(SessionComponent __instance, in Keen.VRage.Library.Memory.Set<Keen.VRage.DCS.Accessors.DEntity> ____bodyMotionTypeChanges) => !JoinOnArrival.Waits(__instance, in ____bodyMotionTypeChanges);
+
+    private static bool BeforeParted(SessionComponent ____multiEntity, Keen.VRage.Library.Memory.Buffer<(Keen.VRage.DCS.Accessors.DEntity A, Keen.VRage.DCS.Accessors.DEntity B)> ____pendingRemovals) =>
+        ____pendingRemovals.Count == 0 || !PartLater.Run(() => PartOnArrival.Waits(____multiEntity, ____pendingRemovals), false);
 
     private static void AfterWeighed(SessionComponent __instance, in Keen.VRage.Library.Memory.Set<Keen.VRage.DCS.Accessors.DEntity> bodies, ref WorldTransform referenceTransform) =>
         GroupWeight.Weighed(__instance, in bodies, ref referenceTransform);
@@ -321,9 +359,15 @@ internal static class Hooks
 
     private static void AfterSteered(Keen.VRage.DCS.Accessors.DEntity body, in WorldTransform wt, SessionComponent havokSessionComponent, bool __state)
     {
-        if (__state)
-            JumpPlacing.Rest(havokSessionComponent, body, in wt);
+        if (!__state)
+            return;
+        JumpPlacing.Rest(havokSessionComponent, body, in wt);
+        Jumped(havokSessionComponent, body);
     }
+
+    private static void Jumped(SessionComponent physics, Keen.VRage.DCS.Accessors.DEntity body) => SolidInPlace.Run(() => PartsAfterJump.Note(physics, body));
+
+    private static void AfterPartsMade(object __instance) => SolidInPlace.Run(() => SectionPlaces.Made(__instance));
 
     private static void AfterCameraUpdate(object __instance) => Effects.Run(() => ClientHooks.Frame(__instance));
 

@@ -12,7 +12,7 @@
     <!-- 13, not latest: the game's code generators fail on newer language versions. -->
     <LangVersion>13</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.13.13</Version>
+    <Version>0.14.0</Version>
     <!-- Never raise this one. The game writes it into every message, and only a plugin with the same number or a higher one can read
          the message: with it fixed, server and players hear each other whatever version each has. Game\PluginVersion.cs says the real one. -->
     <AssemblyVersion>0.8.0.0</AssemblyVersion>
@@ -23,6 +23,9 @@
          BitCompressed (the network format), exactly as in the game's compiled types; only types that opt into that format
          get its branch. The warning is in generated code we can't change. -->
     <NoWarn>$(NoWarn);CS1685;CS8509</NoWarn>
+    <!-- A code generator that fails is only a warning to the compiler, and what it would have written isn't in the DLL then. The game's own
+         write how our types are saved: a build without that must not come out. -->
+    <WarningsAsErrors>$(WarningsAsErrors);CS8784;CS8785</WarningsAsErrors>
     <Deterministic>true</Deterministic>
     <PathMap>$(MSBuildProjectDirectory)=/_/$(MSBuildProjectName)</PathMap>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
@@ -73,6 +76,7 @@
     <!-- The game's own generators write the saving, syncing and networking code of the block's component. -->
     <Analyzer Include="$(Game2Dir)\VRage.Library.Generator.dll;$(Game2Dir)\VRage.DCS.Generator.dll;$(Game2Dir)\VRage.CodeAnalysis.dll;$(Game2Dir)\Scriban.dll" />
   </ItemGroup>
+
 
   <!-- Game assemblies: referenced in place, never copied. -->
   <ItemGroup>

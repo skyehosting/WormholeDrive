@@ -16,6 +16,9 @@ sealed class SavedThings(Assembly plugin) {
   /// (Only what the game itself knows how to write.)
   Type[] Written => [.. plugin.GetTypes().Where(t => typeof(ISerializable).IsAssignableFrom(t) && !t.IsAbstract).OrderBy(t => t.FullName, StringComparer.Ordinal)];
 
+  /// Every type of ours that a world can hold, those without anything in them too: a world with one is refused just the same where it isn't known.
+  public IEnumerable<string> Saved => Written.Where(t => !IsPanel(t)).Select(t => t.FullName);
+
   /// Our blocks by the composition of their server's half, which is what a world names a block by.
   public EntityCompositeDefinition[] Blocks => [.. Kinds.SelectMany(k => k.Blocks).Where(b => b.Types.ToArray().Any(t => t.Assembly == plugin)).Distinct().OrderBy(NameOf, StringComparer.Ordinal)];
   static IEnumerable<BlockKindDefinition> Kinds => Singleton<DefinitionManager>.Instance.GetDefinitionsOfTypeAndDescendants<BlockKindDefinition>();

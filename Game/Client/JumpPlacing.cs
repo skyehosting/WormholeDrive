@@ -28,7 +28,7 @@ internal static class JumpPlacing
     private unsafe delegate void Put<TWorld>(TWorld* world, DEntity body, in WorldTransform place, in RigidBodyData speed) where TWorld : unmanaged;
     private unsafe delegate void Get<TWorld>(TWorld* world, DEntity body, ref WorldTransform place, ref RigidBodyData speed) where TWorld : unmanaged;
 
-    private static readonly Func<SessionComponent, Session> WorldOf = AccessTools.MethodDelegate<Func<SessionComponent, Session>>(AccessTools.PropertyGetter(typeof(SessionComponent), "Session"));
+    internal static readonly Func<SessionComponent, Session> WorldOf = AccessTools.MethodDelegate<Func<SessionComponent, Session>>(AccessTools.PropertyGetter(typeof(SessionComponent), "Session"));
     private static readonly Lazy<Bodies> Game = new(Bind);
 
     /// <summary>Whether something is about to jump, asked right before the game steers or puts it to its next place.</summary>

@@ -55,7 +55,14 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     public bool Failsafe { get; set; } = true;
     public float GateMetres { get; set; } = 25f;
     public string GateId { get; private set; } = "";
-    public string PartnerId { get; set; } = "";
+    /// <summary>The name of the drive at the other end of its gate.</summary>
+    public string PartnerId
+    {
+        get => _partnerId;
+        set => (_partnerId, _partner) = (value, null);
+    }
+    private string _partnerId = "", _partnerSaved = "";
+    private WormholeDriveComponent? _partner;
     public bool GateOpen { get; set; }
     public double StoredKj { get; set; }
     public float CooldownLeft { get; set; }
@@ -133,15 +140,16 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     {
         JumpKm = ob.JumpKm;
         GateMetres = ob.GateMetres;
-        GateId = string.IsNullOrEmpty(ob.GateId) ? Guid.NewGuid().ToString("N") : ob.GateId;
-        PartnerId = ob.PartnerId ?? "";
+        Rules.SavedName name = Rules.SavedName.Read(ob.GateId);
+        GateId = name.Id.Length == 0 ? Guid.NewGuid().ToString("N") : name.Id;
+        (PartnerId, _partnerSaved) = (Rules.SavedName.Read(ob.PartnerId).Id, ob.PartnerId ?? "");
         GateOpen = ob.GateOpen;
         StoredKj = ob.StoredKj;
         CooldownLeft = ob.CooldownLeft;
         GatePlace = new Rules.GatePlace(ob.GateRight, ob.GateUp, ob.GateAhead, ob.GateTurn).Sane();
         Heat = new Rules.HeatState(ob.Heat, ob.HeatClimb, ob.HeatTripped, ob.HeatLoad > 0 ? ob.HeatLoad : 1);
-        (OpenSeconds, WormholeScale, CloseBehind, LightFlicker) = (ob.OpenSeconds, ob.WormholeScale, ob.CloseBehind, !ob.NoLightFlicker);
-        (Coolant, BackupCoolant, Failsafe) = (Rules.CoolantPlan.Named(ob.Coolant), !ob.NoBackupCoolant, !ob.NoFailsafe);
+        (OpenSeconds, WormholeScale, CloseBehind, LightFlicker) = (ob.OpenSeconds, name.WormholeScale, ob.CloseBehind, !ob.NoLightFlicker);
+        (Coolant, BackupCoolant, Failsafe) = (Rules.CoolantPlan.Named(ob.Coolant), !ob.NoBackupCoolant, name.Failsafe);
         Alarm = Rules.AlarmSounds.Find(ob.Alarm).Name;
     }
 
@@ -150,17 +158,33 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     {
         ob.JumpKm = JumpKm;
         ob.GateMetres = GateMetres;
-        ob.GateId = GateId;
-        ob.PartnerId = PartnerId;
+        ob.GateId = Saved;
+        ob.PartnerId = SavedPartner();
         ob.GateOpen = GateOpen;
         ob.StoredKj = StoredKj;
         ob.CooldownLeft = CooldownLeft;
         (ob.GateRight, ob.GateUp, ob.GateAhead, ob.GateTurn) = (GatePlace.Right, GatePlace.Up, GatePlace.Ahead, GatePlace.Turn);
         ob.Alarm = Alarm;
         (ob.Heat, ob.HeatClimb, ob.HeatTripped, ob.HeatLoad) = (Heat.Degrees, Heat.Climb, Heat.Tripped, Heat.Hot ? Heat.Load : 1);
-        (ob.OpenSeconds, ob.WormholeScale, ob.CloseBehind, ob.NoLightFlicker) = (OpenSeconds, WormholeScale, CloseBehind, !LightFlicker);
-        (ob.Coolant, ob.NoBackupCoolant, ob.NoFailsafe) = (Coolant is { } kind ? Rules.CoolantPlan.Name(kind) : "", !BackupCoolant, !Failsafe);
+        (ob.OpenSeconds, ob.CloseBehind, ob.NoLightFlicker) = (OpenSeconds, CloseBehind, !LightFlicker);
+        (ob.Coolant, ob.NoBackupCoolant) = (Coolant is { } kind ? Rules.CoolantPlan.Name(kind) : "", !BackupCoolant);
     }
+
+    private string Saved => new Rules.SavedName(GateId, Failsafe, WormholeScale).Write();
+
+    /// <summary>
+    /// The other end by the name it is saved under itself: 0.8.32 opens a gate again only if both name each other to the letter. Known from the
+    /// drive itself once the two have met, until then from the save. (Nothing is looked up here: a save must not fail over it.)
+    /// </summary>
+    private string SavedPartner()
+    {
+        if (_partner is { } partner)
+            _partnerSaved = partner.Saved;
+        return Rules.SavedName.Read(_partnerSaved).Id == PartnerId ? _partnerSaved : PartnerId;
+    }
+
+    /// <summary>A gate stands, or is to stand again, between this drive and another.</summary>
+    public void LinkTo(WormholeDriveComponent other) => (GateOpen, PartnerId, _partner) = (true, other.GateId, other);
 
     /// <summary>A copied or pasted drive keeps the name of the original: give it its own.</summary>
     public void Rename() => GateId = Guid.NewGuid().ToString("N");

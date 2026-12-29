@@ -66,6 +66,10 @@
         "$Value": "e671b5c7-679c-5159-b6b0-c87cf4e6a4a6"
       },
       {
+        "$Key": "WormholeIce",
+        "$Value": "5189b026-0637-5f9e-af7d-784c739f22b5"
+      },
+      {
         "$Key": "WormholeDriveComponent",
         "$Value": "ed483e13-8131-5b2c-8ad4-4389ebbea464"
       }
@@ -132,6 +136,13 @@
         "Value": {
           "Definition": null,
           "Type": "WormholeDrive:WormholeDrive.Game.Drive.WormholeDriveComponent"
+        }
+      },
+      {
+        "Key": "5189b026-0637-5f9e-af7d-784c739f22b5",
+        "Value": {
+          "Definition": "bf6f3a90-06e6-5951-8bb6-035f540c6774",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryComponent"
         }
       }
     ]

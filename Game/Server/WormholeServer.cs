@@ -496,7 +496,7 @@ internal sealed class WormholeServer
             return;
         }
         drive.Heat = drive.Heat with { Resting = false };
-        double wanted = core.Wanted(drive.Heat, seconds, running), taken = wanted > 0 ? _coolant.Take(drive, wanted, drive.Heat.Load, Plan(drive), Rules, _now, out string with) is var got ? got : 0 : Nothing(out with);
+        double wanted = core.Wanted(drive.Heat, seconds, running), taken = wanted > 0 ? _coolant.Take(drive, wanted, StillToCool(drive, running), drive.Heat.Load, Plan(drive), Rules, _now, out string with) is var got ? got : 0 : Nothing(out with);
         drive.Heat = core.Step(drive.Heat, taken, seconds, out bool critical, running);
         if (!critical && gate != null && drive.Heat.Overloading && _upkeep.HandOver(gate, drive, _now))
         {
@@ -596,6 +596,24 @@ internal sealed class WormholeServer
         return entrance.Cycle.PhaseAt(entrance.Age(_now)) == MouthPhase.Open ? core.Holding(hole.Kilometres) : 0;
     }
 
+    /// <summary>
+    /// How many degrees there are to take away until a drive is cold, as far as can be seen: what its core has, and what its open wormhole
+    /// goes on adding until it closes. A gate has no end: some minutes of it count (<see cref="IceFill.GateAhead"/>).
+    /// </summary>
+    /// <param name="running">What that adds now, in degrees a second (<see cref="HeatingBy"/>).</param>
+    private double StillToCool(WormholeDriveComponent drive, double running)
+    {
+        if (Holding(drive) is not { } hole)
+            return drive.Heat.Degrees;
+        if (hole.IsGate)
+            return CoreHeat.ToCome(drive.Heat, running, IceFill.GateAhead);
+        Mouth entrance = hole.Mouths[0];
+        double age = entrance.Age(_now), open = entrance.Cycle.OpeningSeconds;
+        if (age < open && hole.DarkSeconds == null) // (it still tears open: what it adds then can be told already)
+            running = new CoreHeat(Rules.For(drive.Size)).Holding(hole.Kilometres);
+        return CoreHeat.ToCome(drive.Heat, running, entrance.Cycle.ClosesAt - Math.Max(age, open));
+    }
+
     /// <summary>What cools a drive: as the server's rules have it, else as its panel does.</summary>
     private CoolantPlan Plan(WormholeDriveComponent drive) => CoolantPlan.For(Rules.Cooling, drive.Coolant, drive.BackupCoolant);
 
@@ -616,12 +634,7 @@ internal sealed class WormholeServer
         return 0;
     }
 
-    private string CoolantWanted(WormholeDriveComponent drive) => Plan(drive) switch
-    {
-        { Backup: not null } => "It needs ice in a container joined to the generator, or hydrogen in the tanks.",
-        { First: CoolantKind.Ice } => "It needs ice in a container joined to the generator.",
-        _ => "It needs hydrogen in the tanks.",
-    };
+    private string CoolantWanted(WormholeDriveComponent drive) => CoolantTexts.Wanted(Plan(drive), _coolant.HasStorage(drive, _now));
 
     private string HeatLine(WormholeDriveComponent drive)
     {
@@ -711,9 +724,9 @@ internal sealed class WormholeServer
                 drive.Heat = new HeatState(Math.Max(1, Math.Min(Rules.CriticalHeat * 0.6, drive.Heat.Degrees + Rules.HeatBase + Rules.HeatPer1000Km)));
                 return $"The core is at {drive.Heat.Degrees:N0}° now...";
             case DriveOrder.Ice:
-                (double ice, int boxes) = _coolant.StockIce(drive, 10_000);
+                (double? own, double beside, int boxes) = _coolant.StockIce(drive, 10_000);
                 _coolant.Forget(drive);
-                return boxes == 0 ? "No container touches the generator. Put one against any of its walls." : ice > 0 ? $"Put {ice:N0} ice in {Count(boxes, "container")}..." : "The container beside the generator is full, or doesn't take ice.";
+                return CoolantTexts.PutIn(own, beside, boxes);
             case DriveOrder.Hydrogen:
                 (double litres, int tanks) = _coolant.StockHydrogen(drive);
                 _coolant.Forget(drive);
@@ -1059,7 +1072,8 @@ internal sealed class WormholeServer
             _signatures.Linked(hole);
         _upkeep.Forget(a);
         _upkeep.Forget(b);
-        (a.GateOpen, a.PartnerId, b.GateOpen, b.PartnerId) = (true, b.GateId, true, a.GateId);
+        a.LinkTo(b);
+        b.LinkTo(a);
         Log.Write($"Gate {hole.Id} between {a.Name} and {b.Name}: {km:0} km{(hole.Round.Count > 0 ? ", round a planet" : "")}, drawing {hole.HoldKw / 1000:0.0} MW, shared by both.");
     }
 
@@ -1409,7 +1423,7 @@ internal sealed class WormholeServer
         else if (Rules.NeedsCooling(station) && drive.Watched)
         {
             var aboard = _coolant.Aboard(drive, _now, Rules.PanelCheckSeconds);
-            text.AppendLine($"Available coolant: {aboard.Ice:N0} kg ice / {aboard.Hydrogen:N0} L hydrogen");
+            text.AppendLine(CoolantTexts.Available(aboard.Ice, _coolant.InStorage(drive, _now), aboard.Hydrogen));
         }
         string[] destinations = [];
         if (station)
@@ -1529,8 +1543,8 @@ internal sealed class WormholeServer
         }
         if (drive.Heat.Hot)
         {
-            double running = HeatingBy(drive, out _), left = hole?.Mouths[0] is { } entrance ? entrance.Cycle.ClosesAt - entrance.Age(_now) : 0;
-            needs.AddRange(Need.Coolant(plan, Amounts(CoreHeat.ToCome(drive.Heat, running, left) * drive.Heat.Load), aboard, drive.Heat.Tripped || drive.Heat.Resting ? "(it cools off by itself)" : "to cool it down"));
+            double running = HeatingBy(drive, out _);
+            needs.AddRange(Need.Coolant(plan, Amounts(StillToCool(drive, running) * drive.Heat.Load), aboard, drive.Heat.Tripped || drive.Heat.Resting ? "(it cools off by itself)" : "to cool it down"));
             return running > 0 ? "The open wormhole" : "Cooling down";
         }
         if (station)

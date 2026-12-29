@@ -31,6 +31,17 @@ public class OneJumpTests
         Assert.True(OneJump.Knows(Here, There, There + Beside));
     }
 
+    [Fact]
+    public void Two_that_undock_go_together_if_both_jump_and_stay_beside_each_other()
+    {
+        Vector3D turned = new(-75, 60, 12); // (they may come out turned)
+        Assert.True(OneJump.Together(Here, There, Here + Beside, There + turned));
+        Assert.False(OneJump.Together(Here, Here, Here + Beside, Here + Beside)); // no jump
+        Assert.False(OneJump.Together(Here, There, Here + Beside, Here + Beside)); // one stays
+        Assert.False(OneJump.Together(Here, Here, Here + Beside, There));
+        Assert.False(OneJump.Together(Here, There, Here + Beside, There + new Vector3D(0, 5_000, 0))); // they part ways
+    }
+
     /// <summary>All of them ask the same of each other, so they all wait and all go in the same step, whoever hears of it last.</summary>
     [Fact]
     public void They_go_in_the_same_step()

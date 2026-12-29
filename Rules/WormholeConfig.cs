@@ -209,7 +209,7 @@ public sealed record WormholeConfig
     public bool ShipDrivesMakeGates { get; init; }
 
     // Heat: a ship's drive has to be cooled after each wormhole
-    /// <summary>What cools it: "either" (each drive's panel says which, and whether it may turn to the other), "hydrogen" only (from the ship's tanks), "ice" only (from containers joined to the drive), or "off": no heat, only the wait of CooldownSeconds.</summary>
+    /// <summary>What cools it: "either" (each drive's panel says which, and whether it may turn to the other), "hydrogen" only (from the ship's tanks), "ice" only (from the drive's own storage and the containers joined to it), or "off": no heat, only the wait of CooldownSeconds.</summary>
     public string Cooling { get; init; } = "either";
     /// <summary>Whether the station drives players build need cooling too, for as long as their gate stands. Off: they pay in power alone. (The gates a server stands between its own stations have no drive: they never take power or coolant.)</summary>
     public bool StationCooling { get; init; } = true;

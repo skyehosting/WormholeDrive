@@ -50,6 +50,7 @@
 0.13.12  WormholeDriveIndustrial            part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDriveIndustrial            part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDriveIndustrial            icon                                              d9157985-3e4e-5c57-9308-4d127c915394
+0.14.0   WormholeDriveIndustrial            part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDriveMilitary              block                                             9c79b902-8fe5-5b9a-b1f8-748bedb4ccf4
 0.13.12  WormholeDriveMilitary              definition                                        b974a323-838b-5060-a5ba-2109d213a8da
 0.13.12  WormholeDriveMilitary              text                                              WormholeDriveMilitary
@@ -63,6 +64,7 @@
 0.13.12  WormholeDriveMilitary              part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDriveMilitary              part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDriveMilitary              icon                                              b27027cc-15e0-50d2-b4ef-0b61e66fee51
+0.14.0   WormholeDriveMilitary              part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDrivePerformance           block                                             2446a43a-3fae-526a-b8fb-2fbaf9781343
 0.13.12  WormholeDrivePerformance           definition                                        49f5f641-f303-5286-8034-8a0a2451903f
 0.13.12  WormholeDrivePerformance           text                                              WormholeDrivePerformance
@@ -76,6 +78,7 @@
 0.13.12  WormholeDrivePerformance           part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDrivePerformance           part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDrivePerformance           icon                                              3462e047-6d92-529a-bb82-b02d64e2520d
+0.14.0   WormholeDrivePerformance           part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDrivePrototechIndustrial   block                                             787d0e28-0e45-54b2-a4cc-bd474f5cbe42
 0.13.12  WormholeDrivePrototechIndustrial   definition                                        29c38b30-5e5e-57df-86b3-f85dfe254c58
 0.13.12  WormholeDrivePrototechIndustrial   text                                              WormholeDrivePrototechIndustrial
@@ -89,6 +92,7 @@
 0.13.12  WormholeDrivePrototechIndustrial   part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDrivePrototechIndustrial   part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDrivePrototechIndustrial   icon                                              743108d5-f016-5482-ad82-edaf40fa3dfc
+0.14.0   WormholeDrivePrototechIndustrial   part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDrivePrototechMilitary     block                                             43613aec-0cbb-5252-8b78-569aac9369e9
 0.13.12  WormholeDrivePrototechMilitary     definition                                        97efdf15-b14d-56ff-bc0a-0f61d38a217d
 0.13.12  WormholeDrivePrototechMilitary     text                                              WormholeDrivePrototechMilitary
@@ -102,6 +106,7 @@
 0.13.12  WormholeDrivePrototechMilitary     part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDrivePrototechMilitary     part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDrivePrototechMilitary     icon                                              720cd955-8e87-5763-a218-3362fb4c946a
+0.14.0   WormholeDrivePrototechMilitary     part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDrivePrototechPerformance  block                                             fe65a0e7-8082-54f8-85c4-11dab8b18725
 0.13.12  WormholeDrivePrototechPerformance  definition                                        5d086a02-97d8-5e13-90e7-40f3ce03391e
 0.13.12  WormholeDrivePrototechPerformance  text                                              WormholeDrivePrototechPerformance
@@ -115,6 +120,7 @@
 0.13.12  WormholeDrivePrototechPerformance  part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDrivePrototechPerformance  part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDrivePrototechPerformance  icon                                              2eaf2b6e-e403-5d2b-91e2-31431ffa3e91
+0.14.0   WormholeDrivePrototechPerformance  part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDriveStationCage           block                                             e0ba71a4-0a4a-5c3e-b21b-cf1bfdf5e131
 0.13.12  WormholeDriveStationCage           definition                                        99096d42-36ec-5b7c-8543-e2ca52176460
 0.13.12  WormholeDriveStationCage           text                                              WormholeDriveStationCage
@@ -128,6 +134,7 @@
 0.13.12  WormholeDriveStationCage           part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDriveStationCage           part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDriveStationCage           icon                                              a7d7a222-1593-5abe-abdd-28d8ffec3444
+0.14.0   WormholeDriveStationCage           part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDriveStationVessel         block                                             edcd4d44-54e2-58f9-b28d-c2ded9942ce9
 0.13.12  WormholeDriveStationVessel         definition                                        c90e7182-8b7c-5327-afbc-9cf63ffa2959
 0.13.12  WormholeDriveStationVessel         text                                              WormholeDriveStationVessel
@@ -141,6 +148,7 @@
 0.13.12  WormholeDriveStationVessel         part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDriveStationVessel         part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDriveStationVessel         icon                                              fe18b8ca-d973-5881-a81d-57d06cdf6488
+0.14.0   WormholeDriveStationVessel         part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5
 0.13.12  WormholeDriveStationWall           block                                             69020ccb-c14b-51d1-8c5b-197a3de6a6a4
 0.13.12  WormholeDriveStationWall           definition                                        1d897d5e-73ea-51c4-9024-a828eba75f91
 0.13.12  WormholeDriveStationWall           text                                              WormholeDriveStationWall
@@ -154,3 +162,4 @@
 0.13.12  WormholeDriveStationWall           part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
 0.13.12  WormholeDriveStationWall           part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
 0.13.12  WormholeDriveStationWall           icon                                              0bde4037-33ad-5147-a55f-abf83f45b501
+0.14.0   WormholeDriveStationWall           part InventoryComponent                           5189b026-0637-5f9e-af7d-784c739f22b5

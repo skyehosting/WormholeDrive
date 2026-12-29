@@ -12,7 +12,7 @@ namespace WormholeDrive.Wiki;
 /// The wiki: the words of wiki.template.html, and in its {{places}} what the mod itself says: every setting with its default, and the
 /// prices and parts worked out by the same rules the game runs.
 /// </summary>
-internal sealed class WikiPage(string version)
+internal sealed class WikiPage(string version, IceStorages ice)
 {
     private static readonly double[] Widths = [30, 60, 120, 240], GateWidths = [25, 50, 100];
     private static readonly double[] Jumps = [100, 500, 1000, 2000, 3000], Links = [500, 1000, 4000, 8000, 14000]; // (the two sectors furthest apart: 14,172 km)
@@ -28,6 +28,8 @@ internal sealed class WikiPage(string version)
             ["drive-data"] = DriveData("The three classes", ShipDrive.Classes),
             ["prototech-data"] = DriveData("The three Prototech generators", ShipDrive.Prototechs),
             ["drive-longest"] = LongestJumps(),
+            ["cage-ice"] = ice.Of(DriveSize.StationCage),
+            ["vessel-ice"] = ice.Of(DriveSize.StationVessel),
             ["power-shares"] = string.Join(", ", ShipDrive.All.Where(d => _rules.For(d.Size).Drive.PowerFactor != 1).Select(d => $"{(d.Name[0] is 'I' ? "an" : "a")} {d.Name} {100 * _rules.For(d.Size).Drive.PowerFactor:0}%")),
             ["ship-power"] = Ships($"Power to open a wormhole and keep it open for {_rules.OpenSeconds:0} seconds, in MWh", Jumps, (km, m) => Two(Quote(km, m).TotalKwh / 1000)),
             ["ship-hold"] = Ships("Each extra minute it stays open, in MWh", Jumps[1..], (km, m) => Two(new PowerPrice(_rules).ToHold(km, m, 60) / 1000)),
@@ -118,6 +120,7 @@ internal sealed class WikiPage(string version)
         Rules("Stores", own => $"{new PowerPrice(own).Store() / 1000:0.##} MWh");
         Rules("From empty to full", own => $"{60 * new PowerPrice(own).Store() / 1000 / own.Drive.ChargeMW:0} min");
         Rules("Cools", own => $"{own.Drive.CoolingPerSecond:0.#} degrees a second");
+        Row("Its own ice storage", d => ice.Of(d.Size));
         Row("Conveyor ports", d => d.Ports);
         Row("Parts", d => _rules.Recipes.For(d.Size) is var parts ? $"{parts.Needed.Values.Sum()} + {parts.Finishing.Values.Sum()}" : "");
         return html.Append("</table>").ToString();

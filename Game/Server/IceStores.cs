@@ -13,11 +13,12 @@ namespace WormholeDrive.Game.Server;
 
 /// <summary>
 /// Where a drive finds its ice: in what stands against it, and in all that conveyors lead to from there, by the game's own way through
-/// them: past sorters that let ice through, and on into docked ships and what rotors, pistons and hinges carry.
+/// them: past sorters that let ice through, and on into docked ships and what rotors, pistons and hinges carry. What a drive has in
+/// itself is not among it (<see cref="IceStorage"/>). What another one or a gas generator has in itself is, but is left to it (<see cref="Holds"/>).
 /// </summary>
 internal static class IceStores
 {
-    /// <summary>What touches the drive, and what conveyors lead to from anything that does.</summary>
+    /// <summary>What touches the drive, and what conveyors lead to from anything that does. Never the drive's own storage, which they lead to as well.</summary>
     public static List<InventoryComponent> Joined(WormholeDriveComponent drive, ItemDefinition ice)
     {
         List<Entity> touching = Touching(drive);
@@ -36,6 +37,8 @@ internal static class IceStores
         var ours = new Dictionary<Entity, bool>();
         found.RemoveWhere(store =>
         {
+            if (store.Entity == drive.Entity)
+                return true;
             if (store.Entity.TryGet<CubeBlockComponent>()?.Grid.Entity is not { } grid)
                 return true;
             if (!ours.TryGetValue(grid, out bool may))
@@ -45,15 +48,17 @@ internal static class IceStores
         return found.ToList();
     }
 
-    /// <summary>What ice fits into right against the drive.</summary>
-    public static List<InventoryComponent> Beside(WormholeDriveComponent drive, ItemDefinition ice) => Within(Touching(drive), ice).ToList();
+    /// <summary>What ice fits into right against the drive, and may be taken out of again.</summary>
+    public static List<InventoryComponent> Beside(WormholeDriveComponent drive, ItemDefinition ice) => Within(Touching(drive), ice).Where(s => !Keeps(s, ice)).ToList();
 
-    /// <summary>How much of it may be taken: none from a block that is just using it up, such as a gas generator at work.</summary>
+    /// <summary>How much of it may be taken: none from a block that has it for itself, such as a gas generator or another drive.</summary>
     public static FixedPoint Holds(InventoryComponent store, ItemDefinition ice)
     {
         FixedPoint has = store.Entity.Gone() ? 0 : store.CountItem(ice);
-        return has <= 0 || store.Entity.Components.OfType<IItemRequestModifier>().Any(m => !m.CanPullFrom(store, ice)) ? 0 : has;
+        return has <= 0 || Keeps(store, ice) ? 0 : has;
     }
+
+    private static bool Keeps(InventoryComponent store, ItemDefinition ice) => store.Entity.Components.OfType<IItemRequestModifier>().Any(m => !m.CanPullFrom(store, ice));
 
     private static IEnumerable<InventoryComponent> Within(IEnumerable<Entity> blocks, ItemDefinition ice) =>
         blocks.SelectMany(b => b.Components.OfType<InventoryComponent>()).Where(ice.CanFitInventoryFilter);

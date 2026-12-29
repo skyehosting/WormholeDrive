@@ -7,15 +7,17 @@ namespace WormholeDrive.Game.Drive;
 /// What a wormhole drive keeps in the save. What is marked with <c>RestoreInSurvival</c> the game sets back to what a new block has where
 /// a blueprint, a paste or a projection is built in survival, as it does with what is in its own batteries: a full drive can't be copied,
 /// nor a hot one cooled that way. Saves, and a ship that falls apart, don't go by there and keep it all.
+/// <para>These are the fields of 0.8.32, and there will never be one more or one less: a world with a field that the plugin doesn't have doesn't
+/// load at all, in whichever version that is. A new setting goes behind the name (Rules/SavedName.cs).</para>
 /// </summary>
 [Serialize]
 public partial class WormholeDriveObjectBuilder
 {
     public float JumpKm = 500f;
     public float GateMetres = 25f;
-    /// <summary>Stable name of this drive, for station gates to find each other after a reload.</summary>
+    /// <summary>Stable name of this drive, for station gates to find each other after a reload, and behind it the settings that 0.8.32 has no field for.</summary>
     public string GateId = "";
-    /// <summary>The station drive this one is linked to, kept while the gate is open.</summary>
+    /// <summary>The station drive this one is linked to, by the whole name it is saved under itself, kept while the gate is open.</summary>
     [RestoreInSurvival]
     public string PartnerId = "";
     [RestoreInSurvival]
@@ -48,12 +50,8 @@ public partial class WormholeDriveObjectBuilder
     public string Coolant = "";
     /// <summary>It doesn't turn to the other one when that runs out.</summary>
     public bool NoBackupCoolant;
-    /// <summary>A station drive doesn't shut itself down when it runs out of coolant (kept the other way round, so that drives of older saves do).</summary>
-    public bool NoFailsafe;
     /// <summary>Ship lights near its wormholes stay steady as they tear open (kept the other way round, so that drives of older saves flicker).</summary>
     public bool NoLightFlicker;
     /// <summary>Which alarm it sounds (Rules/AlarmSounds.cs).</summary>
     public string Alarm = "";
-    /// <summary>How many times as wide as the ship its wormholes are; 0: as the server's rules have it.</summary>
-    public float WormholeScale;
 }

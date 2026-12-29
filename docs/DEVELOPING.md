@@ -56,6 +56,19 @@ save makes it final. So ask first what changes:
      the public source).
 
   An entry stays for good: whoever comes back after a year has a world with the first of them. If A became B and B becomes C, add B -> C.
+- **It gets one more part of the game's** (0.14.0 gave the nine generators with conveyor ports a storage for ice, `tools\content\drives\ice_storage.py`): every ID stays,
+  and there is no entry. A block that was saved without the part gets it as it is in `_Server.def`: in worlds, projections, blueprints and stored ships. So:
+  1. It goes into the server's half only, under a key that never changes, as the last part of `_ServerComposition.def`. No part of ours may ask for it with
+     `[Component]`: the game would then put it before that one. In the code, look it up when it is needed.
+  2. In `_Server.def` it has a real, empty state, never `null`: older worlds would not load.
+  3. A block with a storage needs a `BlockPermissionsComponent` as well. The oldest small and station generators have none, and so no storage.
+  4. Over the network the game brings nothing up to date: with a part more or fewer than a block has on the other side, the other game fails at it as it is placed,
+     welded or loaded. `Game\StoragePart.cs` and `Game\OtherVersions.cs` put the storage in or take it out on the way, and mend a save that has such a block; another
+     part needs the same. The version goes into `Rules\VersionNotes.cs`, which tells the players. One of the worlds of 0.13.13 for the trial is such a save.
+  5. Going back to the version before, the block stays and what was in the part is gone without a word. The readme has to say so. The three generators that 0.8.32
+     has get no part more for that reason (the content check holds them to it); those that came later are left out there anyway.
+  6. The trial with old worlds (`tools\package.sh`) asks each generator for the storage its definition has. What fills it is `Game\Server\Coolant.cs`, by the rule
+     in `Rules\IceFill.cs`. Whoever counts a generator's ice counts the storage and the containers, each once: the conveyors lead to the storage too.
 - **Another size or shape, other mount faces, or a conveyor port in another place**: no entry. The new one would stand in its neighbours, fall off them or
   lose its pipe. It gets IDs of its own, and the old block stays in the content, out of the menu, and works as it did:
   1. Both stand in `WormholeDriveComponent.Blocks` under the same size, so they have the same range, price and settings. What moves and shines on them
@@ -64,25 +77,37 @@ save makes it final. So ask first what changes:
   3. One older set at most, or the download would grow with every change. `tools\package.sh` says how much room is left in the zip (it stops at 100 MB); the models
      of one generator take 4 to 15 MB of it.
 
-Never rename or take out a saved field (`WormholeDriveObjectBuilder`), nor change its type: a world with a field that the game doesn't find
-doesn't load at all.
+Never rename or take out a saved field (`WormholeDriveObjectBuilder`), nor change its type, **nor add one**, nor save another type of ours: a world with a field that
+the plugin of that moment doesn't have doesn't load at all. Whoever goes back to an older version, or has the older one on another PC, would lose the whole world. So a
+generator saves what 0.8.32 saved, for good, and a new setting goes behind its name (`Rules\SavedName.cs`: `<name>;failsafe=off;size=3.5`), which 0.8.32 keeps as it is:
+
+- Only what differs from what a new generator has is written there. A piece that a version doesn't know it passes over, and leaves out at the next save.
+- The whole name is only in saves. In memory, in our own files and between server and players it is the plain one. The partner of a station gate is saved under its whole
+  name too: 0.8.32 opens a gate again only if the two ends name each other to the letter.
+- 0.13.0 to 0.13.13 did have two fields more. `Game\Drive\WormholeDriveMigrations.cs` reads them, in worlds, in blueprints and in what a server sends, and leaves out any
+  other field it doesn't know. For that, `VRageBundleVersion` in the project file stays 1.0.0.0. (A field of a type that the plugin doesn't have can't be left out: such a world doesn't load.)
 
 ### What holds a release to it
 
 `tools\contentcheck\saved` is the record of all that released versions have written into players' worlds, a line for each thing, with the version it goes back to:
 blocks, their parts and icons, saved fields, hotbar actions, our two files in a world's folder, and the names and numbers that stand in them (alarms, coolants, the
 choices of our own code: new ones go to the end). `tools\package.sh` releases nothing while something on it is gone or is
-something else, nor while something new isn't on it yet. After adding a block, a setting that is saved or a button, this puts it there:
+something else, nor while something new isn't on it yet. After adding a block, a value in one of our files or a button, this puts it there:
 
 ```
 WORMHOLE_SAVED=new bash tools/contentcheck/run.sh
 ```
 
-It only adds lines. To take something out on purpose, take its line out by hand and say why in the commit.
+It only adds lines. To take something out on purpose, take its line out by hand and say why in the commit. The saved fields (`fields.txt`) are closed: nothing is added
+there, and a field or a saved type that isn't one of 0.8.32's stops the release, as does a part more on one of its three generators.
 
 `tools\package.sh` then loads a world of each public version with the new DLL, and every generator in it has to stand as it stood. Once a version is public,
-a world of it is added ("Worlds of older versions" in the self-test's README). They are not in the public source either: `OLDWORLDS=none bash tools/package.sh` goes
-without them.
+a world of it is added ("Worlds of older versions" in the self-test's README). They are not in the public source either: `OLDWORLDS=none GOBACK=none bash tools/package.sh`
+goes without them.
+
+And it goes the other way: the new DLL saves a world with every generator, ice in those that take it, an open station gate, and blueprints, and the 0.8.32 that was published has
+to open them, with every setting it knows, and leave out only the generators it doesn't have.
+That version isn't in git: `GOBACK=<folder with its WormholeDrive.dll and content> bash tools/package.sh`. Without it nothing is released; `GOBACK=none` goes without, and says so.
 
 ## Preview
 

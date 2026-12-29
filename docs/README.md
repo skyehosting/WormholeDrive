@@ -49,8 +49,8 @@ each part as ON or OFF. If it says `There are no wormholes in this game`, it als
 `Plugin NOT loaded` means that WormholeDrive is in the list twice, or its path is wrong. `0Harmony` means that another plugin brought an older version of
 that file, which all plugins share: put WormholeDrive at the top of the list, and update both.
 
-**Remove it** by taking it out of the loader's list, or out of the launch option. A world saved with wormhole generators, opened without the plugin,
-loses those blocks: the game warns about it, and the next save makes it permanent.
+**Remove it** by taking it out of the loader's list, or out of the launch option. A world with a wormhole generator in it doesn't open without the plugin,
+whatever version saved it. Put the plugin back, and it does.
 
 ### Updating
 
@@ -62,16 +62,33 @@ paint and the owner they had. The log says how many. So far no block has been re
 
 ### Updating from 0.8.32, or anything before 0.13.0
 
-- **Copy your world first,** its whole folder, and your `config.json`. Once this version has saved a world with a wormhole generator in it, an old
-  one or a new one, no version from before 0.13.0 can open that world any more, so 0.8.32 can't either.
+- **Your worlds open,** and since 0.14.0 they can go back to 0.8.32 as well (see below). A copy of the world's folder and of your `config.json` is still the
+  surest way back.
 - **Everybody updates together**, the server first. There are eight new blocks, and a game that doesn't know them gets an error where one stands.
 - **What is built stays.** The older generators keep their place, their settings and their price. The large one goes by the Military's numbers now
   and the small one by the Performance's: they take longer for the same way (2,000 km: 96 s instead of 20), and charge and cool by the new numbers too.
 - **What you had set stays.** Settings that have a new name or place take their value along; the log says what went where, and the file as it
   was is `config.json.old` (with the date in its name if there was one already). A travel time of your own is held by `TravelTime`. Set that to `1` for
   the generators' own speeds.
-- **Going back to an older version** takes three things together: the copy of the world, the `config.json` as it was, and the old `WormholeDrive`
-  folder. With the new `config.json` your travel time would be lost, and what was built since the copy is gone.
+
+### Going back to 0.8.32
+
+- **It opens a world that 0.14.0 has saved,** and blueprints too. The three generators it has stand as they stood, with every setting it knows, and a station
+  gate that was open opens again. Put the old `WormholeDrive` folder back, and the `config.json` as it was. If you no longer have it, set `StationMaxKm`
+  in the new one to 4000: 0.8.32 reads 0, any distance, as 1 km. Your list of places is gone once 0.8.32 has saved the world.
+- **The newer generators don't exist there.** 0.8.32 leaves them out, with the ice in them, and loads the rest. A ship or station that was held together only
+  by one of them comes apart. As long as 0.8.32 hasn't saved the world, 0.14.0 still has them all; once it has, they are gone for good.
+- **A world last saved by 0.13.0 to 0.13.13** doesn't open in 0.8.32, and neither does a blueprint from there. Open it with 0.14.0 and save it once, then it does.
+
+### Updating from 0.13
+
+- **Each generator has a storage for ice of its own** since 0.14.0, but for the three oldest. Those that stand get theirs, empty, as the world is loaded; so
+  do blueprints. Nothing else about them changes, and there is no new setting.
+- **Update the server first, then the players.** Until everybody has 0.14.0 they can still build and paste these generators for each other: each side gets
+  them as it knows them. But a game before 0.14.0 doesn't know the storage, and may not open the inventory of a ship or station with one.
+- **Going back to 0.13.13** works: it opens the world with all its generators as they stand. The ice inside them is gone, and a failsafe that was switched off
+  or a width of its own is as in a new generator there.
+- **Going back to 0.8.32** works since 0.14.0, without the newer generators ([see above](#going-back-to-0832)).
 
 ### Updating from 0.13.11 or before
 
@@ -257,11 +274,18 @@ tenth more. The longest jump of a Performance, 500 km for a ship 10 m wide, take
   a container or junction that touches it. A tube has to meet a port of its own size exactly: one that only lies against the generator brings nothing.
   Conveyors lead on through connectors, rotors, pistons and hinges, and through sorters that let ice pass towards the generator. It needs no
   tank and no gas generator, and is worth a little less than the hydrogen made from it. What such a generator at work has in itself is its own.
+- **Its own storage** for ice, which every generator has but the three oldest: while it cools with ice it pulls as much out of those containers as its heat
+  takes, as far as it fits in, and melts it there. What an open wormhole goes on heating until it closes counts too, and ten minutes of an open gate. So it
+  goes on after the ship has undocked, or with its pipe cut, and what it doesn't need stays in the containers for others. It holds 3,500 kg
+  (Performance), 9,000 (Industrial), 20,000 (Military), 5,000, 15,000 and 35,000 (their Prototechs), 16,800 (Cage and Vessel); that is no setting. Nothing
+  goes in while the generator is cold, in creative, or as long as there is hydrogen and that comes first; nor while it is switched off, unless
+  `SwitchedOffCools` is false. Players can put ice in and take it out by hand, other machines can't. A generator that is ground down takes the ice in it along, as the game's gas generators and reactors do; one that is
+  destroyed drops it.
 - **Hydrogen** from the tanks of the ship, docked craft and moving parts included, whether pipes lead there or not. Tanks on stockpile
   are left alone.
 
 **Cool with** and **Backup coolant** in the panel say which is used, and whether the other one takes over or nothing does. A new generator
-picks for itself: ice if there is any in a container joined to it, else hydrogen if there is any aboard. Where a server allows only one
+picks for itself: ice if there is any in it or in a container joined to it, else hydrogen if there is any aboard. Where a server allows only one
 of them (`Cooling`), that is used and the two choices aren't shown.
 
 **Not enough coolant aboard?** The generator says so instead of opening, and by how much. Told to open again within 15 seconds it goes ahead.

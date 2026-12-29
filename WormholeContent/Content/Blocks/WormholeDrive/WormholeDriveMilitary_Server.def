@@ -101,6 +101,18 @@
             "StoredKj": 0,
             "CooldownLeft": 0
           }
+        },
+        {
+          "Key": "5189b026-0637-5f9e-af7d-784c739f22b5",
+          "Value": {
+            "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryObjectBuilder",
+            "Items": [],
+            "DynamicFilter": {
+              "WhitelistedItems": null,
+              "WhitelistedTypes": "PresetAll"
+            },
+            "IsLootGenerated": false
+          }
         }
       ],
       "DebugName": "Root Entity"

@@ -23,7 +23,13 @@ public readonly record struct CoolantPlan(CoolantKind First, CoolantKind? Backup
         _ => (picked ?? CoolantKind.Ice) is var first ? new(first, backup || picked == null ? Other(first) : null) : default,
     };
 
-    /// <summary>What a new drive is set to: the first that is found. Ice in a container joined to it was put there for it, so it comes before whatever the thrusters fly on.</summary>
+    /// <summary>
+    /// Whether a drive got all it asked for. The game's amounts have six places after the point: what is lost behind them, as the last crumb of
+    /// heat is taken away, is no reason to turn to the backup, which would fill a whole storage with ice for it.
+    /// </summary>
+    public static bool Served(double asked, double got) => asked - got <= 1e-6;
+
+    /// <summary>What a new drive is set to: the first that is found. Ice in it or in a container joined to it was put there for it, so it comes before whatever the thrusters fly on.</summary>
     public static CoolantKind? Found(bool ice, bool hydrogen) => ice ? CoolantKind.Ice : hydrogen ? CoolantKind.Hydrogen : null;
 
     public static string Name(CoolantKind kind) => kind == CoolantKind.Ice ? "Ice" : "Hydrogen";

@@ -117,13 +117,14 @@ public sealed class PlacesFile
         Gates = Some(Gates);
         foreach ((string id, GateMark gate) in Gates.ToList())
         {
-            (gate.Drive, gate.Name, gate.Code, gate.Owner) = (gate.Drive ?? "", PlaceBook.Clean(gate.Name), PlaceBook.Clean(gate.Code), gate.Owner ?? "");
+            (gate.Drive, gate.Name, gate.Code, gate.Owner) = (SavedName.Read(gate.Drive).Id, PlaceBook.Clean(gate.Name), PlaceBook.Clean(gate.Code), gate.Owner ?? "");
             (gate.Found, gate.GoneFor, gate.ClosedFor) = (GateMark.IsChoice(gate.Found) ? gate.Found : GateMark.ByCode, Seconds(gate.GoneFor), Seconds(gate.ClosedFor));
             if (!Real(gate.At) || !Real(gate.Middle) || !(gate.Zone >= 0 && gate.Zone < 1e5))
                 Gates.Remove(id);
         }
         Players = Some(Players);
-        Drives = Some(Drives);
+        // (A version up to 0.13.13 that was given a world of a later one goes by the whole name a drive is saved under, and may have noted it anew under that.)
+        Drives = Some(Drives).GroupBy(d => SavedName.Read(d.Key).Id).ToDictionary(d => d.Key, d => d.MinBy(one => one.Value.Gone).Value);
         Stations = Some(Stations);
         Signatures = (Signatures ?? new SignatureShelf()).Whole();
         foreach (PlayerPlaces player in Players.Values)

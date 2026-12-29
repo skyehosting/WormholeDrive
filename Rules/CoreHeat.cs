@@ -41,7 +41,7 @@ public sealed class CoreHeat(WormholeConfig rules)
 
     /// <summary>What is still to come, in degrees, until it is cold again.</summary>
     /// <param name="running">Degrees a second an open wormhole adds, for this many more <paramref name="seconds"/>.</param>
-    public static double ToCome(HeatState now, double running, double seconds) => now.Degrees + Math.Max(0, running) * Math.Max(0, seconds);
+    public static double ToCome(HeatState now, double running, double seconds) => now.Degrees + (running > 0 ? running * Math.Max(0, seconds) : 0); // (0 a second without end is still 0)
 
     /// <summary>Whether a gate that isn't cooled has to shut itself down now, while there is time.</summary>
     public bool MustShut(HeatState now) => rules.GateFailsafe && ShutsIn(now) <= 0;

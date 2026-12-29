@@ -27,7 +27,7 @@ public class LastWordTests
     }
 
     [Theory]
-    [InlineData("The core isn't being cooled! Failsafe shuts it down in 85 s. It needs ice in a container joined to the generator.")]
+    [InlineData("The core isn't being cooled! Failsafe shuts it down in 85 s. It needs ice, in the generator or in a container joined to it.")]
     [InlineData("Wormhole Station Generator - Vessel 7.5 m is out of coolant: this generator cools the gate alone now.")]
     [InlineData("Out of coolant: Wormhole Station Generator - Cage 5 m cools the gate alone now.")]
     public void What_the_panel_says_itself_from_moment_to_moment_is_not_kept(string text) => Assert.False(Holds(text, open: true));

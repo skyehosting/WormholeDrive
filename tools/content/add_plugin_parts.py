@@ -5,6 +5,7 @@ content cache nor the definition sets list component types, so they stay valid.
     python add_plugin_parts.py <WormholeContent folder>
 """
 import json, os, sys
+from drives.ice_storage import SLOT as STORAGE
 
 SLOT = "ed483e13-8131-5b2c-8ad4-4389ebbea464"  # block_defs.py prints it as "drive slot"
 TYPE = "WormholeDrive:WormholeDrive.Game.Drive.WormholeDriveComponent"
@@ -23,17 +24,22 @@ def edit(name, change):
         json.dump(data, f, indent=2)
 
 
+def put_in(parts, value):
+    """Last, but for the storage for ice, which has to stay the last of all (ice_storage.py)."""
+    parts.insert(next((at for at, part in enumerate(parts) if part["Key"] == STORAGE), len(parts)), {"Key": SLOT, "Value": value})
+
+
 def composition(value):
     if any(c["Key"] == SLOT for c in value["Components"]):
         return
-    value["Components"].append({"Key": SLOT, "Value": {"Definition": None, "Type": TYPE}})
+    put_in(value["Components"], {"Definition": None, "Type": TYPE})
     value["TagSlots"].append({"$Key": "WormholeDriveComponent", "$Value": SLOT})
 
 
 def prefab(value):
     builders = value["_entity"]["ObjectBuilders"]
     if not any(b["Key"] == SLOT for b in builders):
-        builders.append({"Key": SLOT, "Value": dict(BUILDER)})
+        put_in(builders, dict(BUILDER))
 
 
 END = "_ServerComposition.def"

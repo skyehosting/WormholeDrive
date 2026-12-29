@@ -752,10 +752,12 @@ internal sealed class WormholeClient : IDisposable
     private void Listen(RulesNews rules)
     {
         ServerRules.Knows = rules.Knows ?? [];
-        if (!_serverChecked && (_serverChecked = true) && VersionNotes.Lacks(rules.Plugin))
+        ServerRules.StoresIce = VersionNotes.StoresIce(rules.Plugin);
+        if (!_serverChecked && (_serverChecked = true) && !ServerRules.StoresIce)
         {
-            _olderServer = (VersionNotes.OfServer(rules.Plugin), _now + 10); // (by then the loading screen is gone)
-            Log.Write($"This server's WormholeDrive is older than {VersionNotes.Blocks}: the new ship drives don't work here.");
+            Log.Write($"This server's WormholeDrive ({PlaceBook.Clean(rules.Plugin ?? "from before 0.10.0")}) is older than {VersionNotes.Storage}: drives are built here without a storage for ice.");
+            if (VersionNotes.Lacks(rules.Plugin))
+                _olderServer = (VersionNotes.OfServer(rules.Plugin), _now + 10); // (by then the loading screen is gone)
         }
         if (rules.Knows == null || ServerLine.World == _session)
             return;
