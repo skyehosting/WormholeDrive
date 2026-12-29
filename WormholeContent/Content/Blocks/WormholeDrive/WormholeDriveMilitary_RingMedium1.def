@@ -1,0 +1,126 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.Core.Game.Definitions.PrefabDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "579f1dde-d028-5c68-a557-2b430d37ad9a",
+    "_entity": {
+      "Definition": "caf95257-5a89-597a-b0e3-6c9dbfdc350e",
+      "ObjectBuilders": [
+        {
+          "Key": "27f10314-65ac-44ab-89ca-e8f300bf1130",
+          "Value": {
+            "$Type": "VRage:Keen.VRage.Core.Game.Components.HierarchyComponentObjectBuilder",
+            "Children": [
+              {
+                "Key": "2c27cdef-0c29-5817-8c08-49d00be698b6",
+                "Value": {
+                  "$ObjectId": 0,
+                  "Definition": "44e96438-ebeb-5d84-b1e2-4734bc2ac8c9",
+                  "ObjectBuilders": [
+                    {
+                      "Key": "27f10314-65ac-44ab-89ca-e8f300bf1130",
+                      "Value": {
+                        "$Type": "VRage:Keen.VRage.Core.Game.Components.HierarchyComponentObjectBuilder",
+                        "Children": []
+                      }
+                    },
+                    {
+                      "Key": "abdad87f-d02b-4a66-9c71-7fa16e764efb",
+                      "Value": {
+                        "$Type": "VRage:Keen.VRage.Core.Game.Components.ChildTransformComponentObjectBuilder",
+                        "TransformWithEulerHint": {
+                          "Transform": {
+                            "Position": {
+                              "X": 0,
+                              "Y": 0,
+                              "Z": 0
+                            },
+                            "Orientation": {
+                              "X": 0,
+                              "Y": 0,
+                              "Z": 0,
+                              "W": 1
+                            }
+                          },
+                          "EulerHint": {
+                            "X": 0,
+                            "Y": 0,
+                            "Z": 0
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "Key": "970c6c3c-a8e1-4e0a-be76-5acc73782323",
+                      "Value": null
+                    },
+                    {
+                      "Key": "270d533d-96ee-476e-af5e-510ecf1568c9",
+                      "Value": null
+                    },
+                    {
+                      "Key": "5f721af6-ecb8-4aaf-a1fc-6b89e2a99bb1",
+                      "Value": null
+                    },
+                    {
+                      "Key": "6c36b241-c1b8-5c26-a6d6-8110e7fecbfe",
+                      "Value": null
+                    }
+                  ],
+                  "DebugName": "Rotor"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "abdad87f-d02b-4a66-9c71-7fa16e764efb",
+          "Value": {
+            "$Type": "VRage:Keen.VRage.Core.Game.Components.ChildTransformComponentObjectBuilder",
+            "TransformWithEulerHint": {
+              "Transform": {
+                "Position": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                },
+                "Orientation": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0,
+                  "W": 1
+                }
+              },
+              "EulerHint": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0
+              }
+            }
+          }
+        },
+        {
+          "Key": "970c6c3c-a8e1-4e0a-be76-5acc73782323",
+          "Value": null
+        },
+        {
+          "Key": "270d533d-96ee-476e-af5e-510ecf1568c9",
+          "Value": null
+        },
+        {
+          "Key": "5f721af6-ecb8-4aaf-a1fc-6b89e2a99bb1",
+          "Value": null
+        },
+        {
+          "Key": "6c36b241-c1b8-5c26-a6d6-8110e7fecbfe",
+          "Value": null
+        }
+      ],
+      "DebugName": "Root"
+    }
+  }
+}

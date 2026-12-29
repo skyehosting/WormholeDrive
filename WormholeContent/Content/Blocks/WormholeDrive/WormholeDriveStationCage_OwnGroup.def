@@ -1,0 +1,25 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "08783736-cb48-5499-9565-a8bbf24e3ee5",
+    "Name": "WormholeDriveStationCage",
+    "Order": 0,
+    "Subcategories": [
+      {
+        "Key": "a74f1261-0f77-5101-885b-87d7a2825476",
+        "Value": "846e15ed-ed42-4761-a810-6dafb4dc696a"
+      }
+    ],
+    "BlockKinds": [
+      {
+        "Key": "99fbd618-0c47-55a9-863e-b639154c55bf",
+        "Value": "45cdc100-0bd9-5e89-a9bb-8bd6f6f2ee96"
+      }
+    ]
+  }
+}

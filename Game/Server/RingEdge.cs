@@ -1,5 +1,6 @@
 using Keen.Game2.Simulation.WorldObjects.CubeBlocks;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids;
+using Keen.Game2.Simulation.WorldObjects.SafeZones;
 using Keen.VRage.Core;
 using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.Data;
@@ -17,7 +18,7 @@ namespace WormholeDrive.Game.Server;
 /// <summary>
 /// What the edge of a mouth does to a ship in its way, while the mouth tears open and while it closes: where one of its points
 /// touches the hull a small warhead's blast goes off. What is still half way through as it shuts is cut in two there. Stations
-/// are left alone.
+/// are left alone, and so is what stands in one of the game's safe zones.
 /// </summary>
 internal sealed class RingEdge(Session session, Func<WormholeConfig> config, Blasts blasts)
 {
@@ -33,6 +34,7 @@ internal sealed class RingEdge(Session session, Func<WormholeConfig> config, Bla
     /// <summary>One for each mouth as it opens, and one as it closes.</summary>
     private readonly Dictionary<(long Mouth, bool Closes), Ring> _rings = new();
     private readonly Random _chance = new();
+    private readonly SafeZones _safe = new(session);
 
     /// <summary>A mouth is about to cut these grids: last call to note what there is besides them.</summary>
     public event Action<Mouth, IReadOnlyList<Entity>>? Severing;
@@ -118,7 +120,12 @@ internal sealed class RingEdge(Session session, Func<WormholeConfig> config, Bla
         var shape = new TornEdge(mouth.Cycle.Radius, mouth.Cycle.Seed);
         var touched = new List<Piece>();
         foreach (Entity grid in InTheWay(mouth))
-            touched.AddRange(Blocks(grid, mouth).Where(b => b.Gap < 0.5 && now >= ring.RestsUntil[TornEdge.Sector(b.Angle)] && shape.Meets(ring.Stage, stage, b.Angle, b.Out, b.Half)));
+        {
+            List<Piece> meets = Blocks(grid, mouth).Where(b => b.Gap < 0.5 && now >= ring.RestsUntil[TornEdge.Sector(b.Angle)] && shape.Meets(ring.Stage, stage, b.Angle, b.Out, b.Half)).ToList();
+            if (meets.Count > 0 && _safe.Over(grid.Get<CubeGridComponent>()) is { Count: > 0 } zones)
+                meets.RemoveAll(b => SafeZones.Protect(zones, b.Block)); // (a blast there would only shake the ship)
+            touched.AddRange(meets);
+        }
         if (touched.Count == 0)
             return;
         Piece one = touched[_chance.Next(touched.Count)];
@@ -134,9 +141,10 @@ internal sealed class RingEdge(Session session, Func<WormholeConfig> config, Bla
         var cuts = new List<(Entity Grid, List<Piece> Seam)>();
         foreach (Entity grid in InTheWay(mouth))
         {
-            List<Piece> near = Blocks(grid, mouth).Where(b => b.Out < mouth.Cycle.Radius * 1.1).ToList(), seam = near.Where(b => b.Gap <= TornEdge.Kerf).ToList();
-            if (seam.Count > 0 && near.Any(b => b.Depth > 0 && b.Gap > TornEdge.Kerf) && near.Any(b => b.Depth < 0 && b.Gap > TornEdge.Kerf))
-                cuts.Add((grid, seam)); // (else it stands beside it, or only just touches it)
+            List<Piece> near = Blocks(grid, mouth).Where(b => b.Out < mouth.Cycle.Radius * 1.1).ToList();
+            List<SafeZoneComponent> zones = _safe.Over(grid.Get<CubeGridComponent>());
+            if (TornEdge.Seam(near, b => (b.Depth, b.Gap), b => SafeZones.Protect(zones, b.Block)) is { Count: > 0 } seam)
+                cuts.Add((grid, seam));
         }
         if (cuts.Count == 0)
             return;

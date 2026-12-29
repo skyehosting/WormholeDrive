@@ -17,7 +17,13 @@ internal static class WormholeShaders
 {
     public static readonly Guid Project = new("5b0f1c52-7d7e-4a55-9b0b-6a9a3f5d1e01");
     public const string Pixel = @"wormhole\wormholepixel.hlsl";
+    /// <summary>The glass of those who go through an opening (<see cref="CutGlass"/>).</summary>
+    public const string Glass = @"wormhole\wormholeglass.hlsl";
+    /// <summary>The lights of the drives with models of our own (<see cref="LightShader"/>).</summary>
+    public const string Light = @"wormhole\drivelight.hlsl";
 
+    /// <summary>What each of them is called in the DLL.</summary>
+    private static readonly Dictionary<string, string> Files = new(StringComparer.OrdinalIgnoreCase) { [Pixel] = "WormholePixel.hlsl", [Glass] = "WormholeGlass.hlsl", [Light] = "DriveLight.hlsl" };
     private static readonly IFileReader Reader = new Inside();
     private static bool _added;
     private static int _tries;
@@ -82,17 +88,17 @@ internal static class WormholeShaders
         (_added, Why) = (true, null);
     }
 
-    /// <summary>A folder with the one shader in it, as far as the renderer can tell; what that includes is the engine's own.</summary>
+    /// <summary>A folder with our shaders in it, as far as the renderer can tell; what those include is the engine's own.</summary>
     private sealed class Inside : IFileReader
     {
-        public bool FileExists(string path) => path.Replace('/', '\\').Equals(Pixel, StringComparison.OrdinalIgnoreCase);
+        public bool FileExists(string path) => Files.ContainsKey(path.Replace('/', '\\'));
         public bool DirectoryExists(string path) => path.Length == 0;
         public IEnumerable<string> EnumerateFiles(string path, bool includeHiddenEntries = false) => [];
         public IEnumerable<string> EnumerateDirectories(string path, bool includeHiddenEntries = false) => [];
         public FileSystemEntryInfo GetInfo(string path, PathType type) => default;
 
         public Stream OpenRead(string file, FileShare share = FileShare.Read, AdvancedFileOptions options = 0) =>
-            (FileExists(file) ? typeof(WormholeShaders).Assembly.GetManifestResourceStream("WormholePixel.hlsl") : null) ?? throw new FileNotFoundException(file);
+            (Files.TryGetValue(file.Replace('/', '\\'), out string? name) ? typeof(WormholeShaders).Assembly.GetManifestResourceStream(name) : null) ?? throw new FileNotFoundException(file);
 
         public bool TryOpenReadSafeHandle(string file, [MaybeNullWhen(false)] out AccessHandle handle, FileShare share = FileShare.Read, AdvancedFileOptions options = 0)
         {

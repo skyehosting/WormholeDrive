@@ -42,6 +42,15 @@ internal sealed class Crew(Travellers group)
         Keep(now, 0);
     }
 
+    /// <summary>It is only now that they were moved (docked ships go in the game's own step): they belong where they stood before it.</summary>
+    public void Landed(double now)
+    {
+        _movedAt = now;
+        foreach ((Entity person, Place place) in _places.ToList())
+            _places[person] = place with { Hold = new Foothold(place.Hold.Place, now) };
+        Keep(now, 0);
+    }
+
     /// <summary>After each step of the world. Never throws: whoever can't be looked after is left as they are.</summary>
     public void Keep(double now, double seconds)
     {

@@ -37,7 +37,7 @@ for d in DRIVES:
             d["all"][name] = d["all"].get(name, 0) + amount
             if name not in parts: parts.append(name)
     d["mass"] = sum(GAME[k]["massKg"] * a for k, a in d["all"].items())
-    d["time"] = sum(d["all"].values()) * c["seconds"]
+    d["time"] = sum(d["all"].values()) * c["tenths"] / 10
     d["ore"] = {}
     for k, a in d["all"].items():
         for ore, per in GAME[k]["rawOre"].items():

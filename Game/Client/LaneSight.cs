@@ -17,7 +17,7 @@ namespace WormholeDrive.Game.Client;
 /// flies out there, or past, sees empty space and no signal going by. And for those in a lane, any rock that reaches into it is
 /// left out of their picture, so that they pass through it unseen as the server lets them pass through it untouched.
 /// </summary>
-internal sealed class LaneSight(Session session, Unseen unseen)
+internal sealed class LaneSight(Session session, Unseen unseen, DrawnPlaces places)
 {
     private const double LookEvery = 0.25;   // s between looks for what stands in the lanes
     private const double Settled = 0.5;      // s something has to stand in another lane than the view's before it goes: never for the frame the server moves a ship in or out
@@ -69,7 +69,7 @@ internal sealed class LaneSight(Session session, Unseen unseen)
             }
             if (!_seen.TryGetValue(e, out var seen) || seen.Lane != lane || seen.Mine != mine)
                 _seen[e] = seen = (lane, mine, now);
-            if (now - seen.Since < Settled)
+            if (now - seen.Since < Settled || places.Follows(e)) // (nor one that is drawn flying on, outside of its lane or in the player's, or will be in a moment: the renderer would have to begin with it anew)
                 continue;
             unseen.Hide(e);
         }

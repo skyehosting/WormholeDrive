@@ -1,0 +1,23 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponentDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "d7ca2b6e-b30e-5141-a742-6c264e1a3841",
+    "Model": "{G}54e2501c-a700-5e4f-8deb-8f2f31725c34",
+    "Dummies": [],
+    "SubpartColliderOffset": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "FractureModel": null,
+    "DamagedModel": null,
+    "BuildProgressModels": [],
+    "DamagedReplacementModels": [],
+    "FractureReplacementModels": []
+  }
+}

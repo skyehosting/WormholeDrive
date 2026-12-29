@@ -1,0 +1,29 @@
+# The entries of the G menu that a hotbar can hold: without its tile or kind that slot is empty.
+# Written by: WORMHOLE_SAVED=new bash tools/contentcheck/run.sh (it only adds). No release goes out while something in here is gone or is
+# something else (SavedProbe.cs). If that is really wanted, take its line out by hand and say why in the commit.
+# since  whose  what  is
+0.8.32   kind  WormholeDrive_BlockKind                      7c8287e9-245d-528a-a52e-08caaf6c47f5
+0.8.32   kind  WormholeStation_BlockKind                    1a711ccd-e3bd-588f-bde6-f856e5eb5c27
+0.13.12  kind  WormholeDriveIndustrial_BlockKind            125dd256-3841-5bb7-82c4-6ccd1721975b
+0.13.12  kind  WormholeDriveMilitary_BlockKind              2a759045-1147-5a48-8b10-3aea354503fc
+0.13.12  kind  WormholeDrivePerformance_BlockKind           2d037fa8-d4fb-5724-ae9e-4cf2d8685516
+0.13.12  kind  WormholeDrivePrototechIndustrial_BlockKind   ffe3522c-dc1e-59d0-8c7d-a31659204b61
+0.13.12  kind  WormholeDrivePrototechMilitary_BlockKind     d6af3e70-1048-5b43-9f3f-96a0eb4dd15a
+0.13.12  kind  WormholeDrivePrototechPerformance_BlockKind  084a386b-fa40-5c7d-8d30-53c0e517dd3b
+0.13.12  kind  WormholeDriveStationCage_BlockKind           456c05a4-2d35-57c4-943d-59cedc48e264
+0.13.12  kind  WormholeDriveStationVessel_BlockKind         4166e4e4-318e-5686-b3af-005b05494ac3
+0.13.12  kind  WormholeDriveStationWall_BlockKind           00b35336-412f-58a6-a24f-f3a40100b288
+0.8.32   tile  WormholeDrive_BlockGroup                     66328f18-49d0-5cce-8151-df9fec7b4a77
+0.8.32   tile  WormholeStation_BlockGroup                   7c780a16-85f1-585b-ba19-fbb5ebf23085
+0.13.12  tile  WormholeDriveIndustrial_OwnGroup             94d3b020-dcfa-5029-82c0-28fe8a4f6915
+0.13.12  tile  WormholeDriveMilitary_OwnGroup               cf92b644-9830-5bf0-ac63-214ecb3d9be4
+0.13.12  tile  WormholeDrivePerformance_OwnGroup            4fc23071-59f1-5ef8-b845-c690d1bc7793
+0.13.12  tile  WormholeDrivePrototechIndustrial_OwnGroup    e4ce726c-44d8-56ad-a299-716703375a6e
+0.13.12  tile  WormholeDrivePrototechMilitary_OwnGroup      b352965d-5871-5f1c-9f24-4499d10f8111
+0.13.12  tile  WormholeDrivePrototechPerformance_OwnGroup   593eaeba-7ada-59e5-a00c-ade572aa83e8
+0.13.12  tile  WormholeDriveStationCage_OwnGroup            08783736-cb48-5499-9565-a8bbf24e3ee5
+0.13.12  tile  WormholeDriveStationVessel_OwnGroup          d1838c38-2131-5fc4-9e76-0d13638f4a85
+0.13.12  tile  WormholeDriveStationWall_OwnGroup            07eb91d6-ca89-56e6-b1c4-e305da754e20
+0.13.12  tile  WormholeDrive_OwnGroup                       7a4a044d-58ec-5074-b186-5ccebcc56763
+0.13.12  tile  WormholePrototech_BlockGroup                 abf40f95-d07d-5f9c-8634-0d05e9ae7d12
+0.13.12  tile  WormholeStation_OwnGroup                     4edfbcb2-f1ff-5588-866a-0cc6ba5c7e35

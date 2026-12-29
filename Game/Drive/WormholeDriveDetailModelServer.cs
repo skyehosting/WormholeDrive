@@ -33,7 +33,7 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
         foreach (Rules.AlarmSound one in Rules.AlarmSounds.All)
             AlarmChoices.Add(one.Name);
         Alarm = _drive.Alarm;
-        Destination = _drive.Destination is { Length: > 0 } picked ? picked : null; // (picked before, and still what it opens to)
+        Destination = Picked();
         CoolantChoices.Add(AutoDetect);
         foreach (Rules.CoolantKind kind in Enum.GetValues<Rules.CoolantKind>())
             CoolantChoices.Add(Rules.CoolantPlan.Name(kind));
@@ -50,6 +50,14 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
         PropertyChanged -= OnPropertyChanged;
     }
 
+    /// <summary>The station picked before, and still what it opens to.</summary>
+    private string? Picked() => _drive.Destination is { Length: > 0 } picked ? picked : null;
+
+    /// <summary>The drive this is the panel of.</summary>
+    internal WormholeDriveComponent TheDrive() => _drive;
+
+    internal override void Ask(Rules.Request request) => Server.WormholeServer.For(_drive.World)?.Pressed(_drive, request);
+
     private void Refresh()
     {
         _copying = true;
@@ -57,9 +65,8 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
         {
             _drive.WatchedAt = Environment.TickCount64;
             Server.PanelView view = Server.PanelView.Of(_drive);
-            string power = _drive.PowerReading();
-            Status = power + "\n" + view.Status;
-            DetailTitle = string.IsNullOrEmpty(view.NeedsFor) ? power : power + "\n" + view.NeedsFor;
+            Status = _drive.PowerReading() + "\n" + view.Status;
+            DetailTitle = view.NeedsFor;
             (Detail1, Level1) = Line(view, 0);
             (Detail2, Level2) = Line(view, 1);
             (Detail3, Level3) = Line(view, 2);
@@ -70,6 +77,10 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
             // (Where pilots can't set it, the slider has nowhere to go.)
             MaxOpenSeconds = (float)Math.Max(Rules.WormholeConfig.LeastOpenSeconds + 1, view.Rules.MaxOpenSeconds > 0 ? view.Rules.MaxOpenSeconds : view.Rules.OpenSeconds);
             if (view.Rules.OpenFor(_drive.OpenSeconds) is var open && Math.Abs(OpenSeconds - open) > 0.01) OpenSeconds = (float)open;
+            // (The same for how wide: a hundredth over, as a slider needs somewhere to go.)
+            MinWormholeScale = (float)view.Rules.MouthScale;
+            MaxWormholeScale = (float)Math.Max(view.Rules.MouthScale + 0.01, view.Rules.MaxMouthScale);
+            if (view.Rules.ScaleFor(_drive.WormholeScale) is var wide && Math.Abs(WormholeScale - wide) > 0.001) WormholeScale = (float)wide;
             if (CloseBehind != _drive.CloseBehind) CloseBehind = _drive.CloseBehind;
             if (LightFlicker != _drive.LightFlicker) LightFlicker = _drive.LightFlicker;
             CanOpen = view.CanOpen;
@@ -82,12 +93,37 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
             CanOpenBackwards = view.CanOpen && !view.IsStation;
             if (JumpKm != _drive.JumpKm) JumpKm = _drive.JumpKm;
             if (GateMetres != _drive.GateMetres) GateMetres = _drive.GateMetres;
-            ShowStations(Rules.StationList.Next(Destinations, Destination, view.Destinations));
+            ShowPlace();
+            ShowLink(view.Destinations);
         }
         finally
         {
             _copying = false;
         }
+    }
+
+    /// <summary>Where the gate stands, also when somebody else has moved it: this panel's next slider would put all of it back otherwise.</summary>
+    private void ShowPlace()
+    {
+        Rules.GatePlace place = _drive.GatePlace;
+        if (GateRight != place.Right) GateRight = place.Right;
+        if (GateUp != place.Up) GateUp = place.Up;
+        if (GateAhead != place.Ahead) GateAhead = place.Ahead;
+        if (GateTurn != place.Turn) GateTurn = place.Turn;
+    }
+
+    /// <summary>The stations there are, and the one it links to, also when somebody else has picked or cleared it. (Not both at once: a player's game knows its pick by its line.)</summary>
+    private void ShowLink(string[] reachable)
+    {
+        string? picked = Picked();
+        if (Destination == picked)
+        {
+            ShowStations(Rules.StationList.Next(Destinations, picked, reachable));
+            return;
+        }
+        if (picked != null && !Destinations.Contains(picked))
+            Destinations.Add(picked);
+        Destination = picked;
     }
 
     /// <summary>Only what differs is touched: a list emptied and filled again loses the player's pick.</summary>
@@ -119,6 +155,8 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
         }
         string backup = _drive.BackupCoolant ? other : NoBackup;
         if (BackupCoolant != backup) BackupCoolant = backup;
+        HasFailsafe = view.IsStation && view.Rules.GateFailsafe && view.Rules.NeedsCooling(station: true);
+        if (Failsafe != _drive.Failsafe) Failsafe = _drive.Failsafe;
     }
 
     private void ShowRules(Rules.WormholeConfig rules)
@@ -144,17 +182,23 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
 
     private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (_copying)
+        if (_copying || Server.PanelRights.Lost(this))
             return;
         _drive.Changed = true;
         switch (e.PropertyName)
         {
             // Players' games send these: held to the slider's range here, so a broken or modified game can't send nonsense.
             case nameof(JumpKm):
+                float was = _drive.JumpKm;
                 _drive.JumpKm = float.IsFinite(JumpKm) ? Math.Clamp(JumpKm, 1f, MaxJumpKm) : _drive.JumpKm;
+                if (_drive.JumpKm != was)
+                    Server.WormholeServer.For(_drive.World)?.SliderMoved(_drive);
                 break;
             case nameof(OpenSeconds):
                 _drive.OpenSeconds = float.IsFinite(OpenSeconds) ? Math.Clamp(OpenSeconds, (float)Rules.WormholeConfig.LeastOpenSeconds, MaxOpenSeconds) : _drive.OpenSeconds;
+                break;
+            case nameof(WormholeScale):
+                _drive.WormholeScale = float.IsFinite(WormholeScale) ? Math.Clamp(WormholeScale, MinWormholeScale, MaxWormholeScale) : _drive.WormholeScale;
                 break;
             case nameof(CloseBehind):
                 _drive.CloseBehind = CloseBehind;
@@ -173,6 +217,11 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
             case nameof(ShowPresses) when ShowPresses != _showSeen:
                 _showSeen = ShowPresses;
                 _drive.ShowGate = true;
+                break;
+            case nameof(Destination) when !Rules.StationList.Takes(Destination, Destinations):
+                _copying = true;
+                Destination = Picked();
+                _copying = false;
                 break;
             case nameof(Destination):
                 _drive.Destination = Destination ?? "";
@@ -225,6 +274,9 @@ public partial class WormholeDriveDetailModelServer : WormholeDriveDetailModel, 
                 break;
             case nameof(BackupCoolant) when BackupCoolant != null: // (null: its list is being made anew)
                 _drive.BackupCoolant = BackupCoolant != NoBackup;
+                break;
+            case nameof(Failsafe):
+                _drive.Failsafe = Failsafe;
                 break;
             case nameof(Alarm):
                 _drive.Alarm = Rules.AlarmSounds.Find(Alarm).Name;

@@ -1,0 +1,116 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "5da8a773-828b-5b41-92e7-1e0d511858db",
+    "SubParts": {
+      "2e679a3c-d093-5d41-b2e2-7fd6886871a3": "edcacbd9-d7fe-5254-94fe-e7eb708ba95e",
+      "cd385c8e-ffba-5f95-9cb9-1528aed88e49": "025e9af1-0dee-5f9c-8257-ef1493da9892",
+      "bb26c739-a32c-5a3c-b7ef-545a1a0b8d84": "5249020f-1cad-555e-8bf1-2b9af28dbd94",
+      "b6239feb-9403-5431-b6fa-e8a0e22166d0": "fc138b0c-a4f0-5391-82d0-8214dc1ab790",
+      "b1dbd269-f23b-5162-8752-1b437c47d980": "e4e01136-73e1-5a5f-a177-be7f22479762"
+    },
+    "MeshPartsToHideWhenActive": [
+      {
+        "Key": "d0bd0e89-e79d-5a3d-a917-53e5a32dfe13",
+        "Value": "Fracture_12-Copper"
+      },
+      {
+        "Key": "396c3bcf-653a-5e51-8bec-018f266ae60d",
+        "Value": "Fracture_12-VesperBlack"
+      },
+      {
+        "Key": "61e59f04-e222-514c-81e1-fa2236da7710",
+        "Value": "Fracture_12-VesperIron"
+      },
+      {
+        "Key": "34d7af90-f93e-5b15-88a1-4fdac514f9c9",
+        "Value": "Fracture_12-VesperOrangeShip"
+      },
+      {
+        "Key": "430f3670-a45f-5565-9e6a-003d1dd6a9f1",
+        "Value": "Fracture_13-Copper"
+      },
+      {
+        "Key": "069deb3a-f4db-5873-bf17-b549be59ee37",
+        "Value": "Fracture_13-VesperBlack"
+      },
+      {
+        "Key": "26b924b3-e3c3-596b-b547-28927eae582f",
+        "Value": "Fracture_13-VesperIron"
+      },
+      {
+        "Key": "882879a2-3162-5515-a4f9-c1742135e8d1",
+        "Value": "Fracture_13-VesperOrangeShip"
+      },
+      {
+        "Key": "7649aff5-2643-5209-8ec1-0dd14b1dc011",
+        "Value": "Fracture_14-Chrome"
+      },
+      {
+        "Key": "15d01f32-8d9d-5cfb-9fb3-67473ae00149",
+        "Value": "Fracture_14-MetalDull"
+      },
+      {
+        "Key": "907fb105-8738-5803-8f31-b277e33c49b4",
+        "Value": "Fracture_14-VesperOrangeEdgeShip"
+      },
+      {
+        "Key": "60438547-ae8e-531e-90c5-d92e938b8a11",
+        "Value": "Fracture_14-VesperOrangeShip"
+      },
+      {
+        "Key": "c8536c1e-b0a3-539b-a3da-feeaf26fb06f",
+        "Value": "Fracture_15-VesperGrey"
+      },
+      {
+        "Key": "11af4883-afcb-565a-8c1a-8f9d75f4ed8b",
+        "Value": "Fracture_15-VesperIron"
+      },
+      {
+        "Key": "1cf8b5f4-a9e6-5ed6-9d4a-04a5a5c87480",
+        "Value": "Fracture_15-VesperIronEdge"
+      },
+      {
+        "Key": "c5d3b026-dad0-51c7-b4e7-59e06be4a1d0",
+        "Value": "Moving-Chrome"
+      },
+      {
+        "Key": "ea23c98d-c25c-5059-9280-3b9171ab9f07",
+        "Value": "Moving-Copper"
+      },
+      {
+        "Key": "e7839d28-de91-5c9e-8c83-ac50b07b464a",
+        "Value": "Moving-MetalDull"
+      },
+      {
+        "Key": "dabde07a-024b-5c41-8f2b-280bd4d46b99",
+        "Value": "Moving-VesperBlack"
+      },
+      {
+        "Key": "16da7625-ef1b-54dc-b752-457d68f7fe89",
+        "Value": "Moving-VesperGrey"
+      },
+      {
+        "Key": "632982c1-2ce3-5e9d-befd-217ed0718406",
+        "Value": "Moving-VesperIron"
+      },
+      {
+        "Key": "fa2e0b7f-0047-581f-bd82-a5c7804341ec",
+        "Value": "Moving-VesperIronEdge"
+      },
+      {
+        "Key": "8d3d2850-4d59-5704-8979-96d8d950984d",
+        "Value": "Moving-VesperOrangeEdgeShip"
+      },
+      {
+        "Key": "eeae5031-c33f-5cd2-85d7-fdb1a7864862",
+        "Value": "Moving-VesperOrangeShip"
+      }
+    ]
+  }
+}

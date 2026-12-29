@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "00b35336-412f-58a6-a24f-f3a40100b288",
+    "Name": "WormholeDriveStationWall",
+    "Description": "WormholeDriveStationWallDescription",
+    "OrderingPriority": 9,
+    "BlockGroups": [
+      {
+        "Key": "534d87f5-0bd9-529c-9228-7384a10c050a",
+        "Value": "07eb91d6-ca89-56e6-b1c4-e305da754e20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "WormholeDrive": "1.0.0.0"
+  },
+  "$Type": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "ce8433d5-49f8-54e2-9c99-a2bc002bd946",
+    "TagSlots": [
+      {
+        "$Key": "ChildTransformComponent",
+        "$Value": "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3"
+      },
+      {
+        "$Key": "HierarchyComponent",
+        "$Value": "e58b8f69-45da-40d4-82b0-f1a82564a53a"
+      },
+      {
+        "$Key": "GridBlockComponent",
+        "$Value": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727"
+      },
+      {
+        "$Key": "MaxHealthComponent",
+        "$Value": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727"
+      },
+      {
+        "$Key": "BlockRenderComponent",
+        "$Value": "a1687822-b4c2-4bcb-961e-3e44fae3221d"
+      },
+      {
+        "$Key": "ModelComponent",
+        "$Value": "d358358e-30b3-484a-b8b8-2e5568c7298b"
+      },
+      {
+        "$Key": "BreakableBlockComponent",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "IIntegrityModifier",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "IMountPointModifier",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "PhysicsColliderProvider",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "IBlockPhysicsColliderProvider",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "ParticleEffectComponent",
+        "$Value": "72e2ef60-d699-48a2-9959-4e246eecdacc"
+      },
+      {
+        "$Key": "SpatialAudioComponent",
+        "$Value": "24f8dfe2-6b3f-4764-a9db-6e4383dcae5d"
+      },
+      {
+        "$Key": "IBoundsProvider",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "BlockDecalReceiverComponent",
+        "$Value": "30a7eb7b-1873-479a-b7d8-fe5db6a0567e"
+      },
+      {
+        "$Key": "ConditionalSubPartsComponent",
+        "$Value": "8ffb8adf-40b8-5344-b2a4-583a5f890863"
+      },
+      {
+        "$Key": "FunctionalBlockAnimationControllerComponent",
+        "$Value": "a5288d31-ac12-5471-b5e9-15681372ecab"
+      },
+      {
+        "$Key": "ConveyorComponent",
+        "$Value": "e671b5c7-679c-5159-b6b0-c87cf4e6a4a6"
+      },
+      {
+        "$Key": "WormholeDriveComponent",
+        "$Value": "ed483e13-8131-5b2c-8ad4-4389ebbea464"
+      }
+    ],
+    "Components": [
+      {
+        "Key": "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Core.Game.Components.ChildTransformComponent"
+        }
+      },
+      {
+        "Key": "e58b8f69-45da-40d4-82b0-f1a82564a53a",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Core.Game.Components.HierarchyComponent"
+        }
+      },
+      {
+        "Key": "a1687822-b4c2-4bcb-961e-3e44fae3221d",
+        "Value": {
+          "Definition": null,
+          "Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Render.BlockRenderComponent"
+        }
+      },
+      {
+        "Key": "d358358e-30b3-484a-b8b8-2e5568c7298b",
+        "Value": {
+          "Definition": "5c6dbc13-3f44-519c-afab-9be921255b2e",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponent"
+        }
+      },
+      {
+        "Key": "bc5652a0-1296-4040-adc3-a2b9c35d5afc",
+        "Value": {
+          "Definition": "6b3e632e-9602-5407-8319-bab3e83511bc",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.BreakableBlockComponent"
+        }
+      },
+      {
+        "Key": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727",
+        "Value": {
+          "Definition": "99096d42-36ec-5b7c-8543-e2ca52176460",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.PowerableBlockComponent"
+        }
+      },
+      {
+        "Key": "72e2ef60-d699-48a2-9959-4e246eecdacc",
+        "Value": {
+          "Definition": "4c5e740b-35f4-4d29-8a23-ac484aa499b8",
+          "Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.BlockEffectsComponent"
+        }
+      },
+      {
+        "Key": "24f8dfe2-6b3f-4764-a9db-6e4383dcae5d",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Audio.Components.SpatialAudioComponent"
+        }
+      },
+      {
+        "Key": "30a7eb7b-1873-479a-b7d8-fe5db6a0567e",
+        "Value": {
+          "Definition": null,
+          "Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.BlockDecalReceiverComponent"
+        }
+      },
+      {
+        "Key": "8ffb8adf-40b8-5344-b2a4-583a5f890863",
+        "Value": {
+          "Definition": "dfc3626c-e66f-5610-9092-94775dab50ba",
+          "Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsComponent"
+        }
+      },
+      {
+        "Key": "a5288d31-ac12-5471-b5e9-15681372ecab",
+        "Value": {
+          "Definition": null,
+          "Type": "Game2:Keen.Game2.Simulation.GameSystems.RigidAnimations.FunctionalBlockAnimationControllerComponent"
+        }
+      },
+      {
+        "Key": "e671b5c7-679c-5159-b6b0-c87cf4e6a4a6",
+        "Value": {
+          "Definition": "aac92875-aa46-4d0f-af17-4b95e80364c6",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.ResourceDistribution.Conveyors.ConveyorComponent"
+        }
+      },
+      {
+        "Key": "ed483e13-8131-5b2c-8ad4-4389ebbea464",
+        "Value": {
+          "Definition": null,
+          "Type": "WormholeDrive:WormholeDrive.Game.Drive.WormholeDriveComponent"
+        }
+      }
+    ]
+  }
+}

@@ -7,7 +7,7 @@
   "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
   "$Value": {
     "Guid": "66328f18-49d0-5cce-8151-df9fec7b4a77",
-    "Name": "WormholeDrive",
+    "Name": "WormholeDriveTile",
     "Order": 0,
     "Subcategories": [
       {

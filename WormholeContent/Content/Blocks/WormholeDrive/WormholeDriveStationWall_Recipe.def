@@ -1,0 +1,100 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockRecipeDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "e11fca55-02af-533b-b755-00502cada26c",
+    "CriticalItems": [
+      {
+        "Key": "99bc955c-1014-5b59-a16c-cf97b3b286cd",
+        "Value": {
+          "Item": "62bca1f8-0804-4b60-bc36-86b7ee574162",
+          "Amount": 8
+        }
+      },
+      {
+        "Key": "7438a958-c75f-54c1-9f9e-9adad14b29be",
+        "Value": {
+          "Item": "9acbe3d1-5f4f-498c-a9d2-b6dad770eae1",
+          "Amount": 12
+        }
+      },
+      {
+        "Key": "2d2a7125-a265-5217-af33-c6a46100a157",
+        "Value": {
+          "Item": "bfe7e4fb-0d2e-4ab7-9eab-da62414828ca",
+          "Amount": 10
+        }
+      },
+      {
+        "Key": "4b84c0d6-a64f-5f96-ad13-d31f84ccad44",
+        "Value": {
+          "Item": "47c67c0d-e811-4cd5-836f-d038bbd6335a",
+          "Amount": 6
+        }
+      },
+      {
+        "Key": "8dd6de06-62ee-5cb4-9994-217c4b405040",
+        "Value": {
+          "Item": "b9597c67-6f50-46c4-97ae-82d545c1e94e",
+          "Amount": 8
+        }
+      },
+      {
+        "Key": "7237b02b-dc47-5f30-8e45-917325c2c252",
+        "Value": {
+          "Item": "6349a444-c59e-4478-9f0c-bac84690feb8",
+          "Amount": 10
+        }
+      },
+      {
+        "Key": "85d755b1-fac6-5527-b85d-3cd757e85b75",
+        "Value": {
+          "Item": "396fb13b-d437-41dc-92ad-2578656e1f6b",
+          "Amount": 32
+        }
+      },
+      {
+        "Key": "4bd6e946-896a-5bf7-9046-fa4a7f3fb7cd",
+        "Value": {
+          "Item": "e1e751c2-d6a3-468e-9402-a84052050105",
+          "Amount": 6
+        }
+      },
+      {
+        "Key": "9cc85ff3-41f5-5ada-aabc-2590007168e3",
+        "Value": {
+          "Item": "f40fb282-ca03-49ae-a0e6-cb8e4b3b26b5",
+          "Amount": 10
+        }
+      },
+      {
+        "Key": "6ce747f6-a645-548b-8287-c4d4088ac21c",
+        "Value": {
+          "Item": "677cc316-b5d8-4967-ad1e-712cf56295a6",
+          "Amount": 12
+        }
+      },
+      {
+        "Key": "d203d478-418f-5132-af75-3cbb5f6982c0",
+        "Value": {
+          "Item": "34ccd0d7-e9be-4154-ac93-5c6a0fa63733",
+          "Amount": 4
+        }
+      }
+    ],
+    "OptionalItems": [
+      {
+        "Key": "e6f04143-3184-50f7-b144-b33119acc59a",
+        "Value": {
+          "Item": "62bca1f8-0804-4b60-bc36-86b7ee574162",
+          "Amount": 48
+        }
+      }
+    ],
+    "BuildTimePerItem": 3000000
+  }
+}

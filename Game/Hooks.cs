@@ -4,11 +4,15 @@ using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.Definitions;
 using Keen.VRage.Core.Game.GameSystems.Queries;
 using Keen.Game2.Simulation.GameSystems.FastTravel;
+using Keen.Game2.Simulation.StreamedUI;
 using Keen.Game2.Simulation.StreamedUI.Terminal.ControlPanel.BlockDetails;
 using Keen.VRage.Core;
 using Keen.VRage.Core.Game.Systems;
+using Keen.VRage.Library.UI;
 using Keen.VRage.Library.Utils;
+using Keen.VRage.Multiplayer;
 using SE2Core;
+using WormholeDrive.Game.Client;
 using WormholeDrive.Game.Drive;
 using WormholeDrive.Game.Server;
 
@@ -36,14 +40,25 @@ internal static class Hooks
     public static Feature Flicker = null!;
     public static Feature MarkerFade = null!;
     public static Feature Details = null!;
+    public static Feature Signatures = null!;
     public static Feature Hotbar = null!;
+    public static Feature PanelOwner = null!;
     public static Feature Dangers = null!;
     public static Feature PassThrough = null!;
+    public static Feature OneWeight = null!;
+    public static Feature AtRest = null!;
+    public static Feature InOneStep = null!;
     public static Feature StationNetwork = null!;
     public static Feature SaveTrips = null!;
     public static Feature NoFastTravel = null!;
     public static Feature NoFastTravelMap = null!;
     public static Feature EffectsGoIn = null!;
+    public static Feature GlassGoesIn = null!;
+    public static Feature HullGoesIn = null!;
+    public static Feature FliesOn = null!;
+    public static Feature HalfShading = null!;
+    public static Feature OwnColours = null!;
+    public static Feature Successors = null!;
 
     private static readonly ConditionalWeakTable<Session, StrongBox<bool>> Simulates = new();
 
@@ -139,6 +154,8 @@ internal static class Hooks
             f.Postfix(Views + "BlockDetailViewLocator", "Build", typeof(Hooks), nameof(AfterDetailsBuilt));
             f.NeedType(Views + "BlockStatusViewLocator");
         });
+        Signatures = Feature.Define("Known signatures, in a drive's panel (players)", f =>
+            f.Postfix("Keen.Game2.Client.UI.TerminalScreen.ControlPanel.PropertyElements.TerminalPropertyElementSelector", "Build", typeof(Hooks), nameof(AfterRowBuilt)));
         // Nothing is patched for these: they only say in the log if the game no longer has what they need.
         StationNetwork = Feature.Define("Prebuilt station gates (server)", f =>
         {
@@ -167,10 +184,38 @@ internal static class Hooks
             f.Prefix("Keen.VRage.Physics.Havok.Layers.LayerInteractionHandler", ".ctor", typeof(Hooks), nameof(BeforeLayerTable));
             f.Need("the list of layers (EntityLayerConfiguration)", () => PassLayers.Possible);
         });
+        // Off, a ship docked to another can sit metres away from it for a whole ride.
+        OneWeight = Feature.Define("Docked ships jump as one body", f =>
+        {
+            f.Prefix("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "ProcessSharedMotionTypeChanges", typeof(Hooks), nameof(BeforeJoined), args: Type.EmptyTypes);
+            f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "_bodyMotionTypeChanges");
+            f.Postfix("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "ComputeGroupMassProperties", typeof(Hooks), nameof(AfterWeighed));
+            f.NeedProperty(typeof(SessionComponent), "Session");
+        });
+        AtRest = Feature.Define("Nothing flies past its place as it jumps (players)", f =>
+        {
+            f.Prefix("Keen.VRage.Physics.Havok.HavokSessionComponent", "CollectDataForTransformDrivenKinematicBodies", typeof(Hooks), nameof(BeforeSteered));
+            f.Postfix("Keen.VRage.Physics.Havok.HavokSessionComponent", "CollectDataForTransformDrivenKinematicBodies", typeof(Hooks), nameof(AfterSteered));
+            f.NeedProperty(typeof(SessionComponent), "Session");
+            f.NeedField("Keen.VRage.Physics.Havok.BodyProxy", "World");
+        });
+        // Off, a ship docked to another can sit metres away from it from a jump on, if word of the jump of one came some steps after that of the other.
+        InOneStep = Feature.Define("Docked ships jump in one step (players)", f =>
+        {
+            f.Prefix("Keen.VRage.Game.Multiplayer.MotionStateApplicationSystem", "EvaluateMotionState", typeof(Hooks), nameof(BeforePlaced));
+            f.NeedProperty(typeof(SessionComponent), "Session");
+            f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.SharedMotionData", "GroupIndex");
+            f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionSessionComponent", "_groups");
+            f.NeedField("Keen.VRage.Physics.Havok.MotionSharing.MultiEntitySharedMotionGroupInfo", "Bodies");
+            f.NeedProperty("Keen.VRage.Physics.Havok.HavokSessionComponent", "SharedMotion");
+        });
         Hotbar = Feature.Define("Wormhole drive hotbar actions", f =>
             f.Postfix("Keen.Game2.Simulation.WorldObjects.CubeBlocks.Toolbar.BlockToolbarServerComponent", "TryGetDetailModelType", typeof(Hooks), nameof(FindPanel)));
+        // Off, a panel somebody left open goes on working after the drive's owner has taken the share back.
+        PanelOwner = Feature.Define("Rights to a drive whose panel stays open (server)", f =>
+            f.Postfix(typeof(StreamedBaseSessionComponent), "Replicate", typeof(Hooks), nameof(AfterPanelOpened)));
         NoFastTravel = Feature.Define("Station fast travel off (server)", f =>
-            f.Postfix(typeof(FastTravelServerSessionComponent), "ValidateOperation", typeof(Hooks), nameof(RefuseFastTravel)));
+            f.Postfix(typeof(FastTravelServerSessionComponent), "IsValidDestination", typeof(Hooks), nameof(RefuseFastTravel)));
         NoFastTravelMap = Feature.Define("Station fast travel off (map)", f =>
             f.Prefix("Keen.Game2.Client.GameSystems.FastTravel.FastTravelClientSessionComponent", "IsValidDestination", typeof(Hooks), nameof(NoDestination)));
         // Where on a ship the game hangs a flame or a fire it tells only its renderer: it is noted here as the game starts one (every
@@ -183,17 +228,102 @@ internal static class Hooks
             f.Postfix(Particles + "ParticleEffectsSessionComponent", "SpawnEffectWithBudget", typeof(Hooks), nameof(AfterEffectStarted));
             f.NeedField(Particles + "ParticleEffectHandle", "_ignoreRootOrientation");
         }, Effects);
+        // Windows and visors are cut off at the opening by a shader of ours in place of the game's (Game/Effects/CutGlass.cs), given to
+        // the models that Game/Client/DrawnModels.cs finds. Nothing is patched for it: this says in the log what of it is no longer there.
+        GlassGoesIn = Feature.Define("Windows and visors go into a wormhole with their ship (players)", f =>
+        {
+            RenderCarryOn.Load();
+            const string Blocks = "Keen.Game2.Client.WorldObjects.CubeBlocks.Render.", Bodies = "Keen.Game2.Client.GameSystems.Render.MultiStrategyRenderComponent", Materials = "Keen.VRage.Render12.SceneSystem.Materials.";
+            f.NeedField(Blocks + "BlockRenderComponent", "_renderer");
+            f.NeedField(Blocks + "BlockSubpartRenderComponent", "_renderer");
+            f.NeedField(f.NeedField(Bodies, "_registeredStrategies")?.FieldType.GetElementType(), "Entity");
+            f.NeedField("Keen.VRage.Render12.Core.CoreSystems", "Materials");
+            f.NeedMethod(Materials + "MaterialsManager", "GetMaterialStateHandle");
+            f.NeedProperty(Materials + "MaterialStateHandle", "IsCompiled");
+            f.NeedProperty(Materials + "MaterialStateHandle", "IsValid");
+        }, Effects);
+        // The blocks and the pieces of armour that have gone in whole are left out of the picture (Game/Client/PassingHull.cs): the same.
+        HullGoesIn = Feature.Define("What has gone into a wormhole is left out of the picture (players)", f =>
+        {
+            f.NeedField(f.NeedField("Keen.Game2.Client.WorldObjects.CubeGrids.ArmorRenderComponent", "_sectorUpdateRecords")?.FieldType.GetGenericArguments().LastOrDefault(), "RenderSector");
+            f.NeedField("Keen.Game2.Client.WorldObjects.CubeBlocks.Render.BlockRenderComponent", "_renderer");
+        }, Effects);
+        // The tunnel at half the shading (Game/Client/HalfShading.cs): hooked only once a player asks for it or their card needs it. This says in the log whether it could be.
+        HalfShading = Feature.Define("The tunnel can be drawn at half the shading, if asked for or needed (players)", f =>
+        {
+            RenderCarryOn.Load();
+            const string Core = "Keen.VRage.Render12.Core.";
+            f.NeedMethod(TunnelDraw.Job, TunnelDraw.Draws);
+            f.NeedMethod(TunnelDraw.Job, TunnelDraw.Draw);
+            f.NeedProperty(f.NeedField(Core + "CoreSystems", "DeviceWrap")?.FieldType, "D3DDevice");
+            f.Need("the renderer's draw of each material (GeometryPassJob)", TunnelDraw.Found);
+        }, Effects, Seamless);
+        // Ships that are taken in just ahead of the player, or just behind, are drawn flying on (Game/Client/ShipsFlyOn.cs): their places are told
+        // the renderer last of all, as the game closes a frame. (That method holds a lock, so it is never folded into another, where no hook would
+        // reach it; the game's own telling of places is.)
+        FliesOn = Feature.Define("Ships fly on through wormholes (players)", f =>
+        {
+            const string Frame = "Keen.VRage.Render.FrameData.UpdateData";
+            if (!PluginPaths.DedicatedServer && AccessTools.TypeByName(Frame) == null)
+                System.Reflection.Assembly.Load("VRage.Render"); // (it may not be loaded yet as the hooks are set)
+            f.Prefix(Frame, "CommitUpdateFrame", typeof(Hooks), nameof(BeforeFrameEnds));
+            f.NeedProperty("Keen.VRage.Game.Client.Render.RootEntityRenderComponent", "RenderRootEntity");
+        }, Effects);
+        // Nothing is patched for this one: the game asks BlockSwap by itself for each save it reads. What it goes by has to be there.
+        int listed = Rules.BlockSuccessors.All.Count;
+        Successors = Feature.Define($"Blocks that were replaced ({(listed == 0 ? "none so far" : $"{listed} listed")})", f =>
+        {
+            f.NeedMethod("Keen.VRage.Library.Serialization.Migrations.CompositeMigrationsContext", "GetDataMigrations");
+            foreach (string gone in SuccessorReader.Missing())
+                f.Need($"{gone} in what a save keeps", () => false);
+        });
+        // Off, a drive is placed in the palette's colour like any other block.
+        OwnColours = Feature.Define("Our drives are placed in their own colours (players)", f =>
+        {
+            const string Placing = "Keen.Game2.Client.GameSystems.BlockPlacement.BlockPlacer.", Placer = Placing + "BlockPlacerEntityComponent";
+            f.Prefix(Placer, "LoadBlock", typeof(PlacedColour), "Taken");
+            f.Prefix(Placer, "OnPlacerDataChanged", typeof(PlacedColour), "OtherColour");
+            f.Postfix("Keen.Game2.Client.UI.BlockPlacement.BlockColorMenuScreenViewModel", "SelectionChanged", typeof(PlacedColour), "SameColour");
+            f.Prefix(Placer, "LoadUpdatedBlockToPreview", typeof(PlacedColour), "Loads");
+            f.Postfix(Placer, "LoadUpdatedBlockToPreview", typeof(PlacedColour), "Loaded");
+            f.Prefix(Placing + "ActiveBundleData", ".ctor", typeof(PlacedColour), "OnShip");
+            f.Prefix(Placer, "Build", typeof(PlacedColour), "Builds");
+            f.Postfix(Placer, "Build", typeof(PlacedColour), "Built");
+            f.Prefix("Keen.Game2.Simulation.GameSystems.BlockPlacement.BlockPlacerNetworkStories", "PlaceStandalone", typeof(PlacedColour), "OnItsOwn");
+        });
     }
+
+    private static void BeforeFrameEnds() => FliesOn.Run(ClientHooks.FrameEnds);
 
     /// <summary>After each world session's update. Only the one that simulates (single player, host, dedicated) runs wormholes.</summary>
     private static void AfterSessionUpdate(Session __instance) => World.Run(() =>
     {
         if (Simulates.GetValue(__instance, s => new StrongBox<bool>(IsServer(s))).Value)
             WormholeServer.Update(__instance);
+        else
+            DockedReplica.Tick(__instance);
     });
 
     /// <summary>As a world's physics starts, just before it reads which layers touch.</summary>
     private static void BeforeLayerTable(Keen.VRage.Core.Game.Definitions.EntityLayerConfiguration configuration) => PassLayers.Add(configuration);
+
+    private static bool BeforeJoined(SessionComponent __instance, in Keen.VRage.Library.Memory.Set<Keen.VRage.DCS.Accessors.DEntity> ____bodyMotionTypeChanges) => !JoinOnArrival.Waits(__instance, in ____bodyMotionTypeChanges);
+
+    private static void AfterWeighed(SessionComponent __instance, in Keen.VRage.Library.Memory.Set<Keen.VRage.DCS.Accessors.DEntity> bodies, ref WorldTransform referenceTransform) =>
+        GroupWeight.Weighed(__instance, in bodies, ref referenceTransform);
+
+    private static bool BeforePlaced(Keen.VRage.DCS.Accessors.DEntity entity, in Keen.VRage.Game.Multiplayer.MotionHistory history, Keen.VRage.DCS.Accessors.Writable<WorldTransform> transform,
+        Keen.VRage.DCS.Accessors.ReadOnlyEntityData<Keen.VRage.Game.Multiplayer.MotionHistory> histories, Keen.VRage.DCS.Accessors.ReadOnlyEntityData<Keen.VRage.Game.Multiplayer.MotionParent> parents, SessionComponent interpolation) =>
+        !JumpTogether.Waits(interpolation, entity, transform.Value.Position, in history, in histories, in parents);
+
+    private static void BeforeSteered(Keen.VRage.DCS.Accessors.DEntity body, in WorldTransform wt, SessionComponent havokSessionComponent, out bool __state) =>
+        __state = JumpPlacing.Jumps(havokSessionComponent, body, in wt);
+
+    private static void AfterSteered(Keen.VRage.DCS.Accessors.DEntity body, in WorldTransform wt, SessionComponent havokSessionComponent, bool __state)
+    {
+        if (__state)
+            JumpPlacing.Rest(havokSessionComponent, body, in wt);
+    }
 
     private static void AfterCameraUpdate(object __instance) => Effects.Run(() => ClientHooks.Frame(__instance));
 
@@ -205,6 +335,13 @@ internal static class Hooks
         if (made == null)
             Details.Run(() => made = ClientHooks.Details(__instance, data));
         __result = made;
+    }
+
+    private static void AfterRowBuilt(object? param, ref object __result)
+    {
+        object? made = null;
+        Signatures.Run(() => made = ClientHooks.Row(param));
+        __result = made ?? __result;
     }
 
     /// <summary>Before the game draws the markers on the screen: they are left out while the player is in a wormhole.</summary>
@@ -296,15 +433,27 @@ internal static class Hooks
             __result = found;
     }
 
-    private static void RefuseFastTravel(FastTravelOperation operation)
+    /// <summary>The game has a panel, any block's, for one player.</summary>
+    internal static void AfterPanelOpened(ObservableObject model, ClientId client) => PanelOwner.Run(() =>
     {
-        if (ConfigFile.Live.ReplaceFastTravel && operation.Result == FastTravelResult.Validated)
-            operation.Result = FastTravelResult.InvalidDestination;
+        if (model is WormholeDriveDetailModelServer panel)
+            PanelRights.Opened(panel, client);
+    });
+
+    /// <summary>The server's own answer to whether a ship may travel somewhere: not between two stations that have a gate for it (<see cref="Rules.FastTravelRule"/>).</summary>
+    private static void RefuseFastTravel(FastTravelSessionComponent __instance, Keen.VRage.Library.Mathematics.OrientedBoundingBoxD box, FastTravelFieldComponent destination, ref bool __result)
+    {
+        if (!__result || !ConfigFile.Live.ReplaceFastTravel)
+            return;
+        __result = false;
+        foreach (FastTravelFieldComponent field in __instance.Fields)
+            if (field.Destinations.Contains(destination.Name) && field.Contains(in box))
+                __result |= !Rules.FastTravelRule.Refused(true, ServerRules.Gated, field.Name, destination.Name);
     }
 
-    private static bool NoDestination(ref bool __result)
+    private static bool NoDestination(FastTravelFieldComponent destination, FastTravelFieldComponent? ____containingField, ref bool __result)
     {
-        if (!ServerRules.ReplaceFastTravel)
+        if (!ServerRules.NoFastTravel(____containingField?.Name, destination?.Name))
             return true;
         __result = false;
         return false;

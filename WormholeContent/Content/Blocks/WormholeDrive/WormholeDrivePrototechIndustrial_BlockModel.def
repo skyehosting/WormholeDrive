@@ -1,0 +1,3205 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponentDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "a7bae4e1-29a4-5c7c-b3a7-d90daba285a6",
+    "Model": "{G}f4be1da7-0fd4-5410-a537-f570c20f6de9",
+    "Dummies": [
+      {
+        "Key": "0e217587-59be-58d3-a354-47dbb97a25a3",
+        "Value": {
+          "Name": "DrumLeft",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -0.405,
+                "Y": 0.655,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "ff877efd-45db-5eab-bf0b-4bff5feb8f17",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "DrumLeft"
+          }
+        }
+      },
+      {
+        "Key": "2cfabf40-a067-5856-b3bc-17a2b623bd7a",
+        "Value": {
+          "Name": "DrumRight",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 0.655,
+                "Y": 0.655,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "4af4fc2d-b132-5029-bbd6-cbaa747cdd6f",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "DrumRight"
+          }
+        }
+      },
+      {
+        "Key": "c5771f59-30aa-5811-afdd-8ac6ba80343f",
+        "Value": {
+          "Name": "EyeRing",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -0.095,
+                "Y": 0.125,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "a0ac1fa5-6072-5dd9-9513-c8f9024cfb18",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "EyeRing"
+          }
+        }
+      },
+      {
+        "Key": "ddd11912-fedf-5a24-bd19-ea7c234a68ba",
+        "Value": {
+          "Name": "Fan",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1,
+                "Y": -0.71,
+                "Z": -2.127
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "851403e4-50dc-5248-9b2f-c780532a9315",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "Fan"
+          }
+        }
+      },
+      {
+        "Key": "a3f2888c-7c73-5941-9cb5-4ff28f6266f4",
+        "Value": {
+          "Name": "DoorLeft",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -0.76650757,
+                "Y": 1.0831981,
+                "Z": -0.675
+              },
+              "Orientation": {
+                "X": 0.38268343,
+                "Y": 0.9238795,
+                "Z": 0,
+                "W": 0
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "70b25952-d2ff-5263-ba9c-873de317255d",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "DoorLeft"
+          }
+        }
+      },
+      {
+        "Key": "22bad38c-8368-5d2c-9b93-7de65bee81d8",
+        "Value": {
+          "Name": "DoorRight",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1.0165076,
+                "Y": 1.0831981,
+                "Z": -0.675
+              },
+              "Orientation": {
+                "X": 0.9238795,
+                "Y": 0.38268343,
+                "Z": 0,
+                "W": -0
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "3432a2cd-968a-5c06-952d-1c4f1edfe15c",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "DoorRight"
+          }
+        }
+      },
+      {
+        "Key": "35fce27c-45f7-50c5-a919-91de95cd1f1d",
+        "Value": {
+          "Name": "GateLeft",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -0.76650757,
+                "Y": 1.0831981,
+                "Z": 0.925
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0.9238795,
+                "W": 0.38268343
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "69031a5c-41f9-5712-866f-2f7814a4ebbc",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "GateLeft"
+          }
+        }
+      },
+      {
+        "Key": "8e02d1ea-79e5-5590-a2d4-6c5f15677f6a",
+        "Value": {
+          "Name": "GateRight",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1.0165076,
+                "Y": 1.0831981,
+                "Z": 0.925
+              },
+              "Orientation": {
+                "X": -0,
+                "Y": -0,
+                "Z": 0.38268343,
+                "W": 0.9238795
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "7da998fd-bd74-5923-9257-68c0d0a76d28",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "GateRight"
+          }
+        }
+      },
+      {
+        "Key": "79c53180-d76c-5f75-987b-a586eaba7c08",
+        "Value": {
+          "Name": "FlankLeft",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -0.965,
+                "Y": -0.44808042,
+                "Z": -0.675
+              },
+              "Orientation": {
+                "X": -0.16946961,
+                "Y": 0.6864984,
+                "Z": 0.6864984,
+                "W": -0.16946961
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "905790ae-bca2-5788-af34-3474474cc74a",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "FlankLeft"
+          }
+        }
+      },
+      {
+        "Key": "c7a6be0d-fa0d-5c16-b56a-444c14112458",
+        "Value": {
+          "Name": "FlankRight",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1.215,
+                "Y": -0.44808042,
+                "Z": -0.675
+              },
+              "Orientation": {
+                "X": 0.6864984,
+                "Y": -0.16946961,
+                "Z": 0.16946961,
+                "W": -0.6864984
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "013d5f03-7857-534b-b6ce-f08d4fe95c9d",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "FlankRight"
+          }
+        }
+      },
+      {
+        "Key": "b939412e-643e-569c-81d0-bcebf37f3c78",
+        "Value": {
+          "Name": "WingLeft",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -0.965,
+                "Y": -0.44808042,
+                "Z": 0.925
+              },
+              "Orientation": {
+                "X": -0.16946961,
+                "Y": 0.6864984,
+                "Z": 0.6864984,
+                "W": -0.16946961
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "db4a24fa-8de3-5b83-9112-1318b4be08d3",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "WingLeft"
+          }
+        }
+      },
+      {
+        "Key": "b112483c-084f-501e-a272-f4a16bc5e7d5",
+        "Value": {
+          "Name": "WingRight",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1.215,
+                "Y": -0.44808042,
+                "Z": 0.925
+              },
+              "Orientation": {
+                "X": 0.6864984,
+                "Y": -0.16946961,
+                "Z": 0.16946961,
+                "W": -0.6864984
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "fc7ada40-d1e0-5f07-9038-6e8e4b984456",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "WingRight"
+          }
+        }
+      },
+      {
+        "Key": "eae81c98-8e47-56e6-a60f-95ad0443c730",
+        "Value": {
+          "Name": "Particles",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 0.125,
+                "Y": 0.125,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "e9f28118-a0cf-4c6c-b6ad-2e0719e6cf5a",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "Particles"
+          }
+        }
+      },
+      {
+        "Key": "935107af-1f82-565b-809f-bb8d9eddcb1f",
+        "Value": {
+          "Name": "ConstructionParticles",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 0.125,
+                "Y": 0.125,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "82c73d56-c77f-4ba7-a0a5-7f1438dd576b",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "ConstructionParticles"
+          }
+        }
+      },
+      {
+        "Key": "b805bc70-2905-5446-821e-a83ceded92d0",
+        "Value": {
+          "Name": "ExplosionCentre",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 0.125,
+                "Y": 0.125,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "Type": "71e91ef6-11a4-4ba2-b034-9c8f77bee482",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "ExplosionCentre"
+          }
+        }
+      },
+      {
+        "Key": "d2e262b5-7414-594d-8c7a-7c2c6d9f6a25",
+        "Value": {
+          "Name": "Terminal_01",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1,
+                "Y": 0.96,
+                "Z": -2.33
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 0.324,
+            "Y": 0.324,
+            "Z": 0.2
+          },
+          "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "Terminal_01"
+          }
+        }
+      },
+      {
+        "Key": "ccad6a4c-89f1-5de6-af2c-d7d165e26601",
+        "Value": {
+          "Name": "Terminal_02",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": -1.08,
+                "Y": 0.105,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 0.2,
+            "Y": 0.28,
+            "Z": 0.28
+          },
+          "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "Terminal_02"
+          }
+        }
+      },
+      {
+        "Key": "7102c695-32bb-521d-8833-5ad5e8e53096",
+        "Value": {
+          "Name": "Terminal_03",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 1.33,
+                "Y": 0.105,
+                "Z": 0.125
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "W": 1
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 0.2,
+            "Y": 0.28,
+            "Z": 0.28
+          },
+          "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+          "SupportingFracture": null,
+          "HighlightSection": {
+            "Id": "Terminal_03"
+          }
+        }
+      },
+      {
+        "Key": "15e3623a-56e1-5168-a57e-5c6fbc4eefb4",
+        "Value": {
+          "Name": "ConveyorBack01",
+          "Transform": {
+            "Transform": {
+              "Position": {
+                "X": 0.125,
+                "Y": 0.125,
+                "Z": 2.605
+              },
+              "Orientation": {
+                "X": 0,
+                "Y": 1,
+                "Z": 0,
+                "W": 0
+              }
+            },
+            "EulerHint": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          },
+          "Scale": {
+            "X": 1.5,
+            "Y": 1.5,
+            "Z": 0.05
+          },
+          "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+          "SupportingFracture": {
+            "Id": "Fracture_08"
+          },
+          "HighlightSection": null
+        }
+      }
+    ],
+    "SubpartColliderOffset": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "FractureModel": "{G}fdde778b-cefc-545d-a9fe-44d59864b054",
+    "DamagedModel": "{G}e856d278-9238-54f1-8e1e-d2a81bb12d44",
+    "BuildProgressModels": [
+      {
+        "Key": "efcad6e0-acec-53b3-9707-3e927a611fbb",
+        "Value": {
+          "BuildRatioLowerBound": 0,
+          "Model": "{G}fdde778b-cefc-545d-a9fe-44d59864b054",
+          "PartChanges": {
+            "_data": [
+              {
+                "Key": "aa96bcda-e457-52e1-831f-00ba5eb4f441",
+                "Value": {
+                  "MeshPart": "Fracture_01-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b89ade60-75c1-5a97-9df9-ef7430f38fdf",
+                "Value": {
+                  "MeshPart": "Fracture_01_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "31de1992-3ae1-532c-8d92-22a96aebbc9e",
+                "Value": {
+                  "MeshPart": "Fracture_01_Hide-Rubber",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "42a662a6-e752-5d94-add4-81176230aa7a",
+                "Value": {
+                  "MeshPart": "Fracture_01_Hide-VesperPlasticDark",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "401f3480-9697-50e3-9cdd-dcd053c5dff2",
+                "Value": {
+                  "MeshPart": "Fracture_01_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2e1ae49d-ae5f-569c-a585-18f685c32621",
+                "Value": {
+                  "MeshPart": "Fracture_01_Hide-VesperProtoMachine",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c2be065c-8ef5-59c4-8b49-6826ea392d1a",
+                "Value": {
+                  "MeshPart": "Fracture_01_Hide-VesperProtoMarks",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ceb910cc-71d5-5132-93fd-48843bcdf6dd",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e04b7441-51fe-55d8-bc35-da720fd19745",
+                "Value": {
+                  "MeshPart": "Fracture_02-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fb33c4cb-6ff7-57d0-a6b0-07f3d25057fb",
+                "Value": {
+                  "MeshPart": "Fracture_02_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fc8308e4-64a2-5b6c-b1a4-9814e2ae5c66",
+                "Value": {
+                  "MeshPart": "Fracture_02_Hide-Rubber",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4293a7b5-5cc9-525a-b3e8-a43446061950",
+                "Value": {
+                  "MeshPart": "Fracture_02_Hide-VesperLight",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "08e1fb3d-29f7-51fb-a75b-ef84e5fc1ed5",
+                "Value": {
+                  "MeshPart": "Fracture_02_Hide-VesperPlasticDark",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9530bcbf-d146-52d4-bf43-16e91ce33657",
+                "Value": {
+                  "MeshPart": "Fracture_02_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "87b7959d-da2d-57cd-b0c0-ae8160349138",
+                "Value": {
+                  "MeshPart": "Fracture_02_Hide-VesperProtoMachine",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "958b53b9-9cfc-5934-bb42-c13937cb4468",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "8ca025e6-4e60-5836-a163-175c52bdfeef",
+                "Value": {
+                  "MeshPart": "Fracture_03-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "582b1d08-2a0a-55a9-a93f-0036e90d3e52",
+                "Value": {
+                  "MeshPart": "Fracture_03_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "88dd0b05-5661-59ce-8d13-ce6cdde9debd",
+                "Value": {
+                  "MeshPart": "Fracture_03_Hide-Rubber",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e1328033-d622-5a4f-b5bf-327c74362c55",
+                "Value": {
+                  "MeshPart": "Fracture_03_Hide-VesperPlasticDark",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f8aefb6a-236f-57e3-bbc8-ee38a26a5d32",
+                "Value": {
+                  "MeshPart": "Fracture_03_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3c1df17d-edb2-5972-8076-df736aa8032a",
+                "Value": {
+                  "MeshPart": "Fracture_03_Hide-VesperProtoMachine",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e1b96f4a-cb25-532c-b74e-5ce7fb69ad2d",
+                "Value": {
+                  "MeshPart": "Fracture_03_Hide-VesperProtoMarks",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c69cc213-4fab-5786-9e15-e80b8b024ae6",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d16b4faf-e67e-5afe-b9b1-48b4ef0da18d",
+                "Value": {
+                  "MeshPart": "Fracture_04-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b7b1a809-c2cd-5782-ae89-7cfca83bef8b",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2029cbc2-f23b-570c-a5e6-fe069287ebdd",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-Rubber",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "03d75b11-ea73-5f80-a519-b0640dbbdb4a",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-VesperLight",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "33ea8364-ec55-53c8-9925-36d0d28e5fa1",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-VesperPlasticDark",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "810b543f-b886-5d66-8c39-c97644f48ef8",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3f791254-0c9c-5fa9-9a22-60a810b476d0",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-VesperProtoMachine",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e0973a73-c619-5aea-be60-314fe1f28463",
+                "Value": {
+                  "MeshPart": "Fracture_04_Hide-VesperProtoMarks",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "725f0224-75eb-5b68-a31a-4bb2a5e89cf3",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fc031470-650d-5e54-b3da-9513844fc286",
+                "Value": {
+                  "MeshPart": "Fracture_05-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "6fc14b22-4279-55f4-8f8b-baea889fc141",
+                "Value": {
+                  "MeshPart": "Fracture_05_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "87fd6c3b-9ae2-5c95-93e2-2e730c391140",
+                "Value": {
+                  "MeshPart": "Fracture_05_Hide-Rubber",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3250b025-9f3b-5a3f-956d-359648e245a4",
+                "Value": {
+                  "MeshPart": "Fracture_05_Hide-VesperLight",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "bc4bd390-4ef6-5b6e-bce2-5dde2bd8c888",
+                "Value": {
+                  "MeshPart": "Fracture_05_Hide-VesperPlasticDark",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9bc276a0-da1e-5e89-8516-f28eaf3d2f22",
+                "Value": {
+                  "MeshPart": "Fracture_05_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fd041595-97e1-56cc-aef3-cd4416bc224d",
+                "Value": {
+                  "MeshPart": "Fracture_05_Hide-VesperProtoMachine",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "a8a06ee5-2db3-547b-a935-a53c026f8264",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "89faff27-ef24-55a4-aee9-167c887fefdb",
+                "Value": {
+                  "MeshPart": "Fracture_06-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c06d3005-c708-5f78-8379-7bf1e9ee960a",
+                "Value": {
+                  "MeshPart": "Fracture_06_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "dc66ba61-9d70-543b-9d06-6ec859badd09",
+                "Value": {
+                  "MeshPart": "Fracture_06_Hide-Rubber",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d92255c1-86cf-53f6-9d85-2e76ff0c3e42",
+                "Value": {
+                  "MeshPart": "Fracture_06_Hide-VesperPlasticDark",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fa4ee334-96a9-5ef3-a87f-0be947859554",
+                "Value": {
+                  "MeshPart": "Fracture_06_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "de599b27-3402-5305-995f-11a62ae7dc49",
+                "Value": {
+                  "MeshPart": "Fracture_06_Hide-VesperProtoMachine",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e688c6ec-82e0-5254-8eb4-df9a1eecb102",
+                "Value": {
+                  "MeshPart": "Fracture_06_Hide-VesperProtoMarks",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4afb21d1-d7b1-5713-a21d-f8334b4f10a8",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-FracturedMaterial01",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "feb3cf51-ff74-5eee-bb57-31cc831c90c9",
+                "Value": {
+                  "MeshPart": "Fracture_07_Hide-ClearGlass",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "da2a446d-c019-5c02-9b6f-aac2290d06bd",
+                "Value": {
+                  "MeshPart": "Fracture_07_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e688daee-0361-576a-a2b5-fc64d824fe20",
+                "Value": {
+                  "MeshPart": "Fracture_07_Hide-VesperLight",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "833c9283-1e87-5f3a-8a54-03b79b9c4e05",
+                "Value": {
+                  "MeshPart": "Fracture_07_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3fece4a9-708e-53b8-95bb-b187428c1a3a",
+                "Value": {
+                  "MeshPart": "Fracture_08_Hide-MetalDull",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4ef1dea2-53f0-52c2-a807-972203f92a63",
+                "Value": {
+                  "MeshPart": "Fracture_08_Hide-VesperLight",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "307dd624-1454-5c6a-b5ae-3ffde3d2d4a6",
+                "Value": {
+                  "MeshPart": "Fracture_08_Hide-VesperProtoFrame",
+                  "ShowPart": false,
+                  "SetMaterial": null,
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "6275c889-3136-5a2f-84db-88a97807c368",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "8ecb3d89-90b8-5903-909f-11e57ed33c00",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0b3a7d92-dba5-5bd1-b2a7-19fd8ed8d923",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0aad5f30-b2c3-5aae-8fb3-9a9ae20cc6eb",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c2c3e938-56c7-5709-ba60-d99c93c5106c",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7d1c5e2d-6424-5484-8bb0-e239474a8200",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fcc1e999-a859-5d99-96b2-b3bccf893609",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fb845bd1-7a2a-5db5-969d-53f2f672dd30",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "83021965-b2e7-5e2e-861b-03dba2ce58b0",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0663ac6f-94ff-5caf-a108-cd642fde93bf",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "a49c3403-6d5f-5a2e-b745-e0c8f36477f6",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "66ef7ceb-39e9-5237-8494-017e4d1a625b",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d196447b-4b12-5089-a696-61cc01f542da",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "694040e4-803b-5876-ac1f-c3ca15ba3273",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "67dcfa8b-923b-5499-88a7-d7f483cf6a6f",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d60eaee0-7b2a-5e8c-8232-1bbaaa762797",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b97b03ff-e61a-5ea0-adb6-0e94edb2b670",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "13f73dc9-74e4-5773-bb94-38f0ff302dd0",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c2c24fd5-7ea6-53e7-83bc-a4063286154e",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c14f66e3-b79f-549a-a624-73fbd0b4fcd3",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2fe6e536-ed0f-5bb1-be71-869285af146f",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9cf3d9b2-f9dd-537a-bcf8-a4af578320f7",
+                "Value": {
+                  "MeshPart": "Fracture_07-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "50811a33-f6f6-50f2-a644-d210b5047ac1",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7229878b-b87a-52a4-82a4-ef42152a6a32",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0bbff8d4-5ec7-5ba1-a301-c10f21588ba4",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "2a8225c1-df6c-41a7-ad6f-b58a77bdd88d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7228e4c1-abdf-5d03-b1ff-7e3148881caa",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fa3ab172-defc-51c6-9741-84c1e87e07d2",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "1f912cb3-4620-580d-8637-961008e04d2a",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "62b2ce54-5336-5438-8be5-259109a224c9",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "6c975057-94f1-59a6-88c5-f3b02e9bf11a",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9a3e12b2-2424-5157-b7b0-609630a6cdc9",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "607091ad-c23d-591b-bce3-d1a279dab2e4",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3421e7ca-c341-58b5-99da-c8be9d1d659f",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f2c44886-19b7-5311-bfce-d723b2496863",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7497e8e4-fda9-5d2d-a2b8-e2f331a9a438",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3fb8fff4-2d9d-5fcb-ae49-80aea1507d7e",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "69a33eff-661a-5455-b297-35b5281f9837",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "953f273f-594d-5da4-a987-fa71b2ec5644",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e291d061-67f3-509a-be33-a718066d14ae",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5a970738-ef85-5772-95fc-582fa42946d1",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "90d5db69-2143-5d13-81fa-9e098bfc8bd7",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "73c4297e-6336-5ede-a2e5-36fbe8367d52",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5a0920be-47b7-5697-888b-97ab8cd2fad3",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "4050183d-1340-4643-b8b9-124981f2121d",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Key": "9f7b75d2-340c-5fbf-8ac3-5b5fb7bc269c",
+        "Value": {
+          "BuildRatioLowerBound": 0.1,
+          "Model": null,
+          "PartChanges": {
+            "_data": [
+              {
+                "Key": "883e5564-8087-5cd4-ac8e-4bfc94e7b16b",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "71700de8-d9a3-5780-bcd1-5b9ca6bccaaf",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f9d59630-4cb4-56e4-bdb1-38cf2d6935f7",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0529d0cf-4aa5-51dd-84ff-9c5c70ccf365",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5469da24-4875-5d00-a570-1d4932f100b2",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4bf9bfb2-154e-57c0-9b88-36b38e42f10a",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "451e568d-daf8-5f09-bc7b-9ff9e9f39850",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e8385944-b88c-511b-9f56-98bb94bc4f38",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0f64955e-2a67-5942-8cbd-fac54c257977",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "6725e5e9-f812-5a56-8f11-0593735ce353",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ae77ec22-a6ad-55fb-84ae-b9cfba453048",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3294b423-3a43-531b-b476-d48a0977f397",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "a3fc32a8-51c5-5e24-9355-bc8ee137ac5f",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c8cba74b-1e19-518d-955a-2d4352b343de",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "913a125c-2a0a-511d-b45f-a970922fe2b4",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2eeb33a0-4a5e-5743-a49e-fc65d116e7f3",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fe83fc15-8795-566b-b018-736478bdad24",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f313a8bc-376b-5430-8874-e7295ed1e181",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "67704c54-aff2-5460-b5cc-0193d78f3170",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "721ebcb7-fc05-5956-9889-a6d9a224335e",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f6002a01-6733-57d6-b490-75ac8c5526e0",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c038c2be-7383-57f6-b6b1-981e3ae5ebfd",
+                "Value": {
+                  "MeshPart": "Fracture_07-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0811d814-7d6e-50bb-82d6-25789864c797",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d1c39ff1-baae-556b-a06e-450d1d169f51",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b2236d5c-58f5-567e-bb0e-9f752d538d2f",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "d5d7f641-9756-4776-abb5-ffd52f2f80a8",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Key": "dacb4b58-bd4e-5d3c-a801-1a4613f2e287",
+        "Value": {
+          "BuildRatioLowerBound": 0.2,
+          "Model": null,
+          "PartChanges": {
+            "_data": [
+              {
+                "Key": "ec228e78-2adb-5437-86dd-f2483ef0c9ff",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d7499841-72e2-5ba0-a0a1-7d7d3419c25d",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2dde1387-a965-50ba-952c-886f74761bb8",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ab8e1876-01eb-58bf-a127-704351b1334a",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5193cf16-3814-5219-be0b-88e95b0d3492",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7a6801ba-2631-5801-a5bd-3527fd609116",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "75e2ebe4-4578-5c8e-9086-859f94481bec",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ff071f30-cf91-5009-8167-a4935c474f77",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4d1cf12c-93a9-5d17-96ac-3db8c644d042",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5fb650c2-4782-560f-bb24-5af55c507734",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "6ee4aaa5-ee71-584e-bc85-1d24e599f7bb",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "37d9f9e8-56cb-52d8-a17d-340804da6f5c",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d977dd2b-0045-57ff-89d1-5055acef06ad",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "1ff9947a-822c-5de4-b96b-ad5ca982f220",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5fe9d1e6-4d67-5d39-80b3-daf814b06da3",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d90dd2d2-d072-5715-9ba6-278bb0a40c4f",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "18bb6670-ec9e-5be0-8bc4-996d83bd2ae0",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "211501f9-7bf8-5b70-aa9b-f04b9a180405",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d364268d-3936-5147-b4bc-ddd2683d8e82",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "8d3aed03-3166-543b-9cf0-ff4b995406fc",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e02cd10e-93ba-5468-95f1-b02ce84fc1c3",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9ed0dff8-bd09-5ab4-9270-07ae9f3b6dcf",
+                "Value": {
+                  "MeshPart": "Fracture_07-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d97146b8-dfe9-579a-9d10-9fcc9eee733a",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "391066d5-477a-5bd7-91e9-1ddb521e59d3",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "cd4b17ee-7b68-5b73-af1f-8d8e1494cbdc",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "9f97552e-a56c-4f5a-8c6c-3be96ab453f5",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Key": "a5bdd57d-54d8-5eae-a652-f58b3ab4eaeb",
+        "Value": {
+          "BuildRatioLowerBound": 0.3,
+          "Model": null,
+          "PartChanges": {
+            "_data": [
+              {
+                "Key": "45b118b6-7ab2-50a2-8326-6bf2fc2f760b",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "eeae95bf-f5ed-56da-8f3c-c128cbf98891",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0e6df14c-73e3-5a69-8c35-4ee89fe88edc",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "bb346f03-e990-585c-b7b5-0d81b99ce011",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "20ebc649-65b2-5b00-95e6-ff90a2a859f1",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "703aac47-859c-55b0-8277-8fd55346b87a",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0cdcbca2-5478-56b5-87e8-620f3347330d",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ed030e7f-1ba9-575d-a421-e72e0173cb58",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0cef9180-e57a-5478-be8e-9ba93e1bf861",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "90423da4-058c-5d57-ba50-76f5f0f93c98",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "72afab78-44ef-51e4-bb48-a1ba015507b4",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "107eaa06-e79b-5db4-b0d1-6f26f97291c8",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "180cb5a4-6da2-55f5-a0da-21a4bebc9584",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2d4e964e-71de-5752-8136-2be20702598e",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2fc4fd6f-226f-5b72-9a59-dfef244883aa",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "49d6e90e-1ccb-50b1-95dd-415e0ad3c0ce",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b19abd1c-a920-58e1-90e3-4ded57a07331",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0e8a4500-af5e-571e-9eca-6f6cf2ace189",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "933ad078-15cd-50e4-a4b7-15b95648fa74",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3aea930e-384f-5c6d-86fa-d389caa4f600",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "dde0ec33-1ddb-5e9a-bd0a-b39adcc29d9a",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "be4ee9d1-7943-5808-8eb5-b0026f86f024",
+                "Value": {
+                  "MeshPart": "Fracture_07-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5ec0d302-b38b-5a6c-911c-cbefe43e67d7",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "030667ca-abd4-5ae1-82ba-4c254246b88f",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7fe25c00-c317-56be-8981-df103a683127",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "857c023a-0cbb-43e0-9af4-5ce18d9ab587",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c001b2a3-e010-56f5-82f8-92897819ab83",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "10660998-40aa-54da-84ef-44b554a6b3fd",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2a645fcd-062d-51cb-8fbf-ddf2acdef92f",
+                "Value": {
+                  "MeshPart": "Fracture_01_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b9594409-8f39-561e-8947-d1d1d71cdf9d",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9ba02d16-38d5-50a7-aa5a-e523bec2df51",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ccca8499-6aae-54a2-9a68-a68ee3ba452b",
+                "Value": {
+                  "MeshPart": "Fracture_02_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "43b81b39-acf8-5369-a375-df843914b961",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "811b7750-3a8c-597f-8f08-c30fae9bc693",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0155cbba-8ff7-5844-b663-263a36e455e9",
+                "Value": {
+                  "MeshPart": "Fracture_03_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d99031d8-d69f-5c0a-818f-bd8ca3b10282",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "de339fe3-b6af-57d7-8f65-2e4d9f6222ed",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3590a9b5-ec40-53b6-a195-af0c55fe5d1a",
+                "Value": {
+                  "MeshPart": "Fracture_04_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "84b7285e-c498-50e1-a8fe-2d477b97baa8",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "aa65a37c-0320-5337-9caa-7c9003163e12",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4ab9751b-703d-54d3-8bfd-9667a5890cf4",
+                "Value": {
+                  "MeshPart": "Fracture_05_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4e285164-dcc7-5b68-9134-1b013579b3bb",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-FracturedMaterial01",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "6d60babd-99ff-5def-9397-a2b3e486d641",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-MetalDull",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5ff1e2b1-13cc-5e8c-8c2d-face0576b6f3",
+                "Value": {
+                  "MeshPart": "Fracture_06_Support-VesperProtoFrame",
+                  "ShowPart": null,
+                  "SetMaterial": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Key": "c1c7a43f-a428-5379-b91d-a83ab699dd62",
+        "Value": {
+          "BuildRatioLowerBound": 0.5333,
+          "Model": null,
+          "PartChanges": {
+            "_data": [
+              {
+                "Key": "3928508b-10aa-5886-83af-8c53cc61c0a1",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "59159aa4-9ec7-5ad7-a0d2-8dd3a156917c",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "4251eccd-ac76-52f6-b013-1ad0bd6058ce",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "bd3afe97-c3d1-5c95-a6c7-937e23120c50",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "7168bbf3-43cd-5634-9ed1-da1d57ce5483",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "08746ab1-84ab-5f94-90d9-7ef32ee12ee0",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2630e1d2-b126-5364-bf4e-d6e00a7f5fc2",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "fe9365e9-0523-5635-950c-2f662fdedfb1",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "a2e4da49-7f5b-5883-a350-d4425be3a15f",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5f2538df-8309-54d6-bf7d-9d53a7f019cc",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "79f306d3-5db6-5eef-9e0a-ba8e24090632",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "d8a3af7e-9ba3-5ba1-bc95-a2b893102a83",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "550f6428-3f4b-556c-b2d1-ab9edefc62d4",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "ae7e5803-bfa2-58d8-989e-06e8280ab9c1",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "5b109c35-a4af-5b52-8351-cd7bfaeaf415",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3b285bf4-7730-5dba-880a-078f282bcded",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e9a7e797-778a-5128-af49-e66e5258a315",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "3681e282-3052-5d45-8bcf-40bb6c7c66e4",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "64f4c22e-0605-5b75-9e03-9dcc75b60207",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "dc6a2786-4feb-5d91-99f0-a5c78388e21d",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "09554a96-9255-5221-81da-232e93bae52d",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2f73256f-e5a7-53f0-be6b-d3782ae21ece",
+                "Value": {
+                  "MeshPart": "Fracture_07-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "9c65a61a-656f-5e56-be98-091aa7c1548a",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "8ee88dce-83c8-5830-8ade-ad38f5a1be62",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "8b346dbe-d953-578d-ab72-62616eaebb22",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "f49fee87-8abf-4faf-89d1-d49b9ef46a0b",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Key": "a8a89c99-ec48-509c-ba57-378e16161ef8",
+        "Value": {
+          "BuildRatioLowerBound": 0.7667,
+          "Model": null,
+          "PartChanges": {
+            "_data": [
+              {
+                "Key": "eced849c-ea00-5652-83c5-f538e306e6b9",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "746f791f-0995-5dcd-ac02-7ee9bae71219",
+                "Value": {
+                  "MeshPart": "Fracture_01-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "81d61221-ddb9-5af1-b3b9-a4fc80fd64c2",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "b8040385-4597-59f5-aad6-47878a0b523c",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "dd98bcbe-eee1-59f5-b04e-aa60a0fa1b53",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "08250760-3dc4-5385-98a9-9927b9670bda",
+                "Value": {
+                  "MeshPart": "Fracture_02-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "eada95ec-8ae7-5317-85c2-242b42b11cd8",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "cc14baca-83b5-5301-820b-642e7645a677",
+                "Value": {
+                  "MeshPart": "Fracture_02_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "92cb8fe6-c527-5872-8b68-0e10bbbc03a5",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "82ffec76-da35-5597-8b1e-05fa1ad74933",
+                "Value": {
+                  "MeshPart": "Fracture_03-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "716e8e40-3fad-5450-8d26-847ebe7bb68b",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "26158fd2-2808-5b61-b012-424078e8a6be",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2435dfee-80a7-56d3-8519-df1348402c68",
+                "Value": {
+                  "MeshPart": "Fracture_04-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "2bc6db06-a6a4-5b8c-bf85-d3effedb2cae",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "256ce36d-6911-553f-8fe1-9bc295b6e224",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperPlasticDark",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f948113c-c000-5bf5-8539-af055e168e16",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "17136275-1b8d-5085-bc8a-521e6ff6ffc0",
+                "Value": {
+                  "MeshPart": "Fracture_05-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0cb8c3ba-21b4-5294-bac1-1be79ebb8d22",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "24b53576-3b62-5b46-8bee-4ffb4b3e56ba",
+                "Value": {
+                  "MeshPart": "Fracture_05_Lies-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "8a2ddc3c-3611-5da1-99ce-3be9b377a87f",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "0dafeb7d-68f2-59b3-a7a5-551585d8c19c",
+                "Value": {
+                  "MeshPart": "Fracture_06-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "e10ced84-43b7-5db4-9205-225b52cbac92",
+                "Value": {
+                  "MeshPart": "Fracture_07-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "910d1a34-5bcc-58c0-a918-41420aa1b924",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoPlateShip",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "c12ecd27-afc2-5755-9ba9-faa31e7d7f12",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperProtoRim",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              },
+              {
+                "Key": "f91f76f2-b0f5-58e7-b392-b4799c98445c",
+                "Value": {
+                  "MeshPart": "Fracture_08-VesperBlack",
+                  "ShowPart": null,
+                  "SetMaterial": "851d4d6e-9ec8-467f-87a5-06ef06e97336",
+                  "ResetToSkinMaterial": false,
+                  "ApplyOnlyWhenDamaged": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Key": "29e9369e-ce8f-5f26-94ae-3e652ae66403",
+        "Value": {
+          "BuildRatioLowerBound": 1,
+          "Model": "{G}f4be1da7-0fd4-5410-a537-f570c20f6de9",
+          "PartChanges": {
+            "_data": []
+          }
+        }
+      }
+    ],
+    "DamagedReplacementModels": [],
+    "FractureReplacementModels": []
+  }
+}

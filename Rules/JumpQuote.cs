@@ -15,10 +15,16 @@ public sealed record JumpQuote(double Kilometres, double Metres, double OpenSeco
 {
     public double TotalKwh => OpenKwh + HoldKwh;
 
+    /// <summary>How wide the ship is that it is for. 0: not known.</summary>
+    public double ShipMetres { get; init; }
+
     /// <param name="rules">As they are for this kind of drive.</param>
     /// <param name="wantedSeconds">How long its pilot has set it to stand open; 0: as the rules have it.</param>
-    public static JumpQuote For(WormholeConfig rules, double kilometres, double metres, double wantedSeconds)
+    /// <param name="shipMetres">How wide the ship is. A tight fit is no bargain: it takes the power of one as wide as that ship usually gets,
+    /// or a small drive would haul a large ship for less than the drives made for that.</param>
+    public static JumpQuote For(WormholeConfig rules, double kilometres, double metres, double wantedSeconds, double shipMetres = 0)
     {
+        double paid = Math.Max(metres, shipMetres * rules.MouthScale);
         var price = new PowerPrice(rules);
         var core = new CoreHeat(rules);
         double open = rules.OpenFor(wantedSeconds);
@@ -26,7 +32,7 @@ public sealed record JumpQuote(double Kilometres, double Metres, double OpenSeco
         if (heat.Hot)
             heat = heat with { Degrees = heat.Degrees + core.Holding(kilometres) * open };
         (double hydrogen, double ice) = core.Coolant(heat);
-        return new JumpQuote(kilometres, metres, open, price.ToOpen(kilometres, metres), price.ToHold(kilometres, metres, open), heat, hydrogen, ice);
+        return new JumpQuote(kilometres, metres, open, price.ToOpen(kilometres, paid), price.ToHold(kilometres, paid, open), heat, hydrogen, ice) { ShipMetres = shipMetres };
     }
 
     /// <summary>What of the holding comes back when it starts to close before its time.</summary>

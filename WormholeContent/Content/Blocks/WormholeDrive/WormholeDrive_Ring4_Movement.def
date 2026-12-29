@@ -1,0 +1,19 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.Core.Game.GameSystems.RigidAnimations.InfiniteTranslationAnimationDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "4aa486ae-e4c7-5e21-b3e1-9bca0dde01a8",
+    "Velocity": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0.06
+    },
+    "Distance": 0.4,
+    "Speedup": 0.05,
+    "Slowdown": 0.05
+  }
+}

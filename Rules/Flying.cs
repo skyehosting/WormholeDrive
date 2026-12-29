@@ -47,11 +47,28 @@ public static class Flying
     public static Pose At(Course course, double t, double along, Quaternion way, Pose ship, (double Across, double Up, Quaternion Turn)? flown = null, bool still = false)
     {
         (double across, double up) = flown is { } f ? (f.Across, f.Up) : still ? (0, 0) : course.Sway(t);
-        (double roll, double pitch, double yaw) = still ? (0, 0, 0) : course.Lean(t);
-        Quaternion turn = flown?.Turn ?? Quaternion.CreateFromYawPitchRoll((float)yaw, (float)pitch, (float)roll);
-        // (Turned about the tunnel's own directions, not the ship's: it may have gone in sideways.)
-        Quaternion lean = Quaternion.Normalize(way * turn * Quaternion.Inverse(way));
+        Quaternion lean = Lean(course, t, way, flown?.Turn, still);
         return new Pose(Vector3D.Transform(new Vector3D(across, up, -along), way) + Vector3D.Transform(ship.At, lean), Quaternion.Normalize(lean * ship.Turn));
+    }
+
+    /// <summary>
+    /// The way a ship flies on that is let out in the middle of its tunnel: where a bend has just turned it to, as it flew in there. Down the
+    /// straight line of its lane it would slide off sideways, past the next opening it makes ahead of itself.
+    /// </summary>
+    /// <param name="turn">How the bend turns it at that moment (<see cref="TunnelFlight.At"/>). Null: it goes straight.</param>
+    /// <param name="leaves">The way its tunnel leads where it comes out.</param>
+    public static Vector3D LetOut(Course course, double t, Vector3D entered, Vector3D leaves, Quaternion? turn, bool still)
+    {
+        Vector3D ahead = Vector3D.Transform(Vector3D.Normalize(entered), Lean(course, t, Frame(entered), turn, still));
+        return Vector3D.Normalize(Turns(entered, leaves) ? Vector3D.Transform(ahead, Out(entered, leaves, Quaternion.Identity)) : ahead);
+    }
+
+    /// <summary>How a ship is turned on its way, about the tunnel's own directions, not its own: it may have gone in sideways.</summary>
+    private static Quaternion Lean(Course course, double t, Quaternion way, Quaternion? flown, bool still)
+    {
+        (double roll, double pitch, double yaw) = still ? (0, 0, 0) : course.Lean(t);
+        Quaternion turn = flown ?? Quaternion.CreateFromYawPitchRoll((float)yaw, (float)pitch, (float)roll);
+        return Quaternion.Normalize(way * turn * Quaternion.Inverse(way));
     }
 
     /// <summary>The turn from one way of facing to another: an axis in the world, as long as its angle.</summary>

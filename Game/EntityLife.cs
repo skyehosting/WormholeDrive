@@ -1,3 +1,4 @@
+using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.DCS.Builders;
 using Keen.VRage.DCS.Components;
 
@@ -20,4 +21,10 @@ internal static class EntityLife
             return true;
         }
     }
+
+    /// <summary>
+    /// Whether it is out in the world. One that is being taken away still exists for a moment, but the physics it was part of may be
+    /// freed already: asking what is joined to it then doesn't fail, it takes the whole game down.
+    /// </summary>
+    public static bool InWorld(this Entity? entity, Session session) => !entity.Gone() && session.IsEntityInScene(entity!);
 }

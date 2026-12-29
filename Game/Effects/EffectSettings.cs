@@ -19,8 +19,14 @@ public sealed class EffectSettings
     public bool TunnelBranches { get; set; } = true; // (on as it comes, to be seen: the operator, 21 Dec)
     /// <summary>How much of that web shows, 0 to 5: how many branches or funnels. 0 is the same as TunnelBranches false.</summary>
     public float TunnelWeb { get; set; } = 1f;
-    /// <summary>How the tunnel looks on this PC: Server (as the server sets it), Classic or Citizen. Set in the drive panel's Visuals too.</summary>
+    /// <summary>How the tunnel looks on this PC: Server (as the server sets it), Classic or Citizen. Set in the drive panel's Visuals too. Citizen is held back (TunnelRoute.CitizenReleased).</summary>
     public string TunnelStyle { get; set; } = "Server";
+    /// <summary>After a trip, puts what is docked to your ship back in its place in this player's own game (by LordXaosa). Only in a game that runs its server itself.</summary>
+    public bool DockedShipRepair { get; set; }
+    /// <summary>How finely the Citizen tunnel is drawn: Auto (all of it, less while the graphics card can't keep up), High or Low. Set in the drive panel's Visuals too.</summary>
+    public string TunnelDetail { get; set; } = "Auto";
+    /// <summary>How often the graphics card works out the Citizen tunnel's picture: Auto (Full, and Half once the graphics card can't keep up; always Half with TunnelDetail Low), Full (for every pixel) or Half (for every two side by side).</summary>
+    public string TunnelShading { get; set; } = "Auto";
     /// <summary>
     /// The web as the server sets it (its TunnelWeb and TunnelWebDensity) rather than TunnelBranches and TunnelWeb above. Where a server
     /// doesn't say (one older than 0.8.27), those above count. Set in the drive panel's Visuals too.
@@ -31,15 +37,21 @@ public sealed class EffectSettings
     public float Volume { get; set; } = 1f;
     /// <summary>Show a notice in the game when a newer release is out (looked for on GitHub every twelve hours).</summary>
     public bool CheckForUpdates { get; set; } = true;
+    /// <summary>As you fly up to a wormhole somebody opened: how far it leads, and that they can shut it while you are inside.</summary>
+    public bool EntryNotes { get; set; } = true;
+    /// <summary>How many signatures the HUD shows at a time.</summary>
+    public int SignatureMarks { get; set; } = 5;
+    /// <summary>On how many trips you have been told that switching your own drive off shuts its tunnel. It is said three times, then no more.</summary>
+    public int SwitchNotesSeen { get; set; }
     /// <summary>Red, green and blue, 0 to 1.</summary>
     public float[] Colour { get; set; } = [0.316f, 0.648f, 1f];
     /// <summary>How hard space bends round a wormhole as it tears open, pulling the stars behind it into arcs, 0 to 2. 0 keeps only the gentle bending round its rim.</summary>
     public float TearBend { get; set; } = 1f;
     /// <summary>Thin streaks of dark dust drawn in out of the space round an entrance, 0 to 2. 0 turns them off.</summary>
     public float Dust { get; set; } = 0f; // (off unless asked for: the operator, 21 Dec)
-    /// <summary>How much the view kicks wider as you pass a mouth and while you race through the tunnel, 0 to 1. 0 keeps your own field of view.</summary>
+    /// <summary>How much the view kicks wider as you pass a mouth and while you race through the tunnel, 0 to 2. 0 keeps your own field of view.</summary>
     public float ViewStretch { get; set; } = 1f;
-    /// <summary>How much the view shakes in the tunnel and as you pass a mouth, 0 to 3. 0 keeps it still.</summary>
+    /// <summary>How much the view shakes: in the tunnel, as you pass a mouth, and near one that tears open or falls shut, 0 to 3. 0 keeps it still.</summary>
     public float Rumble { get; set; } = 1f;
     /// <summary>Light, uneven bumps of the view now and then while you travel in a tunnel, 0 to 3. 0 keeps it to the steady rumble.</summary>
     public float TunnelBumps { get; set; } = 1f;
@@ -57,7 +69,7 @@ public sealed class EffectSettings
     public bool HullStrain { get; set; } = true;
     /// <summary>The lights of ships near a wormhole flicker and dim as it tears open (if its drive's panel allows it). false keeps them steady on this PC.</summary>
     public bool LightFlicker { get; set; } = true;
-    /// <summary>The faint blue light as you pass a mouth, 0 to 1. Lower it if flashes bother you.</summary>
+    /// <summary>The faint blue light as you pass a mouth, 0 to 2. Lower it if flashes bother you.</summary>
     public float Flash { get; set; } = 1f;
     /// <summary>Draws wormholes into the scene itself first, so nothing on their far side is left in the picture, not even by a station's shield.</summary>
     public bool HideOutside { get; set; } = true;
@@ -68,6 +80,10 @@ public sealed class EffectSettings
     public float ExitFade { get; set; } = 0.9f;
     /// <summary>Leaves out the markers on the screen (places, signals, ore) while the player is in a wormhole: they fade out as the player passes through its opening, and back in at the exit.</summary>
     public bool HideMarkers { get; set; } = true;
+    /// <summary>A sign at the top of the screen while the player's ship is on course for the back of a wormhole, in time to turn round (BackWarning).</summary>
+    public bool BackWarning { get; set; } = true;
+    /// <summary>Ships that go through a wormhole just ahead of the player, or just behind, are seen flying on all the way, though the server takes them in one by one.</summary>
+    public bool ShipsFlyOn { get; set; } = true;
     /// <summary>How far round the exit this game loads the world while you are still in the tunnel, in km. 0 turns that off.</summary>
     public float LoadAheadKm { get; set; } = 4f;
     /// <summary>Steps of the march through the clouds, 8 to 64. Lower it if wormholes cost too many frames.</summary>
@@ -135,12 +151,16 @@ public sealed class EffectSettings
         TunnelWeb = In(TunnelWeb, 0, Rules.TunnelRoute.MostWeb, d.TunnelWeb);
         TunnelStyle = string.Equals(TunnelStyle?.Trim(), Rules.TunnelRoute.AsServer, StringComparison.OrdinalIgnoreCase) || TunnelStyle == null
             ? Rules.TunnelRoute.AsServer : Rules.TunnelRoute.Style(TunnelStyle);
+        TunnelDetail = Rules.TunnelDetail.Named(TunnelDetail);
+        TunnelShading = Rules.TunnelShading.Named(TunnelShading);
         TearBend = In(TearBend, 0, 2, d.TearBend);
         Dust = In(Dust, 0, 2, d.Dust);
         LightStrength = In(LightStrength, 0, 10, d.LightStrength);
         Volume = In(Volume, 0, 2, d.Volume);
         ViewStretch = In(ViewStretch, 0, 2, d.ViewStretch);
         Rumble = In(Rumble, 0, 3, d.Rumble);
+        SignatureMarks = Math.Clamp(SignatureMarks, 0, 50);
+        SwitchNotesSeen = Math.Clamp(SwitchNotesSeen, 0, 1000);
         TunnelBumps = In(TunnelBumps, 0, 3, d.TunnelBumps);
         DarkenFrom = In(DarkenFrom, 1, 50, d.DarkenFrom);
         DarkenMost = In(DarkenMost, 0, 0.9f, d.DarkenMost);

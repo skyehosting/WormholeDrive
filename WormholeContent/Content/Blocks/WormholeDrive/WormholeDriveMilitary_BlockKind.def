@@ -1,0 +1,24 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "2a759045-1147-5a48-8b10-3aea354503fc",
+    "Name": "WormholeDriveMilitary",
+    "Description": "WormholeDriveMilitaryDescription",
+    "OrderingPriority": 3,
+    "BlockGroups": [
+      {
+        "Key": "534d87f5-0bd9-529c-9228-7384a10c050a",
+        "Value": "cf92b644-9830-5bf0-ac63-214ecb3d9be4"
+      },
+      {
+        "Key": "3a5d7165-03c4-5ed3-8131-04fdc5952b08",
+        "Value": "66328f18-49d0-5cce-8151-df9fec7b4a77"
+      }
+    ]
+  }
+}

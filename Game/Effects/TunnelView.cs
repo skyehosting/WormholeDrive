@@ -24,14 +24,20 @@ internal sealed class TunnelView : IDisposable
     private readonly RuntimeModel _model;
     private readonly ModelEntity _box;
     private FieldMaterial _material;
+    private TunnelPart _part; // (which of that material's shaders it is drawn with)
     private bool _shown, _paused;
     private static bool _cantChange; // the material couldn't be changed once: said in the log, and not tried again this game
 
-    public TunnelView(FieldMaterial material)
+    /// <summary>Set each frame: how many steps of detail every Citizen tunnel is drawn without (<see cref="TunnelDetail"/>).</summary>
+    public static int LeftOut { get; set; }
+
+    /// <param name="part">Which of the material's shaders to begin with; Citizen's first can draw all of it.</param>
+    public TunnelView(FieldMaterial material, TunnelPart? part = null)
     {
+        _part = part ?? (material.Citizen ? TunnelPart.CitizenEnd : TunnelPart.Classic);
         RenderContracts render = RenderEngineComponent.Instance.RenderContracts;
         _root = render.CreateRootEntity("WormholeTunnel", WorldTransform.Identity);
-        _mesh = FieldMesh.Tunnel(material.Definition);
+        _mesh = FieldMesh.Tunnel(material.For(_part));
         _model = render.CreateRuntimeModel(_mesh, RenderRuntimeDataType.Unknown);
         _box = render.CreateModelEntity("WormholeTunnel", _model, RelativeTransform.Identity, _root, Flags);
         _material = material;
@@ -52,7 +58,7 @@ internal sealed class TunnelView : IDisposable
             return false;
         try
         {
-            _box.SetMaterial(FieldMesh.Part, material.Definition);
+            _box.SetMaterial(FieldMesh.Part, material.For(_part));
             _material = material;
             return true;
         }
@@ -82,14 +88,40 @@ internal sealed class TunnelView : IDisposable
     /// <param name="size">From <see cref="TunnelRoute.PackSize"/>.</param>
     /// <param name="state">From <see cref="TunnelRoute.Pack"/> or <see cref="TunnelRoute.PackRipple"/>.</param>
     /// <param name="turned">A turn in the world's directions on top of how it faces: round a ship held steady in its lane it sways and leans instead (Rules/Tilt.cs).</param>
-    public void Show(Vector3D at, Vector3D axis, float size, uint state, Quaternion? turned = null)
+    /// <param name="runsOn">What its walls run on by between two steps of the world (<see cref="RunOn"/>); null: they don't.</param>
+    /// <param name="begins">Where on the way that all in this tunnel fly the trip begins (<see cref="SharedWay"/>).</param>
+    public void Show(Vector3D at, Vector3D axis, float size, uint state, Quaternion? turned = null, float? runsOn = null, double begins = 0)
     {
+        _material.Begin(begins);
+        _material.LeaveOut(LeftOut);
+        _material.RunOn(runsOn);
+        DrawWith(TunnelParts.For(_material.Citizen, size, state));
         var place = new WorldTransform(at, turned is { } turn ? Quaternion.Normalize(turn * Facing(axis)) : Facing(axis));
         _root.UpdateTransform(in place);
         _box.SetEntityCustomData<SafeZoneMeshData>(new SafeZoneMeshData(size, new ColorSRGB { PackedValue = WormholeShaders.Available ? state : 0xFF7A3A12u }));
         if (!_shown)
             _box.SetRenderFlagsState(RenderFlags.Visible, !_paused);
         _shown = true;
+    }
+
+    /// <summary>
+    /// The shader for where in the tunnel the view is. All were made ready as the world loaded (<see cref="WarmTunnels"/>); one that isn't yet,
+    /// the game puts in once it is, and draws with the last until then.
+    /// </summary>
+    private void DrawWith(TunnelPart part)
+    {
+        if (part == _part || _cantChange)
+            return;
+        try
+        {
+            _box.SetMaterial(FieldMesh.Part, _material.For(part));
+            _part = part;
+        }
+        catch (Exception ex)
+        {
+            _cantChange = true;
+            Log.Write($"The tunnel is drawn with one shader all the way, which is slower (its material can't be changed): {ex.Message}");
+        }
     }
 
     public void Hide()

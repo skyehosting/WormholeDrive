@@ -1,0 +1,139 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "WormholeDrive": "1.0.0.0"
+  },
+  "$Type": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "69020ccb-c14b-51d1-8c5b-197a3de6a6a4",
+    "TagSlots": [
+      {
+        "$Key": "ChildTransformComponent",
+        "$Value": "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3"
+      },
+      {
+        "$Key": "HierarchyComponent",
+        "$Value": "e58b8f69-45da-40d4-82b0-f1a82564a53a"
+      },
+      {
+        "$Key": "GridBlockComponent",
+        "$Value": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727"
+      },
+      {
+        "$Key": "MaxHealthComponent",
+        "$Value": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727"
+      },
+      {
+        "$Key": "ModelComponent",
+        "$Value": "d358358e-30b3-484a-b8b8-2e5568c7298b"
+      },
+      {
+        "$Key": "IBoundsProvider",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "IBlockPhysicsColliderProvider",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "PhysicsColliderProvider",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "IMountPointModifier",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "IIntegrityModifier",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "BreakableBlockComponent",
+        "$Value": "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+      },
+      {
+        "$Key": "BlockPermissionsComponent",
+        "$Value": "2acd87e7-c7b2-5cea-8339-d85511cbfa7f"
+      },
+      {
+        "$Key": "FunctionalBlockAnimationControllerComponent",
+        "$Value": "a5288d31-ac12-5471-b5e9-15681372ecab"
+      },
+      {
+        "$Key": "ConveyorComponent",
+        "$Value": "e671b5c7-679c-5159-b6b0-c87cf4e6a4a6"
+      },
+      {
+        "$Key": "WormholeDriveComponent",
+        "$Value": "ed483e13-8131-5b2c-8ad4-4389ebbea464"
+      }
+    ],
+    "Components": [
+      {
+        "Key": "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Core.Game.Components.ChildTransformComponent"
+        }
+      },
+      {
+        "Key": "e58b8f69-45da-40d4-82b0-f1a82564a53a",
+        "Value": {
+          "Definition": null,
+          "Type": "VRage:Keen.VRage.Core.Game.Components.HierarchyComponent"
+        }
+      },
+      {
+        "Key": "d358358e-30b3-484a-b8b8-2e5568c7298b",
+        "Value": {
+          "Definition": "26938be8-055f-534e-9350-075b85610044",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponent"
+        }
+      },
+      {
+        "Key": "bc5652a0-1296-4040-adc3-a2b9c35d5afc",
+        "Value": {
+          "Definition": "ff9dde64-087e-5aee-937e-8d073870b8dd",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.BreakableBlockComponent"
+        }
+      },
+      {
+        "Key": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727",
+        "Value": {
+          "Definition": "1d897d5e-73ea-51c4-9024-a828eba75f91",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.PowerableBlockComponent"
+        }
+      },
+      {
+        "Key": "2acd87e7-c7b2-5cea-8339-d85511cbfa7f",
+        "Value": {
+          "Definition": null,
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.BlockPermissionsComponent"
+        }
+      },
+      {
+        "Key": "a5288d31-ac12-5471-b5e9-15681372ecab",
+        "Value": {
+          "Definition": null,
+          "Type": "Game2:Keen.Game2.Simulation.GameSystems.RigidAnimations.FunctionalBlockAnimationControllerComponent"
+        }
+      },
+      {
+        "Key": "e671b5c7-679c-5159-b6b0-c87cf4e6a4a6",
+        "Value": {
+          "Definition": "aac92875-aa46-4d0f-af17-4b95e80364c6",
+          "Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.ResourceDistribution.Conveyors.ConveyorComponent"
+        }
+      },
+      {
+        "Key": "ed483e13-8131-5b2c-8ad4-4389ebbea464",
+        "Value": {
+          "Definition": null,
+          "Type": "WormholeDrive:WormholeDrive.Game.Drive.WormholeDriveComponent"
+        }
+      }
+    ]
+  }
+}

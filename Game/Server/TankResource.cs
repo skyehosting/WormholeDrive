@@ -9,8 +9,9 @@ namespace WormholeDrive.Game.Server;
 internal static class TankResource
 {
     // LocKey.Equals(object) rejects a boxed StringId even for identical keys.
-    private static readonly StringId Hydrogen = StringId.Get("ResourceHydrogen");
-    internal static bool IsHydrogen(LocKey name) => ((StringId)name).Equals(Hydrogen);
+    internal static readonly StringId Hydrogen = StringId.Get("ResourceHydrogen");
+    internal static bool IsHydrogen(LocKey name) => Is(name, Hydrogen);
+    internal static bool Is(LocKey name, StringId resource) => ((StringId)name).Equals(resource);
 
     // A full tank can have no ResourceFlow, so its ordinary AdjustCharge job
     // cannot be relied upon to advertise free capacity after an external draw.

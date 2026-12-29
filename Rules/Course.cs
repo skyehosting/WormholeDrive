@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Keen.VRage.Library.Mathematics;
 
 namespace WormholeDrive.Rules;
@@ -22,28 +23,36 @@ public readonly record struct Course(double Home, double Behind, double Seconds,
     private const double Fastest = 180;
     private const double Catching = 9, Steepest = 16 / 9.0; // the glide's top speed against its average
     /// <summary>A ship that leaves runs on ahead for this long, if there is anyone behind to see it go.</summary>
-    public double Running => Math.Min(4, 0.5 * Seconds);
+    public double Running => Math.Min(Cut?.Left ?? 4, Math.Min(4, 0.5 * Seconds));
+
+    /// <summary>Its tunnel was shut on the way: how long its trip was to be, and how long it still had from then. It goes on coming up to its place as it did.</summary>
+    [JsonIgnore]
+    public (double Planned, double Left)? Cut { get; init; }
+
+    /// <summary>The same way, but over in so many seconds from a moment of it: nothing of where it is then changes.</summary>
+    public Course CutShort(double at, double left) => this with { Seconds = at + left, Cut = (Cut?.Planned ?? Seconds, left) };
 
     /// <summary>How much faster than the tunnel it goes in, in m/s, and comes out. It is never set down at another speed than it
     /// has: whoever stands aboard would be thrown against a wall.</summary>
     public double SpeedIn { get; init; }
     public double SpeedOut { get; init; }
     private double Easing => Math.Min(1.5, 0.25 * Seconds);
+    private double EasingIn => Math.Min(1.5, 0.25 * (Cut?.Planned ?? Seconds));
     /// <summary>How far the change of speed as it leaves moves it towards the others.</summary>
     private double Slack => Math.Abs(SpeedOut) * Easing / 3;
 
     /// <summary>How long it takes to come up to its place.</summary>
-    public double Gliding => Behind > 0 ? CatchingUp(Seconds) : 0;
+    public double Gliding => Behind > 0 ? CatchingUp(Cut?.Planned ?? Seconds) : 0;
 
     private static double CatchingUp(double seconds) => Math.Min(Catching, 0.8 * seconds);
 
     /// <summary>Where along the tunnel it is. <paramref name="free"/>: nobody is ahead of it any more, so it may run on as it leaves.</summary>
     public double Along(double t, bool free)
     {
-        double u = Math.Clamp(t / CatchingUp(Seconds), 0, 1);                  // gathers speed, then closes up more and more gently
+        double u = Math.Clamp(t / CatchingUp(Cut?.Planned ?? Seconds), 0, 1);                  // gathers speed, then closes up more and more gently
         double z = Home - Behind * (1 - u * u * (6 - 8 * u + 3 * u * u));
-        double ease = Easing, begun = 1 - Math.Clamp(t / ease, 0, 1), ending = Math.Clamp((t - (Seconds - ease)) / ease, 0, 1);
-        z += ease / 3 * (SpeedOut * ending * ending * ending - SpeedIn * begun * begun * begun);
+        double ease = Easing, easeIn = EasingIn, begun = 1 - Math.Clamp(t / easeIn, 0, 1), ending = Math.Clamp((t - (Seconds - ease)) / ease, 0, 1);
+        z += ease / 3 * SpeedOut * ending * ending * ending - easeIn / 3 * SpeedIn * begun * begun * begun;
         double away = free ? Math.Clamp((t - (Seconds - Running)) / Running, 0, 1) : 0;
         return z + Fastest * Running / 1.5 * away * away * (3 - 2 * away);
     }

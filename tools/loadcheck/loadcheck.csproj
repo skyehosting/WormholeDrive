@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Whether the game gets past its start with our DLL, whichever Harmony another plugin has brought before us. Program.cs says how it is used. -->
+  <Import Project="..\..\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\..\Game2Dir.local.props')" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><UseWPF>true</UseWPF><Nullable>disable</Nullable><ImplicitUsings>enable</ImplicitUsings><RollForward>Major</RollForward><PlatformTarget>x64</PlatformTarget>
+    <Game2Dir Condition="'$(Game2Dir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers2\Game2</Game2Dir></PropertyGroup>
+  <ItemGroup><Reference Include="VRage.Library;VRage.Core;VRage.DCS"><HintPath>$(Game2Dir)\%(Identity).dll</HintPath><Private>false</Private></Reference></ItemGroup>
+  <!-- The Harmonies of the others: 2.4.2 comes with SE2 Online, 2.3.6 with plugins made from the common template, 2.4.3 with us. OtherHarmony.cs makes two more of them. -->
+  <ItemGroup>
+    <Harmony Include="2.3.6;2.4.2;2.4.3" />
+    <PackageDownload Include="Lib.Harmony" Version="@(Harmony->'[%(Identity)]')" />
+  </ItemGroup>
+  <Target Name="LayOutHarmonies" AfterTargets="Build">
+    <Copy SourceFiles="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))lib.harmony/%(Harmony.Identity)/lib/net9.0/0Harmony.dll" DestinationFolder="$(OutDir)others/%(Harmony.Identity)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -20,6 +20,7 @@ internal sealed class OwnPassage(Session session)
 {
     private const double PassSeconds = 0.1, Front = 0.4; // (as Server.Boarding: until then someone on their own still walks on a station's floor; from the eyes to the front of them)
     private readonly Untouched _untouched = new(session);
+    public bool Active => _untouched.All.Count != 0;
     private List<Entity> _party = [];
     private double _lookedAt = double.NegativeInfinity;
 

@@ -7,6 +7,11 @@ namespace WormholeDrive.Rules;
 /// </summary>
 public static class StationList
 {
+    private const int Longest = 200;
+
+    /// <summary>Whether a pick a player's game sends is taken: anything of a sensible length (it goes into everybody's list, listed or not), and whatever is listed.</summary>
+    public static bool Takes(string? picked, IReadOnlyCollection<string> listed) => picked == null || picked.Length <= Longest || listed.Contains(picked);
+
     /// <param name="listed">What the panel lists now.</param>
     /// <param name="picked">The one the player picked, if any: it is always in the list.</param>
     /// <param name="reachable">The stations there are, nearest first.</param>

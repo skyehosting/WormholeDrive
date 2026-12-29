@@ -25,20 +25,25 @@ internal sealed class GateLinks(Session session, Func<WormholeConfig> config, Pl
     public Func<IReadOnlyCollection<(Vector3D Centre, double Radius)>> Standing { get; set; } = () => [];
 
     /// <summary>Whether this kind of drive may hold a gate at all.</summary>
-    public static bool CanGate(WormholeDriveComponent drive, WormholeConfig rules) => drive.Size == DriveSize.Station || rules.ShipDrivesMakeGates;
+    public static bool CanGate(WormholeDriveComponent drive, WormholeConfig rules) => drive.Size.IsStation() || rules.ShipDrivesMakeGates;
 
     public static bool OnStation(WormholeDriveComponent drive) => Travellers.IsStatic(drive.Grid.Entity);
 
-    /// <summary>Drives another can link to: on stations, near enough, and its owner's to use.</summary>
+    /// <summary>Whether two drives stand on one station, or on parts of one that hang together (by a rotor, a piston, a connector): a gate leads to another station.</summary>
+    public static bool SameStation(WormholeDriveComponent a, WormholeDriveComponent b) =>
+        a.Grid == b.Grid || WhoIsWhere.PartsOf(a.Grid).Contains(b.Grid.Entity);
+
+    /// <summary>Drives another can link to: on other stations, near enough, and its owner's to use.</summary>
     public IEnumerable<(WormholeDriveComponent Drive, double Km)> Reachable(WormholeDriveComponent from, IEnumerable<WormholeDriveComponent> drives)
     {
         Vector3D here = from.Entity.Data.GetWorldTransform().Position;
+        HashSet<Entity> own = WhoIsWhere.PartsOf(from.Grid);
         foreach (WormholeDriveComponent other in drives)
         {
-            if (other == from || !OnStation(other) || !CanGate(other, config()) || other.GateId == from.GateId || !MayUse(from, other))
+            if (other == from || own.Contains(other.Grid.Entity) || !OnStation(other) || !CanGate(other, config()) || other.GateId == from.GateId || !MayUse(from, other))
                 continue;
             double km = (other.Entity.Data.GetWorldTransform().Position - here).Length() / 1000;
-            if (km <= config().StationMaxKm)
+            if (km <= config().GateReachKm)
                 yield return (other, km);
         }
     }
@@ -58,12 +63,27 @@ internal sealed class GateLinks(Session session, Func<WormholeConfig> config, Pl
             why = $"The core of {to.Name} is still hot: {to.Heat.Degrees:N0}°.";
         else if (Standing() is var standing && (!Apart.Clear(a.Centre, from.GateMetres / 2, standing) || !Apart.Clear(b.Centre, to.GateMetres / 2, standing)))
             why = "Another wormhole stands where this gate would open, here or at the other station.";
-        else if (km > rules.StationMaxKm)
+        else if (!Apart.Clear(a.Centre, from.GateMetres / 2, [(b.Centre, to.GateMetres / 2)]))
+            why = $"The two ends of this gate would stand in each other: {to.Name} is too near.";
+        else if (km > rules.GateReachKm)
             why = $"Too far: {km:N0} km, and this server allows {rules.StationMaxKm:N0} km.";
-        else if (PlanetBlockade.FindBlocker(JumpPath.Between(a.Centre, b.Centre), Math.Max(from.GateMetres, to.GateMetres) / 2,
-                     rules.PlanetMarginKm * 1000, planets.All(now)) is { } blocker)
-            why = $"{blocker.Name} or its gravity lies between the stations.";
+        else if ((InPull(from, a.Centre, now) ?? InPull(to, b.Centre, now)) is { } pull)
+            why = pull;
+        else if (Way(from, a.Centre, to, b.Centre, now) == null)
+            why = "There is no way round the planets between the two stations.";
         return why.Length == 0;
+    }
+
+    /// <summary>The way between two gates, led round planets as a ship's wormhole is. Null if one stands in a planet's pull, or there is none.</summary>
+    public WayRound? Way(WormholeDriveComponent from, Vector3D a, WormholeDriveComponent to, Vector3D b, double now) =>
+        WayRound.Find(a, b, Arrival.PullRoom(config(), Math.Max(from.GateMetres, to.GateMetres) / 2), planets.All(now));
+
+    /// <summary>Why no gate can stand there: it is too near a planet. Null: it can.</summary>
+    private string? InPull(WormholeDriveComponent drive, Vector3D place, double now)
+    {
+        double room = Arrival.PullRoom(config(), drive.GateMetres / 2);
+        return planets.All(now).FirstOrDefault(p => (place - p.Centre).Length() < p.GravityRadius + room) is { Name: { } name }
+            ? $"The gate of {drive.Name} would open in {name}'s gravity, or right at its edge." : null;
     }
 
     /// <summary>In front of the drive, past the edge of its station.</summary>

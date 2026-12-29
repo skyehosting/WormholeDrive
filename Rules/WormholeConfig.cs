@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace WormholeDrive.Rules;
 
@@ -8,7 +9,7 @@ namespace WormholeDrive.Rules;
 /// </summary>
 public sealed record WormholeConfig
 {
-    private const int Newest = 19;   // 11: TunnelFlight, 12: Benchmark, 13: exit speeds, DarkSteering, 14: the new balance, open time, ExitOpensLate, 15: what gates are let off, StationCooling on in new files, 16: comments, 17: values already in a file are never changed, 18: RingBlast and PassThroughBystanders explained anew, 19: DarkDamageLeast and DarkDamageMost, ShipsSway
+    private const int Newest = 28;   // 11: TunnelFlight, 12: Benchmark, 13: exit speeds, DarkSteering, 14: the new balance, open time, ExitOpensLate, 15: what gates are let off, StationCooling on in new files, 16: comments, 17: values already in a file are never changed, 18: RingBlast and PassThroughBystanders explained anew, 19: DarkDamageLeast and DarkDamageMost, ShipsSway, 20: SwitchedOffCools, TunnelShutdown, 21: flying to places, 22: signatures, 23: sharing, 24: ShutdownExitSeconds, 25: PerformanceDrive, IndustrialDrive. 26: each drive its own rules (MovedSettings), TravelTime, 27: MaxMouthScale, MaxWormholeMetres, 28: StationMaxKm may be 0, for no limit
     /// <summary>Which version wrote the file: from it an update knows that settings may be missing. It adds those, and changes none that are there.</summary>
     public int FileVersion { get; init; } = Newest;
     /// <summary>Whether what each setting does is written into the file, above it (<see cref="SettingNotes"/>).</summary>
@@ -21,10 +22,21 @@ public sealed record WormholeConfig
     public bool CheckForUpdates { get; init; } = true;
 
     // Travel
-    public double ShipMaxKm { get; init; } = 2000;
     public double ShipMinKm { get; init; } = 10;
-    public double StationMaxKm { get; init; } = 4000;
-    public double SecondsPer1000Km { get; init; } = 10;
+    /// <summary>0: gates between players' stations reach as far as anybody builds them.</summary>
+    public double StationMaxKm { get; init; }
+    /// <summary>How far apart two linked stations may be.</summary>
+    [JsonIgnore]
+    public double GateReachKm => StationMaxKm > 0 ? StationMaxKm : double.PositiveInfinity;
+    /// <summary>How far a station drive notices openings.</summary>
+    [JsonIgnore]
+    public double GateHearsKm => StationMaxKm > 0 ? StationMaxKm : 4000;
+    /// <summary>Every trip takes this many times as long as its drive would have it: a whole server's travel, quicker or slower with one number.</summary>
+    public double TravelTime { get; init; } = 1;
+    /// <summary>For testing: trips take a quarter of their time, and <see cref="TravelTime"/> stays what it is.</summary>
+    public bool QuickTrips { get; init; }
+    /// <summary>How long the way between two stations takes for every 1,000 km, before <see cref="TravelTime"/>. (Ships' wormholes: <see cref="DriveRules.SecondsPer1000Km"/>.)</summary>
+    public double GateSecondsPer1000Km { get; init; } = 10;
     public double MinTripSeconds { get; init; } = 6;
     /// <summary>Nothing the pilot does in the first moments of a trip takes the ship out of it.</summary>
     public double GraceSeconds { get; init; } = 2;
@@ -55,8 +67,10 @@ public sealed record WormholeConfig
     public double ExitSpareSeconds { get; init; } = 2;
     /// <summary>How far in front of the ship's nose the wormhole opens.</summary>
     public double MetresAhead { get; init; } = 100;
-    /// <summary>A ship's wormhole is this many times as wide as the ship.</summary>
+    /// <summary>A ship's wormhole is this many times as wide as the ship, unless its pilot wants it wider (<see cref="MouthFor"/>).</summary>
     public double MouthScale { get; init; } = 2.5;
+    /// <summary>The most a pilot can set. Width costs power and coolant. No more than <see cref="MouthScale"/>: nobody can, it is always that.</summary>
+    public double MaxMouthScale { get; init; } = 5;
     public double MinMouthMetres { get; init; } = 20;
     public double MaxMouthMetres { get; init; } = 1000;
     public double CooldownSeconds { get; init; } = 120;
@@ -129,9 +143,12 @@ public sealed record WormholeConfig
     /// <summary>Not used any more: whoever goes through an opening touches nothing that stands behind it. It stays in the file because an update takes nothing out.</summary>
     public bool PassThroughBystanders { get; init; } = true;
 
-    // Prebuilt station gates: on world start, stand gates between stations by the game's own fast-travel links
-    /// <summary>On a server, stand wormhole gates between stations that the game's fast travel already links, at world start. Only stations in neighbouring sectors are joined.</summary>
-    public bool StationGateNetwork { get; init; }
+    // Prebuilt station gates: gates between stations, by the game's own fast-travel links
+    /// <summary>
+    /// Stands wormhole gates between NPC stations that the game's fast travel already links, in every world this game runs. Only stations in
+    /// neighbouring sectors are joined. On as it comes. It used to be off: a config.json from then says false, and keeps it.
+    /// </summary>
+    public bool StationGateNetwork { get; init; } = true;
     /// <summary>How wide those gates are.</summary>
     public double StationGateMetres { get; init; } = 50;
     /// <summary>How far past the station's force field each gate stands.</summary>
@@ -139,19 +156,55 @@ public sealed record WormholeConfig
     /// <summary>Each prebuilt gate stands this far from the station centre (1 km by default). Set it to 0 to sit just outside the force field instead.</summary>
     public double StationGateFromCentreMetres { get; init; } = 1000;
 
+    // Flying to a place
+    /// <summary>Ships can fly to a place picked in the drive's panel, whichever way they point. Off: straight ahead only, as before.</summary>
+    public bool JumpToPlaces { get; init; } = true;
+    /// <summary>How far from the middle of a station ships come out. More where its safe zone or the ship is too big for that.</summary>
+    public double StationArrivalMetres { get; init; } = 1000;
+    /// <summary>The furthest from a place that somebody marked that ships come out. Never nearer than half of it.</summary>
+    public double SignatureArrivalMetres { get; init; } = 1000;
+    /// <summary>Near a station ships are slowed to this once they are clear of their exit, in m/s. 0: they go on as fast as they went in.</summary>
+    public double StationArrivalSpeed { get; init; } = 50;
+
+    // The list of places
+    /// <summary>How near a ship with a working drive and antenna must come to a station for those aboard to know it from then on. 0: nothing is found.</summary>
+    public double DiscoverKm { get; init; } = 10;
+    /// <summary>How many places each player can mark. 0: none.</summary>
+    public double SetPointsPerPlayer { get; init; } = 20;
+    /// <summary>A player's list is dropped after so many days without them. 0: never.</summary>
+    public double ForgetPlayersDays { get; init; }
+
+    // Signatures: who notices a wormhole that opens
+    /// <summary>Everybody aboard a ship with a working drive and a working antenna notices wormholes that open within that drive's reach. Off: nobody does; whoever flew in a tunnel still knows its two ends.</summary>
+    public bool Signatures { get; init; } = true;
+    /// <summary>They are shown on the HUD as well. Off: only in the list in the drive's panel.</summary>
+    public bool EmitSignal { get; init; } = true;
+    /// <summary>How long after the first ship has come out others learn where. 0: at once.</summary>
+    public double SignatureExitDelaySeconds { get; init; } = 90;
+    /// <summary>Whether a signature says how big the opening was: small, medium or huge.</summary>
+    public bool SignatureSize { get; init; } = true;
+    /// <summary>How long a signature shows on the HUD.</summary>
+    public double SignatureHudSeconds { get; init; } = 120;
+    /// <summary>How long it stays in the list.</summary>
+    public double SignatureMinutes { get; init; } = 30;
+
+    // From one player to another
+    /// <summary>Players can share places and signatures with their faction, and pass a place on to another player.</summary>
+    public bool SharePlaces { get; init; } = true;
+    /// <summary>Players can pick their own GPS entries as goals. They are only read.</summary>
+    public bool OwnGpsAsGoals { get; init; } = true;
+
     // Who shares a tunnel
     /// <summary>"everyone" who takes the same wormhole, only those of one "faction", or each ship alone ("private"). Anyone can take any wormhole, and all come out at the same exit.</summary>
     public string TunnelSharing { get; init; } = Sharing.Everyone;
 
-    // The small drive: everything not named here is as for the large one
-    public double SmallMaxKm { get; init; } = 500;
-    /// <summary>The widest ship it can open a wormhole for, as seen from the front, docked craft included.</summary>
-    public double SmallMaxShipMetres { get; init; } = 40;
-    public double SmallChargeMW { get; init; } = 5;
-    public double SmallCapacitorMWh { get; init; } = 0.75;
-    /// <summary>What a wormhole costs it, and how hot it gets, against what it would be for the large drive.</summary>
-    public double SmallPowerFactor { get; init; } = 0.6;
-    public double SmallHeatFactor { get; init; } = 1.1;
+    // The ship drives: what sets each apart, in one place. The first small drive goes by the Performance one, the first large by the Military.
+    public PerformanceRules PerformanceDrive { get; init; } = new();
+    public IndustrialRules IndustrialDrive { get; init; } = new();
+    public MilitaryRules MilitaryDrive { get; init; } = new();
+    public PrototechPerformanceRules PrototechPerformanceDrive { get; init; } = new();
+    public PrototechIndustrialRules PrototechIndustrialDrive { get; init; } = new();
+    public PrototechMilitaryRules PrototechMilitaryDrive { get; init; } = new();
     /// <summary>Whether ship drives built on a station can open station gates too. Off: it takes a station drive.</summary>
     public bool ShipDrivesMakeGates { get; init; }
 
@@ -172,8 +225,8 @@ public sealed record WormholeConfig
     /// <summary>The same for a station gate (GateHold...), shared by its two drives, where station drives need cooling.</summary>
     public double StationHoldHeatPerMW { get; init; } = 0.005;
     public double CriticalHeat { get; init; } = 2000;
-    /// <summary>Degrees the coolant takes away each second.</summary>
-    public double CoolingPerSecond { get; init; } = 10;
+    /// <summary>Degrees the coolant takes away each second from a station drive.</summary>
+    public double StationCoolingPerSecond { get; init; } = 10;
     /// <summary>What one degree costs, in litres of hydrogen or in kilograms of ice.</summary>
     public double HydrogenPerDegree { get; init; } = 25;
     public double IcePerDegree { get; init; } = 7;
@@ -187,15 +240,19 @@ public sealed record WormholeConfig
     public bool CriticalExplodes { get; init; } = true;
     /// <summary>How big that blast is against the game's largest warhead.</summary>
     public double CriticalBlast { get; init; } = 1.5;
+    /// <summary>The core of a drive that is switched off, and holds no wormhole open, cools by itself. Off: it needs coolant all the same.</summary>
+    public bool SwitchedOffCools { get; init; } = true;
+    /// <summary>What shuts a tunnel on everybody inside: "switch" = the drive's own switch and the button, "button" = only the button, "off" = nothing does.</summary>
+    public string TunnelShutdown { get; init; } = ShutdownRight.BySwitch;
+    /// <summary>How long the openings take to form through which everybody comes out whose tunnel is shut. 0: they are out at once, in a flash.</summary>
+    public double ShutdownExitSeconds { get; init; } = 3;
     /// <summary>Only one drive works on a ship, however many are built into it.</summary>
     public bool OneDrivePerShip { get; init; } = true;
 
     // Power
     /// <summary>Everything a wormhole costs in power, times this: opening and holding, ships' and stations'. 0: it is free.</summary>
     public double PowerFactor { get; init; } = 1;
-    public double CapacitorMWh { get; init; } = 4;
-    public double ChargeMW { get; init; } = 20;
-    /// <summary>The same for a station drive.</summary>
+    /// <summary>What a station drive stores, and how fast it charges. (A ship drive: <see cref="DriveRules"/>.)</summary>
     public double StationCapacitorMWh { get; init; } = 12;
     public double StationChargeMW { get; init; } = 80;
     /// <summary>When the drive's own charge isn't enough, take the rest from the ship's batteries.</summary>
@@ -239,13 +296,43 @@ public sealed record WormholeConfig
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // (names of ships and parts as they are written)
     };
 
+    private readonly DriveRules? _drive;
+
+    /// <summary>The drive these rules are for (<see cref="For"/>). The rules of a world as they are read are for none yet: whoever wants to
+    /// know about a drive asks for its own first.</summary>
+    [JsonIgnore]
+    public DriveRules Drive { get => _drive ?? MilitaryDrive; init => _drive = value; }
+
+    /// <summary>A drive at its limit opens its widest wormhole for a ship that would like a wider one, but never one tighter than this many times the ship:
+    /// then there is still a quarter of its width free on every side.</summary>
+    [JsonIgnore]
+    public double TightestScale => Math.Min(1.5, MouthScale);
+
+    /// <summary>The widest ship that goes through a wormhole these rules allow.</summary>
+    [JsonIgnore]
+    public double WidestShip => MaxMouthMetres / TightestScale;
+
+    /// <summary>Whether a ship that wide goes through a wormhole these rules allow.</summary>
+    public bool LetsThrough(double shipMetres) => Math.Max(shipMetres, 2) <= WidestShip;
+
+    /// <summary>How many times as wide as the ship a wormhole gets.</summary>
+    /// <param name="wanted">What its pilot has set; 0: nothing.</param>
+    public double ScaleFor(double wanted) => wanted > 0 && double.IsFinite(wanted) ? Math.Clamp(wanted, MouthScale, Math.Max(MouthScale, MaxMouthScale)) : MouthScale;
+
+    /// <summary>How wide a wormhole a ship gets, in metres: as wide as its pilot has set it, as far as the drive can. Whether the ship goes through that: <see cref="LetsThrough"/>.</summary>
+    /// <param name="wantedScale">As for <see cref="ScaleFor"/>.</param>
+    public double MouthFor(double shipMetres, double wantedScale = 0) => Math.Min(MaxMouthMetres, Math.Max(MinMouthMetres, Math.Max(shipMetres, 2) * ScaleFor(wantedScale)));
+
     /// <summary>The rules as they are for one kind of drive.</summary>
-    public WormholeConfig For(DriveSize size) => size == DriveSize.Station ? this with { ChargeMW = StationChargeMW, CapacitorMWh = StationCapacitorMWh } : size != DriveSize.Small ? this : this with
+    public WormholeConfig For(DriveSize size) => size switch
     {
-        ShipMaxKm = SmallMaxKm, ShipMinKm = Math.Min(ShipMinKm, SmallMaxKm), MaxMouthMetres = Math.Max(MinMouthMetres, Math.Min(MaxMouthMetres, SmallMaxShipMetres * MouthScale)),
-        ChargeMW = SmallChargeMW, CapacitorMWh = SmallCapacitorMWh, OpenBaseMWh = OpenBaseMWh * SmallPowerFactor, OpenMWhPer1000Km = OpenMWhPer1000Km * SmallPowerFactor,
-        ShipHoldBaseMW = ShipHoldBaseMW * SmallPowerFactor, ShipHoldMWPer1000Km = ShipHoldMWPer1000Km * SmallPowerFactor,
-        HeatBase = HeatBase * SmallHeatFactor, HeatPer1000Km = HeatPer1000Km * SmallHeatFactor, HoldHeatPerMW = HoldHeatPerMW * SmallHeatFactor,
+        _ when size.IsStation() => this with { Drive = new DriveRules { MaxKm = GateHearsKm, SecondsPer1000Km = GateSecondsPer1000Km, ChargeMW = StationChargeMW, CapacitorMWh = StationCapacitorMWh, CoolingPerSecond = StationCoolingPerSecond } },
+        DriveSize.Small or DriveSize.Performance => PerformanceDrive.In(this),
+        DriveSize.Industrial => IndustrialDrive.In(this),
+        DriveSize.PrototechPerformance => PrototechPerformanceDrive.In(this),
+        DriveSize.PrototechIndustrial => PrototechIndustrialDrive.In(this),
+        DriveSize.PrototechMilitary => PrototechMilitaryDrive.In(this),
+        _ => MilitaryDrive.In(this),
     };
 
     /// <summary>The shortest time a pilot can set a wormhole to stand open.</summary>
@@ -255,8 +342,14 @@ public sealed record WormholeConfig
     /// <param name="wanted">What its pilot has set; 0: nothing.</param>
     public double OpenFor(double wanted) => wanted > 0 && double.IsFinite(wanted) && MaxOpenSeconds > 0 ? Math.Clamp(wanted, LeastOpenSeconds, Math.Max(LeastOpenSeconds, MaxOpenSeconds)) : OpenSeconds;
 
-    /// <summary>How long a trip this far takes.</summary>
-    public double TripSeconds(double kilometres) => Math.Max(MinTripSeconds, kilometres / 1000 * SecondsPer1000Km);
+    /// <summary>How long a trip this far takes through a wormhole of the drive these rules are <see cref="For"/>, once its exit is open.</summary>
+    public double TripSeconds(double kilometres) => Math.Max(MinTripSeconds, kilometres / 1000 * Drive.SecondsPer1000Km * TravelTime * (QuickTrips ? 0.25 : 1));
+
+    /// <summary>How long the first ship through is in the tunnel: its exit has to open meanwhile, unless both ends open together.</summary>
+    public double InsideSeconds(double kilometres) => CueFor(MouthCycle.ShipOpeningSeconds).Inside(TripSeconds(kilometres), ExitOpensLate ? 0 : MouthCycle.ShipOpeningSeconds);
+
+    /// <summary>When an exit has to open that takes this long to form.</summary>
+    public ExitCue CueFor(double openingSeconds) => new(openingSeconds, ExitSpareSeconds);
 
     public bool NeedsCooling(bool station) => Cooling != "off" && (!station || StationCooling);
 
@@ -284,18 +377,16 @@ public sealed record WormholeConfig
     /// </summary>
     public static WormholeConfig AsWritten(string json, out bool updated, out IReadOnlyList<string> wrong)
     {
-        WormholeConfig read = LenientJson.Read<WormholeConfig>(json, Format, out wrong);
-        using JsonDocument text = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        string moved = MovedSettings.Carry(json, out string told);
+        WormholeConfig read = LenientJson.Read<WormholeConfig>(moved, Format, out wrong);
+        using JsonDocument text = JsonDocument.Parse(moved, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
         int from = 1;
         if (text.RootElement.ValueKind == JsonValueKind.Object)
             foreach (JsonProperty p in text.RootElement.EnumerateObject())
                 if (p.Name.Equals(nameof(FileVersion), StringComparison.OrdinalIgnoreCase) && p.Value.TryGetInt32(out int version))
                     from = version;
         // (Also whenever a setting is missing: a version that added one and forgot to say so still has it written in.)
-        updated = text.RootElement.ValueKind == JsonValueKind.Object && (from < Newest || NewSettings.MissingFrom(json, SettingNotes.Config));
-        // (What the test buttons used to go by.)
-        if (updated && from < 7 && text.RootElement.TryGetProperty("InstantCharge", out JsonElement instant) && instant.ValueKind == JsonValueKind.True)
-            read = read with { Debug = true };
+        updated = text.RootElement.ValueKind == JsonValueKind.Object && (from < Newest || told.Length > 0 || NewSettings.MissingFrom(moved, SettingNotes.Config));
         // (A world whose gates stand already isn't made to cool them from one day to the next: that is for its admin to switch on.)
         if (updated && from < 15 && !text.RootElement.EnumerateObject().Any(p => p.Name.Equals(nameof(StationCooling), StringComparison.OrdinalIgnoreCase)) && text.RootElement.EnumerateObject().Any(p => p.Name.Equals(nameof(FileVersion), StringComparison.OrdinalIgnoreCase)))
             read = read with { StationCooling = false };
@@ -322,15 +413,14 @@ public sealed record WormholeConfig
     public WormholeConfig Sane()
     {
         var d = new WormholeConfig();
-        double shipMax = In(ShipMaxKm, 1, 100_000, d.ShipMaxKm);
         double gateMax = In(GateMaxMetres, 10, 1000, d.GateMaxMetres);
         double mouthMin = In(MinMouthMetres, 5, 1000, d.MinMouthMetres);
         return this with
         {
-            ShipMaxKm = shipMax,
-            ShipMinKm = Math.Min(shipMax, In(ShipMinKm, 1, 100_000, d.ShipMinKm)),
-            StationMaxKm = In(StationMaxKm, 1, 100_000, d.StationMaxKm),
-            SecondsPer1000Km = In(SecondsPer1000Km, 0.1, 3600, d.SecondsPer1000Km),
+            ShipMinKm = In(ShipMinKm, 1, 100_000, d.ShipMinKm),
+            StationMaxKm = StationMaxKm > 0 ? In(StationMaxKm, 0.1, 10_000_000, d.StationMaxKm) : d.StationMaxKm,
+            TravelTime = In(TravelTime, 0.01, 1000, d.TravelTime),
+            GateSecondsPer1000Km = In(GateSecondsPer1000Km, 0.1, 3600, d.GateSecondsPer1000Km),
             MinTripSeconds = In(MinTripSeconds, 1, 60, d.MinTripSeconds),
             GraceSeconds = In(GraceSeconds, 0, 60, d.GraceSeconds),
             SteerHoldSeconds = In(SteerHoldSeconds, 0, 10, d.SteerHoldSeconds),
@@ -342,10 +432,21 @@ public sealed record WormholeConfig
             RingBlast = In(RingBlast, 0, 3, d.RingBlast),
             TunnelWebDensity = In(TunnelWebDensity, 0, 5, d.TunnelWebDensity),
             TunnelStyle = TunnelRoute.Style(TunnelStyle),
+            TunnelShutdown = ShutdownRight.Setting(TunnelShutdown),
+            ShutdownExitSeconds = ShutdownExitSeconds <= 0 ? 0 : In(ShutdownExitSeconds, 1, 10, d.ShutdownExitSeconds),
             RebuildSeconds = In(RebuildSeconds, 0, 120, d.RebuildSeconds),
             StationGateMetres = In(StationGateMetres, 5, 1000, d.StationGateMetres),
             StationGateMarginMetres = In(StationGateMarginMetres, 0, 5000, d.StationGateMarginMetres),
             StationGateFromCentreMetres = In(StationGateFromCentreMetres, 0, 100_000, d.StationGateFromCentreMetres),
+            StationArrivalMetres = In(StationArrivalMetres, 300, 5000, d.StationArrivalMetres),
+            SignatureArrivalMetres = In(SignatureArrivalMetres, 300, 5000, d.SignatureArrivalMetres),
+            StationArrivalSpeed = StationArrivalSpeed <= 0 ? 0 : In(StationArrivalSpeed, 10, 500, d.StationArrivalSpeed),
+            DiscoverKm = In(DiscoverKm, 0, 100, d.DiscoverKm),
+            SetPointsPerPlayer = In(SetPointsPerPlayer, 0, 100, d.SetPointsPerPlayer),
+            ForgetPlayersDays = In(ForgetPlayersDays, 0, 3650, d.ForgetPlayersDays),
+            SignatureExitDelaySeconds = In(SignatureExitDelaySeconds, 0, 600, d.SignatureExitDelaySeconds),
+            SignatureHudSeconds = In(SignatureHudSeconds, 10, 3600, d.SignatureHudSeconds),
+            SignatureMinutes = In(SignatureMinutes, 1, 1440, d.SignatureMinutes),
             HeatBase = In(HeatBase, 0, 1e6, d.HeatBase),
             HeatPer1000Km = In(HeatPer1000Km, 0, 1e6, d.HeatPer1000Km),
             HoldHeatPerMW = In(HoldHeatPerMW, 0, 1000, d.HoldHeatPerMW),
@@ -356,15 +457,15 @@ public sealed record WormholeConfig
             PanelCheckSeconds = In(PanelCheckSeconds, 0.5, 60, d.PanelCheckSeconds),
             StationHoldHeatPerMW = In(StationHoldHeatPerMW, 0, 1000, d.StationHoldHeatPerMW),
             CriticalHeat = In(CriticalHeat, 1, 1e7, d.CriticalHeat),
-            CoolingPerSecond = In(CoolingPerSecond, 0.01, 1e5, d.CoolingPerSecond),
+            StationCoolingPerSecond = In(StationCoolingPerSecond, 0.01, 1e5, d.StationCoolingPerSecond),
             HydrogenPerDegree = In(HydrogenPerDegree, 0, 1e6, d.HydrogenPerDegree),
             IcePerDegree = In(IcePerDegree, 0, 1e6, d.IcePerDegree),
-            SmallMaxKm = In(SmallMaxKm, 1, 100_000, d.SmallMaxKm),
-            SmallMaxShipMetres = In(SmallMaxShipMetres, 2, 5000, d.SmallMaxShipMetres),
-            SmallChargeMW = In(SmallChargeMW, 0.1, 10_000, d.SmallChargeMW),
-            SmallCapacitorMWh = In(SmallCapacitorMWh, 0, 10_000, d.SmallCapacitorMWh),
-            SmallPowerFactor = In(SmallPowerFactor, 0, 100, d.SmallPowerFactor),
-            SmallHeatFactor = In(SmallHeatFactor, 0, 100, d.SmallHeatFactor),
+            PerformanceDrive = PerformanceDrive.Sane(d.PerformanceDrive),
+            IndustrialDrive = IndustrialDrive.Sane(d.IndustrialDrive),
+            MilitaryDrive = MilitaryDrive.Sane(d.MilitaryDrive),
+            PrototechPerformanceDrive = PrototechPerformanceDrive.Sane(d.PrototechPerformanceDrive),
+            PrototechIndustrialDrive = PrototechIndustrialDrive.Sane(d.PrototechIndustrialDrive),
+            PrototechMilitaryDrive = PrototechMilitaryDrive.Sane(d.PrototechMilitaryDrive),
             CriticalBlast = In(CriticalBlast, 0.1, 5, d.CriticalBlast),
             OverloadSeconds = In(OverloadSeconds, 5, 3600, d.OverloadSeconds),
             MinExitSpeed = In(MinExitSpeed, 0, 300, d.MinExitSpeed),
@@ -385,6 +486,7 @@ public sealed record WormholeConfig
             ShipHoldSizeExponent = In(ShipHoldSizeExponent, 0, 5, d.ShipHoldSizeExponent),
             MetresAhead = In(MetresAhead, 20, 5000, d.MetresAhead),
             MouthScale = In(MouthScale, 1.1, 10, d.MouthScale),
+            MaxMouthScale = In(MaxMouthScale, 1, 10, d.MaxMouthScale),
             MinMouthMetres = mouthMin,
             MaxMouthMetres = Math.Max(mouthMin, In(MaxMouthMetres, 5, 5000, d.MaxMouthMetres)),
             CooldownSeconds = In(CooldownSeconds, 0, 86_400, d.CooldownSeconds),
@@ -396,8 +498,6 @@ public sealed record WormholeConfig
             DarkDamage = In(DarkDamage, 0, 0.9, d.DarkDamage),
             DarkDamageLeast = Math.Min(In(DarkDamageLeast, 0, 0.9, d.DarkDamageLeast), In(DarkDamageMost, 0, 0.9, d.DarkDamageMost)),
             DarkDamageMost = Math.Max(In(DarkDamageLeast, 0, 0.9, d.DarkDamageLeast), In(DarkDamageMost, 0, 0.9, d.DarkDamageMost)),
-            CapacitorMWh = In(CapacitorMWh, 0, 10_000, d.CapacitorMWh),
-            ChargeMW = In(ChargeMW, 0.1, 10_000, d.ChargeMW),
             OpenBaseMWh = In(OpenBaseMWh, 0, 10_000, d.OpenBaseMWh),
             OpenMWhPer1000Km = In(OpenMWhPer1000Km, 0, 10_000, d.OpenMWhPer1000Km),
             OpenDistanceExponent = In(OpenDistanceExponent, 0.1, 5, d.OpenDistanceExponent),

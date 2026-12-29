@@ -1,0 +1,24 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "2d037fa8-d4fb-5724-ae9e-4cf2d8685516",
+    "Name": "WormholeDrivePerformance",
+    "Description": "WormholeDrivePerformanceDescription",
+    "OrderingPriority": 1,
+    "BlockGroups": [
+      {
+        "Key": "534d87f5-0bd9-529c-9228-7384a10c050a",
+        "Value": "4fc23071-59f1-5ef8-b845-c690d1bc7793"
+      },
+      {
+        "Key": "3a5d7165-03c4-5ed3-8131-04fdc5952b08",
+        "Value": "66328f18-49d0-5cce-8151-df9fec7b4a77"
+      }
+    ]
+  }
+}

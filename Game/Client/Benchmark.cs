@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
@@ -18,7 +17,7 @@ namespace WormholeDrive.Game.Client;
 /// The Benchmark setting of effects.json: measures what wormholes cost on this PC (<see cref="BenchmarkRun"/>) with the game's
 /// own timer of the graphics card, which vertical sync and frame limits don't touch, and writes it to benchmark.txt and the log.
 /// </summary>
-internal sealed class Benchmark : IVRageRenderStatsRecorder, IDisposable
+internal sealed class Benchmark : IDisposable
 {
     private static readonly (BenchmarkPlace Place, string Name)[] Places =
     [
@@ -31,12 +30,11 @@ internal sealed class Benchmark : IVRageRenderStatsRecorder, IDisposable
     private readonly BenchmarkRun _run = new();
     private readonly Action<string> _notify;
     private readonly int _steps;
-    private readonly ConcurrentQueue<(FrameCost Cost, float Scaling)> _arrived = new();
+    private readonly RenderTimes _times = new("Benchmark");
     private readonly HashSet<BenchmarkPlace> _told = new();
     private readonly List<double> _own = new();
-    private StatsRecorderEngineComponent? _source;
     private float _scaledFrom = float.MaxValue, _scaledTo;
-    private volatile bool _disposed, _broken;
+    private bool _disposed;
 
     /// <summary>Wormholes are left out of this frame.</summary>
     public bool Hiding { get; private set; }
@@ -45,45 +43,21 @@ internal sealed class Benchmark : IVRageRenderStatsRecorder, IDisposable
     public Benchmark(EffectSettings settings, Action<string> notify)
     {
         (_notify, _steps) = (notify, settings.Steps);
-        // On the engine's own thread: it goes through its listeners there.
-        Singleton<VRageCore>.Instance.UpdateQueue.Enqueue(() =>
-        {
-            if (_disposed)
-                return;
-            try
-            {
-                StatsRecorderEngineComponent source = Singleton<VRageCore>.Instance.Engine.Get<StatsRecorderEngineComponent>();
-                source.RegisterRenderStatsRecorder(this);
-                _source = source;
-            }
-            catch (Exception ex)
-            {
-                _broken = true; // nothing to go by, so nothing is hidden either
-                Log.Write($"Benchmark: the game's timer of the graphics card can't be read: {ex.Message}");
-            }
-        });
         notify("Benchmark on. Look at a wormhole, or fly through one: it blinks once a second while it is measured, and stops by itself.");
         Log.Write("Benchmark on (effects.json).");
-    }
-
-    public void RecordRenderFrame(in RenderFrameStatistics.FrameStatistics frameStats)
-    {
-        if (_arrived.Count < 1000)
-            _arrived.Enqueue((new FrameCost(frameStats.PresentStats.GPUWorkDuration.TotalMilliseconds, frameStats.RenderThreadWorkDelta.TotalMilliseconds,
-                frameStats.PresentTimeDelta.TotalMilliseconds), frameStats.ScreenScalingPercent));
     }
 
     /// <summary>Once a frame, before wormholes are placed.</summary>
     public void Tick(BenchmarkPlace place)
     {
         double time = Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
-        while (_arrived.TryDequeue(out var frame))
+        while (_times.TryTake(out var frame))
         {
             _run.Sample(time, frame.Cost);
             if (frame.Scaling > 0)
                 (_scaledFrom, _scaledTo) = (Math.Min(_scaledFrom, frame.Scaling), Math.Max(_scaledTo, frame.Scaling));
         }
-        Hiding = !_broken && _run.Step(time, place);
+        Hiding = !_times.Broken && _run.Step(time, place);
         foreach ((BenchmarkPlace at, string name) in Places)
             if (_run.Done(at) && _told.Add(at) && _run.Result(at) is { } result)
             {
@@ -147,7 +121,7 @@ internal sealed class Benchmark : IVRageRenderStatsRecorder, IDisposable
             return;
         _disposed = true;
         Hiding = false;
-        _source?.UnregisterRenderStatsRecorder(this);
+        _times.Dispose();
         if (Places.Any(p => _run.Result(p.Place) != null))
             Write();
     }

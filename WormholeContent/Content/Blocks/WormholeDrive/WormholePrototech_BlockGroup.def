@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "abf40f95-d07d-5f9c-8634-0d05e9ae7d12",
+    "Name": "WormholePrototechTile",
+    "Order": 0,
+    "Subcategories": [
+      {
+        "Key": "4fb29c76-a184-587b-87cc-c5740efb857d",
+        "Value": "846e15ed-ed42-4761-a810-6dafb4dc696a"
+      }
+    ],
+    "BlockKinds": []
+  }
+}

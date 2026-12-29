@@ -14,7 +14,7 @@ public class SettingNotesTests
     {
         void Same(Type settings, IReadOnlyList<SettingGroup> groups)
         {
-            var there = settings.GetProperties().Where(p => p.CanWrite).Select(p => p.Name).Order().ToList();
+            var there = settings.GetProperties().Where(p => p.CanWrite && !p.IsDefined(typeof(System.Text.Json.Serialization.JsonIgnoreAttribute), false)).Select(p => p.Name).Order().ToList();
             Assert.Equal(there, groups.SelectMany(g => g.Notes).Select(n => n.Name).Order().ToList());
             Assert.All(groups.SelectMany(g => g.Notes), n => Assert.InRange(n.Text.Length, 20, 200));
         }
@@ -25,7 +25,7 @@ public class SettingNotesTests
     [Fact]
     public void The_file_explains_itself_and_still_reads_the_same()
     {
-        var own = new WormholeConfig { ShipMaxKm = 1234.5, EscortShip = "Raven's \"ship\" // not a comment, really", Cooling = "ice", Debug = true };
+        var own = new WormholeConfig { ShipMinKm = 12.5, IndustrialDrive = new() { MaxKm = 1234.5 }, EscortShip = "Somebody's \"ship\" // not a comment, really", Cooling = "ice", Debug = true };
         string text = own.ToJson();
         Assert.Equal(own, WormholeConfig.Parse(text, out bool updated));
         Assert.False(updated);
@@ -81,9 +81,9 @@ public class SettingNotesTests
     [Fact]
     public void An_older_file_gets_the_explanations_and_keeps_its_values()
     {
-        WormholeConfig old = WormholeConfig.Parse("""{ "FileVersion": 15, "ShipMaxKm": 900, "StationCooling": false }""", out bool updated);
+        WormholeConfig old = WormholeConfig.Parse("""{ "FileVersion": 15, "StationMaxKm": 900, "StationCooling": false }""", out bool updated);
         Assert.True(updated);
-        Assert.Equal((900, false, true), (old.ShipMaxKm, old.StationCooling, old.Comments));
-        Assert.Contains("// Longest jump of the large ship drive, in km.\n  \"ShipMaxKm\": 900,", old.ToJson());
+        Assert.Equal((900, false, true), (old.StationMaxKm, old.StationCooling, old.Comments));
+        Assert.Matches("// Greatest distance between two linked stations, in km\\.[^\\n]*\\n(  //[^\\n]*\\n)*  \"StationMaxKm\": 900,", old.ToJson());
     }
 }

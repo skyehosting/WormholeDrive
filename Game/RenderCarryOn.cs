@@ -19,6 +19,9 @@ internal static class RenderCarryOn
     private static FieldInfo? _view, _last, _lastWithCuts;
     private static Vector3D _was, _step;
 
+    /// <summary>To be done once by the renderer's own thread, between two pictures; it sees to its own errors. Null nearly always.</summary>
+    public static volatile Action? Once;
+
     /// <summary>The renderer's code may not be loaded yet when the hooks are set. Never on a dedicated server, which has no use for it.</summary>
     public static void Load()
     {
@@ -38,6 +41,11 @@ internal static class RenderCarryOn
     /// <summary>Before the renderer takes over where the view is.</summary>
     public static void Before(object __instance, in WorldTransform __0, bool __6)
     {
+        if (Once is { } todo)
+        {
+            Once = null;
+            todo();
+        }
         Vector3D at = __0.Position, step = at - _was;
         _was = at;
         if (step.LengthSquared() < Far * Far)

@@ -3,6 +3,8 @@ bin/
 obj/
 tools/**/bin/
 tools/**/obj/
+# (Compiled Python names the folder it was compiled in, and so this PC's user.)
+__pycache__/
 
 # This machine's game folder (copy Game2Dir.local.props.example and edit it)
 Game2Dir.local.props
@@ -27,3 +29,6 @@ docs/look/wormhole-cycle.mp4
 
 # Local design mockups and toolkit state
 .toolkit/
+
+# What the test runner leaves behind when it hangs (memory dumps)
+TestResults/

@@ -35,6 +35,30 @@ public class TunnelFlightTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void Let_out_in_a_bend_it_flies_on_where_its_nose_points()
+    {
+        TunnelFlight f = Long();
+        var course = new Course(0, 0, 120, 60, 10, 1);
+        Vector3D entered = Vector3D.Normalize(new Vector3D(1, 0.3, -2)), leaves = Vector3D.Normalize(new Vector3D(-1, 0.2, 0.4));
+        Quaternion way = Flying.Frame(entered);
+        double most = 0;
+        for (double t = 0; t < 120; t += 0.5)
+        {
+            var flown = f.At(t);
+            Quaternion nose = Flying.At(course, t, 0, way, new Pose(default, way), flown).Turn;
+            Vector3D points = Vector3D.Transform(new Vector3D(0, 0, -1), nose), turned = Vector3D.Transform(new Vector3D(0, 0, -1), Flying.Out(entered, leaves, nose));
+            Assert.True((Flying.LetOut(course, t, entered, entered, flown.Turn, false) - points).Length() < 1e-4, $"{t}: its exit leads straight on");
+            Assert.True((Flying.LetOut(course, t, entered, leaves, flown.Turn, false) - turned).Length() < 1e-4, $"{t}: its exit leads another way");
+            most = Math.Max(most, Math.Acos(Math.Min(1, Vector3D.Dot(points, entered))) * 180 / Math.PI);
+        }
+        Assert.True(most > 5, $"it never turned further than {most:0.0} degrees: this proves nothing");
+    }
+
+    [Fact]
+    public void Let_out_where_ships_are_held_steady_it_flies_straight_on() =>
+        Assert.True((Flying.LetOut(new Course(0, 0, 120, 60, 10, 1), 40, new Vector3D(0, 0, -3), new Vector3D(0, 0, -1), null, still: true) - new Vector3D(0, 0, -1)).Length() < 1e-6);
+
+    [Fact]
     public void It_goes_in_and_comes_out_straight_and_in_the_middle()
     {
         TunnelFlight f = Long();
@@ -83,10 +107,10 @@ public class TunnelFlightTests(ITestOutputHelper output)
     public void It_goes_aside_for_a_bridge_where_the_shader_draws_one()
     {
         // The first stretch always holds a bridge (TunnelRoute.WhatLies), at 1.5 stretches along.
-        var (by, held) = TunnelFlight.Aside(1.5 * TunnelRoute.Stretch, 5, 10, 0.1, 0.2);
+        var (by, held) = TunnelFlight.Aside(1.5 * TunnelRoute.Stretch, 5, 1, 10, 0.1, 0.2);
         Assert.InRange(Math.Sqrt(by.X * by.X + by.Y * by.Y), 0.4, 0.5);
         Assert.Equal(1, held, 6);
-        Assert.Equal((default, 0.0), TunnelFlight.Aside(1.5 * TunnelRoute.Stretch, 5, 1, 0.1, 0.2));   // too wide, or too short a trip: none
+        Assert.Equal((default, 0.0), TunnelFlight.Aside(1.5 * TunnelRoute.Stretch, 5, 1, 1, 0.1, 0.2));   // too wide, or too short a trip: none
     }
 
     /// <summary>How far a point is from the nearest bridge, as WormholeField.hlsli (Bridges) has it; x across, y up, z ahead of the ship, in radii.</summary>

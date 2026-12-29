@@ -86,7 +86,7 @@ public class BalanceTests
     [Fact]
     public void A_cooled_gate_runs_for_hours_and_overheats_only_without_coolant()
     {
-        var core = new CoreHeat(Defaults);
+        var core = new CoreHeat(Defaults.For(DriveSize.Station));
         double running = core.HoldingGate(4000), seconds = 0;
         HeatState state = default(HeatState) with { Load = 1 };
         for (int i = 0; i < 3600; i++)
@@ -99,7 +99,7 @@ public class BalanceTests
             Assert.True(state.Overloading || critical);
         }
         Assert.InRange(seconds, Defaults.OverloadSeconds, 2 * Defaults.OverloadSeconds + 1);
-        Assert.True(core.HoldingGate(1e6) < Defaults.CoolingPerSecond && core.Holding(1e6) < Defaults.CoolingPerSecond, "more than any coolant could take away");
+        Assert.True(core.HoldingGate(1e6) < Defaults.StationCoolingPerSecond && core.Holding(1e6) < Defaults.StationCoolingPerSecond, "more than any coolant could take away");
     }
 
     [Theory]

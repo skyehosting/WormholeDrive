@@ -1,0 +1,43 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.PowerableBlockDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "97efdf15-b14d-56ff-bc0a-0f61d38a217d",
+    "UIData": {
+      "Name": "WormholeDrivePrototechMilitary",
+      "Icon": "{G}720cd955-8e87-5763-a218-3362fb4c946a"
+    },
+    "PlacerDefinition": null,
+    "MountPointGeneratorSettings": {
+      "Enabled": true,
+      "Sampler": "Circular8",
+      "Directions": "All"
+    },
+    "MountPointsGroupsPerDirection": {},
+    "Density": "0dc50007-32a5-4b11-97e5-22a34d7c3d3c",
+    "Fragility": "eaaa3a8d-d04c-461f-a7f5-00e8cabd27bd",
+    "DisplaySizeOverride": null,
+    "Permeability": false,
+    "DeformationResistance": 0.9,
+    "DestructionThreshold": 0.3,
+    "WeakThreshold": 0.8,
+    "WeaknessMultiplier": 0.8,
+    "Recipe": "a00b38a9-6805-5dd0-8964-4425afbac3b6",
+    "RecipeEfficiency": "30e09afc-4437-49fe-aff5-54553d05d3c4",
+    "BlockKind": "d6af3e70-1048-5b43-9f3f-96a0eb4dd15a",
+    "CreativeOnly": false,
+    "PCU": 100,
+    "InitialBuildProgress": 0.01,
+    "ConsumedResource": {
+      "Type": "bcded093-f5c0-4997-af3a-a6fbd853ad66",
+      "Amount": 50
+    },
+    "ConsumptionPriority": {
+      "Priority": 4
+    }
+  }
+}

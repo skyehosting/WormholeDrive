@@ -14,6 +14,15 @@ public static class Drift
     public const double Near = 25;
     private const double Fastest = 70, Out = 450; // m/s against the tunnel; metres ahead of or behind every ship
 
+    /// <summary>
+    /// Whether the ship someone afloat travels with leaves without them: it is all but out, and they aren't by it. Never as its tunnel is
+    /// shut: every ship comes out at a place of its own then, perhaps kilometres apart, and they belong at that of theirs.
+    /// </summary>
+    /// <param name="remaining">Seconds until it is out.</param>
+    /// <param name="running">For how many seconds before that it runs up to the exit.</param>
+    /// <param name="far">How far they are from its hull.</param>
+    public static bool LeftBehind(double remaining, double running, double far, bool shut) => !shut && remaining < Math.Max(3, running) && far > Near;
+
     /// <param name="against">Their speed against the tunnel.</param>
     /// <param name="aside">Where they are from the tunnel's middle line.</param>
     /// <param name="beyond">How far ahead of the first ship (or, below 0, behind the last) they are along <paramref name="axis"/>; 0 between them.</param>

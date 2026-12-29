@@ -4,7 +4,7 @@ using Keen.VRage.Core.Project;
 using Keen.VRage.Library.Utils;
 using SE2Core;
 using WormholeDrive.Game;
-using WormholeDrive.Game.Effects;
+using WormholeDrive.Rules;
 
 namespace WormholeDrive;
 
@@ -19,9 +19,9 @@ namespace WormholeDrive;
 public sealed class WormholePlugin : IPlugin, IDisposable
 {
     private readonly Timer _timer;
-    private readonly HarmonyLib.Harmony _harmony = new(Hooks.HarmonyId);
+    private readonly OurHarmony? _harmony; // (nothing of Harmony itself in here: see there)
     private bool _installed;
-    private int _tickQueued;
+    private int _tickQueued, _tidied;
     private volatile bool _disposed;
 
     private const string LoadedKey = "WormholeDrive.LoadedFrom";
@@ -43,18 +43,12 @@ public sealed class WormholePlugin : IPlugin, IDisposable
             return;
         }
         AppDomain.CurrentDomain.SetData(LoadedKey, PluginPaths.Home);
-        Say($"{PluginVersion.Text} loaded from {PluginPaths.Home}; settings and trips in {PluginPaths.Data}.");
+        Say($"{PluginVersion.Running} loaded from {PluginPaths.Home}; settings and trips in {PluginPaths.Data}.");
         RegisterTypes();
+        // Our blocks come first and whatever happens next: a world opened without them would lose them at its next save.
         AddContent(host);
-        try
-        {
-            // Must be in place before the renderer starts, which reads its shader folders once.
-            WormholeShaders.Install(_harmony);
-        }
-        catch (Exception ex)
-        {
-            Log.Write($"The wormhole shader wasn't installed at start, it is tried again when a wormhole shows: {ex.Message}");
-        }
+        _harmony = OurHarmony.Make();
+        _harmony?.InstallShaders();
         _timer = new Timer(_ => Pump(), null, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(1));
     }
 
@@ -145,6 +139,22 @@ public sealed class WormholePlugin : IPlugin, IDisposable
             Log.Write($"Pump error: {ex.Message}");
         }
         Log.Flush();
+        if (!_disposed && Interlocked.Exchange(ref _tidied, 1) == 0)
+            TidyLogs();
+    }
+
+    /// <summary>Once, on the timer's thread, with this start's own log already open.</summary>
+    private static void TidyLogs()
+    {
+        try
+        {
+            if (Path.GetDirectoryName(Log.Path) is { } folder && Directory.Exists(folder) && OldLogs.Clear(folder, DateTime.Now) is > 0 and var gone)
+                Log.Write($"{gone} old log files removed (empty ones after {OldLogs.EmptyStays:0} day, others after {OldLogs.Stays:0} days; the newest {OldLogs.Kept} always stay).");
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Old log files couldn't be looked through: {ex.Message}");
+        }
     }
 
     private void EngineTick()
@@ -154,9 +164,9 @@ public sealed class WormholePlugin : IPlugin, IDisposable
             if (_disposed || _installed)
                 return;
             _installed = true; // once, even if it fails: a failed install leaves the game as it was
-            Feature.InstallAll(_harmony);
-            foreach (Feature feature in Feature.All)
-                Say($"{feature.Name}: {(feature.On ? "ON" : "OFF, " + feature.OffReason)}");
+            _harmony?.InstallHooks();
+            if (OurHarmony.Missing && PluginPaths.ContentAdded)
+                Say(HarmonyClash.Kept);
         }
         catch (Exception ex)
         {
@@ -177,7 +187,7 @@ public sealed class WormholePlugin : IPlugin, IDisposable
             return;
         try
         {
-            _harmony.UnpatchAll(Hooks.HarmonyId);
+            _harmony?.Remove();
         }
         catch (Exception ex)
         {

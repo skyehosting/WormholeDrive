@@ -1,0 +1,35 @@
+# What can lie on a hotbar or be pressed by a timer: saved by its name in our code.
+# Written by: WORMHOLE_SAVED=new bash tools/contentcheck/run.sh (it only adds). No release goes out while something in here is gone or is
+# something else (SavedProbe.cs). If that is really wanted, take its line out by hand and say why in the commit.
+# since  whose  what  is
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press Open               button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press OpenBackwards      button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press Close              button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press ShowGate           button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press TryAlarm           button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press ChargeNow          button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press CallEscorts        button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press BlockTheWay        button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press HeatUp             button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press StockIce           button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press StockHydrogen      button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press Drain              button
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set JumpKm               Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set OpenSeconds          Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  flip CloseBehind         Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set CloseBehind          Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  flip LightFlicker        Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set LightFlicker         Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set GateMetres           Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set GateRight            Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set GateUp               Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set GateAhead            Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set GateTurn             Single
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press ShutDownTunnel     button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press OpenStraightAhead  button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press PickBack           button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press NextFavourite      button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press PreviousFavourite  button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press ShowMyList         button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  press ClearMyList        button
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveDetailModelServer  set WormholeScale        Single

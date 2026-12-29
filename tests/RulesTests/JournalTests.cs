@@ -29,6 +29,33 @@ public class JournalTests
         Assert.Empty(loaded.TakeHeld());    // put right once, never again
     }
 
+    /// <summary>A docked ship saved after its trip began and before the game moved it: its gyros too, each grid's own.</summary>
+    [Fact]
+    public void A_ship_saved_at_the_entrance_with_its_trip_begun_has_its_gyros_and_dampeners_noted()
+    {
+        List<HeldOff> notes = HeldOff.GoingIn([("Ship", new Spot(1, 0, 0), true), ("Ship 2", new Spot(9, 0, 0), false)], ["Ship|0.00|0.00|2.50", "Ship 2|1.00|0.00|0.00"]);
+        TripJournal loaded = Journal();
+        Assert.True(loaded.LoadFrom(Journal().Dump(notes)));
+        IReadOnlyList<HeldOff> held = loaded.TakeHeld();
+        Assert.Equal(["Ship|0.00|0.00|2.50"], held[0].GyrosOff!);
+        Assert.False(held[0].GyrosOnly);
+        Assert.Equal(["Ship 2|1.00|0.00|0.00"], held[1].GyrosOff!);
+        Assert.True(held[1].GyrosOnly);     // its dampeners were off before, and stay off
+    }
+
+    /// <summary>A save of an older version, and every note on dampeners alone, says nothing of gyros: they are left as they are.</summary>
+    [Fact]
+    public void A_note_on_dampeners_alone_leaves_the_gyros_be()
+    {
+        string json = Journal().Dump([new HeldOff("Ship", new Spot(1, 0, 0))]);
+        Assert.DoesNotContain("Gyros", json);
+        TripJournal loaded = Journal();
+        Assert.True(loaded.LoadFrom(json));
+        HeldOff held = Assert.Single(loaded.TakeHeld());
+        Assert.Null(held.GyrosOff);
+        Assert.False(held.GyrosOnly);
+    }
+
     /// <summary>With nothing held off, the save's journal is what it was before (an older version reads it the same), and so is one it wrote.</summary>
     [Fact]
     public void Nothing_held_writes_nothing_and_an_older_journal_still_reads()

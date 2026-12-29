@@ -24,7 +24,7 @@ internal sealed class Floaters(ServerNews news)
 
     public void Tick(IReadOnlyCollection<Trip> trips, double now, double seconds)
     {
-        foreach (var lane in trips.Where(t => t.Voyage != null && t.Stage != TripStage.Done && t.Group.Alive).GroupBy(t => t.Lane).ToList())
+        foreach (var lane in trips.Where(t => t.Crossing == null && t.Voyage != null && t.Stage != TripStage.Done && t.Group.Alive).GroupBy(t => t.Lane).ToList())
         {
             List<Trip> here = lane.ToList();
             List<Trip> ships = here.Where(t => t.IsShip).ToList();
@@ -61,8 +61,8 @@ internal sealed class Floaters(ServerNews news)
             return;
         }
         // Theirs is leaving and they aren't by it: they stay, with the next that is still some way from the exit.
-        if (trip.IsShip && trip.Voyage!.Remaining(now) < Math.Max(3, trip.Course.Running) && trip.Group.Distance(at.Position) > Drift.Near
-            && ships.Where(s => s != trip && s.Voyage!.Remaining(now) > trip.Voyage.Remaining(now) + 0.2).OrderBy(s => s.Group.Distance(at.Position)).FirstOrDefault() is { } next)
+        if (trip.IsShip && Drift.LeftBehind(trip.Voyage!.Remaining(now), trip.Course.Running, trip.Group.Distance(at.Position), shut: trip.Drop != null)
+            && ships.Where(s => s != trip && s.Drop == null && s.Voyage!.Remaining(now) > trip.Voyage.Remaining(now) + 0.2).OrderBy(s => s.Group.Distance(at.Position)).FirstOrDefault() is { } next)
         {
             trip.Group.Afloat.Remove(person);
             Join(person, trip, next, now);

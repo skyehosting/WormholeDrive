@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ships that go through a wormhole near each other, as every player sees them, in every situation there is a case for (tests/RulesTests/Crossings).
+       The tests run a part of the cases; after a change to the rules, all of them:
+         dotnet run -c Release (project tools/crossings) all nets       all networks, 60 and 30 frames a second: two minutes. It ends with 1 if any limit is broken.
+         ... one "<part of a case's name>" eye=B from=3                 one case, told second by second as B sees it -->
+  <Import Project="..\..\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\..\Game2Dir.local.props')" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Game2Dir Condition="'$(Game2Dir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers2\Game2</Game2Dir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Rules\**\*.cs" LinkBase="Rules" />
+    <Compile Include="..\..\tests\RulesTests\Crossings\*.cs" LinkBase="Crossings" />
+    <Reference Include="VRage.Library"><HintPath>$(Game2Dir)\VRage.Library.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

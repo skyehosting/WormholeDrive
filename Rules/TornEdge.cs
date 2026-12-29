@@ -41,6 +41,19 @@ public readonly record struct TornEdge(double Radius, int Seed)
         return Math.Max(was, stands) >= middle - half && Math.Min(was, stands) <= middle + half;
     }
 
+    /// <summary>
+    /// The blocks a closing edge takes out of a ship: none unless there is some of it on either side (else it stands beside the opening, or
+    /// only just touches it), and none if just one of them may not be damaged. Half a cut would leave a ship hanging in the opening.
+    /// </summary>
+    /// <param name="near">What of the ship is within the opening.</param>
+    /// <param name="spared">Whether nothing may damage a block, as in the game's safe zones. Only asked of those in the way.</param>
+    public static List<T> Seam<T>(IReadOnlyCollection<T> near, Func<T, (double Depth, double Gap)> where, Func<T, bool> spared)
+    {
+        List<T> seam = near.Where(b => where(b).Gap <= Kerf).ToList();
+        bool through = near.Any(b => where(b) is { Depth: > 0, Gap: > Kerf }) && near.Any(b => where(b) is { Depth: < 0, Gap: > Kerf });
+        return through && !seam.Exists(b => spared(b)) ? seam : [];
+    }
+
     public static int Sector(double angle) => (int)((angle / (2 * Math.PI) + 2) * Sectors) % Sectors;
 
     /// <summary>How far a block is from a plane at its nearest, seen from its grid; 0 or less when the plane goes through it.</summary>

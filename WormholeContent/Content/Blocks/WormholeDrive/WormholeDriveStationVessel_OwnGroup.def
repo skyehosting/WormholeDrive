@@ -1,0 +1,25 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "d1838c38-2131-5fc4-9e76-0d13638f4a85",
+    "Name": "WormholeDriveStationVessel",
+    "Order": 0,
+    "Subcategories": [
+      {
+        "Key": "69f31eed-198b-5504-be3a-74de72dcb5d7",
+        "Value": "846e15ed-ed42-4761-a810-6dafb4dc696a"
+      }
+    ],
+    "BlockKinds": [
+      {
+        "Key": "6bdd4293-8551-5157-847c-1adc315f6c81",
+        "Value": "64673b15-2b61-5448-8873-df97f2c8ee43"
+      }
+    ]
+  }
+}

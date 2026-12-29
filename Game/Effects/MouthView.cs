@@ -157,6 +157,9 @@ internal sealed class MouthView : IDisposable
     public (double Deep, double Wide) Room { get; set; }
     public MouthKind Kind { get; }
 
+    /// <summary>The way out of the dark passage. It has no back of its own to go into.</summary>
+    public bool Dark => _dark;
+
     private (float Ahead, float Back) _rock;
     private FieldMaterial? _rockOpening, _rockCards; // its own, where the others' won't do
 
@@ -188,14 +191,13 @@ internal sealed class MouthView : IDisposable
         double stage = Stage = _cycle.ShownStage(age);
         TouchedFor = wake?.Younger ?? wake?.Age;
         float radius = (float)(_cycle.Radius * _scale);
-        float flash = (float)MouthCycle.Flare(stage);
-        if (bolt is { } b)
-            flash += (float)(1.2 * Math.Exp(-b.Life * 7) + 0.6 * Math.Max(0, 1 - Math.Abs(b.Life - 0.38) / 0.07)); // lightning lights the scene
+        double flash = bolt is { } b ? 1.2 * Math.Exp(-b.Life * 7) + 0.6 * Math.Max(0, 1 - Math.Abs(b.Life - 0.38) / 0.07) : 0; // lightning lights the scene
         // Its light goes as the mouth does: a dim blood red as it begins, orange while unsteady, then its own colour.
         float hot = (float)MouthCycle.Unsteady(stage), dark = (float)MouthCycle.Dark(stage);
         float[] c = Blend(Blend(_dark ? Ember : _settings.Colour, Unstable, hot), Blood, dark);
-        // (While a ship passes, the mask stands just behind it: how deep it reaches rides along while the mouth holds open.)
-        double? deep = Passing && Room.Deep > 0 ? Room.Deep : null;
+        // (While a ship passes, the mask stands just behind it: how deep it reaches rides along while the mouth holds open, next to nothing
+        // before its bow is in. Drawn where a trip has it now, nobody knows: the ship was looked for where the mouth stands.)
+        double? deep = Passing && (Room.Deep > 0 || Centre == Stands) ? Room.Deep : null;
         var data = new SafeZoneMeshData(Wake.PackSize(radius, wake, Passing, Aboard, Backwards, Shielded, Masked), Pack(stage, _cycle.Seed, bolt, wake, MaskLevel, deep));
         if (_plain) // (the game's material takes what we send for what it is called: a size and a colour)
             data = new SafeZoneMeshData(radius * (float)_cycle.Aperture(age), new ColorSRGB { PackedValue = Colour(c) });
@@ -207,24 +209,25 @@ internal sealed class MouthView : IDisposable
         if (shrouds != _shrouds)
             _shroud.SetRenderFlagsState(RenderFlags.Visible, shrouds);
         _shrouds = shrouds;
-        // The light reaches about three times as far as the opening is wide, and blazes as it rips, strikes and pinches. It is off
-        // while the viewer is inside it (the tunnel shows it from there), and goes and comes back over a moment, not from one frame to
-        // the next: else the ship and all round it went dark or lit up at once as the view passed the opening.
+        // The light reaches about three times as far as the opening is wide, and blazes as it rips, strikes and pinches; once it has
+        // shut, it and its flare die away. It is off while the viewer is inside it (the tunnel shows it from there), and goes and comes
+        // back over a moment, not from one frame to the next: else the ship and all round it went dark or lit up at once as the view
+        // passed the opening.
         double since = double.IsNaN(_litAge) ? 0 : Math.Clamp(age - _litAge, 0, LightFade);
         _litAge = age;
         _lit = Math.Clamp(_lit + (_shown ? since : -since) / LightFade, 0, 1);
         float reach = 3f * radius * (float)Math.Max(0.15, Math.Min(1, MouthCycle.Reach(stage, _cycle.Seed)));
-        float strength = (float)_lit * (1f + 3f * flash) * (1f - 0.5f * dark) * MathF.Max(0f, _settings.LightStrength);
+        float strength = (float)(_lit * MouthCycle.Shine(stage, flash)) * MathF.Max(0f, _settings.LightStrength);
         var colour = new ColorLinear(c[0] * c[0], c[1] * c[1], c[2] * c[2], 1f);
         float near = MathF.Min(reach, 20f);
-        // (The flare is given every time: without it the light drops it.)
+        // (The flare is given every time: without it the light drops it. It is as bright as the light is strong.)
         _light.SetParameters(colour * (12f * near * near * strength), _shown ? _flare : null);
         // About a third of sunlight in the opening itself, and what is left of that further out. A spotlight in this game always
         // throws shadows (it has no switch for it, and only spotlights reach this far), so the flood takes no part in the lightning
         // and eases in and out instead of snapping on as the viewer comes out of the opening: flashing, it would throw the shadow of
         // everyone it lights out ahead of them and back with every bolt. (The light round the rim, which throws none, still flashes.)
         float open = (float)Math.Clamp(MouthCycle.Reach(stage, _cycle.Seed), 0, 1);
-        float steady = _shown ? (1f + 3f * (float)MouthCycle.Flare(stage)) * (1f - 0.5f * dark) * MathF.Max(0f, _settings.LightStrength) * open : 0f;
+        float steady = _shown ? (float)MouthCycle.Shine(stage) * MathF.Max(0f, _settings.LightStrength) * open : 0f;
         double step = double.IsNaN(_floodAge) ? 10 * FloodEase : Math.Clamp(age - _floodAge, 0, 0.5);
         _floodAge = age;
         _flood += (steady - _flood) * (float)(1 - Math.Exp(-step / FloodEase));

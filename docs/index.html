@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WormholeDrive: a jump drive for Space Engineers 2</title>
+<title>WormholeDrive: wormhole generators for Space Engineers 2</title>
 <meta name="description" content="Open a wormhole, fly your ship and crew through the tunnel, and come out thousands of kilometres away. A free plugin for Space Engineers 2, single player and SE2 Online.">
-<meta property="og:title" content="WormholeDrive: a jump drive for Space Engineers 2">
+<meta property="og:title" content="WormholeDrive: wormhole generators for Space Engineers 2">
 <meta property="og:description" content="Open a wormhole, fly through the tunnel, come out thousands of kilometres away.">
 <meta property="og:image" content="https://skyehosting.github.io/WormholeDrive/clips/flyin.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +82,7 @@
   <div class="top">
     <div class="clip"><video muted loop playsinline preload="auto" poster="clips/flyin.jpg"><source src="clips/flyin.mp4" type="video/mp4"></video></div>
     <div class="wrap">
-      <h1>A jump drive for<br>Space Engineers 2</h1>
+      <h1>Wormhole generators for<br>Space Engineers 2</h1>
       <p class="lead">Open a wormhole, fly your ship through, and come out thousands of kilometres away.</p>
       <div class="do">
         <a class="main" href="https://github.com/skyehosting/WormholeDrive/releases/latest">Download</a>
@@ -95,9 +95,9 @@
     <h2>How it works</h2>
     <div class="steps">
       <article><div class="clip"><video muted loop playsinline preload="none" poster="clips/open.jpg"><source src="clips/open.mp4" type="video/mp4"></video></div>
-        <h3>Open it</h3><p>A wormhole tears open in front of your ship, made to fit. Fly in, and everyone aboard comes along.</p></article>
+        <h3>Open it</h3><p>A wormhole tears open in front of your ship, made to fit. Fly in, and everyone aboard comes along, docked ships too.</p></article>
       <article><div class="clip"><video muted loop playsinline preload="none" poster="clips/ride.jpg"><source src="clips/ride.mp4" type="video/mp4"></video></div>
-        <h3>Ride the tunnel</h3><p>No loading screen. Get up and walk around while you travel.</p></article>
+        <h3>Ride the tunnel</h3><p>No loading screen. Get up and walk around while you travel. Friends who fly in with you share the tunnel.</p></article>
       <article><div class="clip"><video muted loop playsinline preload="none" poster="clips/exit.jpg"><source src="clips/exit.mp4" type="video/mp4"></video></div>
         <h3>Come out far away</h3><p>The exit opens ahead of you, and you fly out still moving.</p></article>
     </div>
@@ -106,16 +106,18 @@
   <section class="wrap wrong">
     <div class="clip"><video muted loop playsinline preload="none" poster="clips/negative.jpg"><source src="clips/negative.mp4" type="video/mp4"></video></div>
     <h2>Never go in from behind</h2>
-    <p>The back of a wormhole burns orange. Fly into it and lightning tears at your ship, and there is no telling where you end up.</p>
+    <p>The back of a wormhole burns orange. Fly into it and lightning tears at your ship, and there is no telling where you end up. Your screen warns you in time to turn round.</p>
   </section>
 
   <section class="wrap">
-    <h2>Three drives</h2>
+    <h2>A generator for every ship</h2>
     <div class="three">
-      <div><h3>Small ship drive</h3><div class="reach">500 km</div><p>For ships up to 40 m wide.</p></div>
-      <div><h3>Large ship drive</h3><div class="reach">2,000 km</div><p>For ships up to 400 m wide.</p></div>
-      <div><h3>Station drive</h3><div class="reach">4,000 km</div><p>Links two stations with a gate that stays open.</p></div>
+      <div><h3>Performance</h3><div class="reach">500 km</div><p>Quick trips and soon ready again. Wormholes up to 100 m wide.</p></div>
+      <div><h3>Industrial</h3><div class="reach">1,250 km</div><p>The middle way. Wormholes up to 250 m wide.</p></div>
+      <div><h3>Military</h3><div class="reach">2,000 km</div><p>Slow, but far. Wormholes up to 600 m wide.</p></div>
     </div>
+    <p class="more">Each has a Prototech generator that reaches half as far again and opens half as wide again. A station generator links two stations, however far apart, with a gate that stays open. <a href="wiki.html#drives">Compare them in the wiki</a>.</p>
+    <p class="more">Bring ice or hydrogen along. It cools the generator, and without it the generator overheats and explodes.</p>
   </section>
 
   <section class="wrap" id="install">
@@ -123,9 +125,10 @@
     <ol class="three">
       <li><strong>1.</strong> Get the <a href="https://se2pl.dev/">SE2 Plugin Loader</a>.</li>
       <li><strong>2.</strong> <a href="https://github.com/skyehosting/WormholeDrive/releases/latest">Download WormholeDrive</a> and unzip it.</li>
-      <li><strong>3.</strong> Add <strong>WormholeDrive.dll</strong> in the loader and start the game.</li>
+      <li><strong>3.</strong> Add <strong>WormholeDrive.dll</strong> in the loader, take out any other WormholeDrive there, and start the game.</li>
     </ol>
     <p class="more">Playing with others or running a server? <a href="wiki.html#install">See the full steps in the wiki</a>.</p>
+    <p class="more">Coming from version 0.8.32 or older? <a href="wiki.html#updating">Copy your world first</a>: once the new version has saved a world with a wormhole generator in it, the old ones can't open it any more.</p>
   </section>
 
   <section class="wrap">

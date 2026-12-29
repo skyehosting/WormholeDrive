@@ -5,8 +5,9 @@
 The plugin's own component is not in these sources: Keen's builder can't load plugin types. build_content.sh adds it
 between the builder's two passes (add_plugin_parts.py).
 
-The block is the jump drive Keen modelled for Space Engineers 2 and never used (GameData/Vanilla/Content/Blocks/JumpDrive/750):
-its body, damaged and broken models, its four spinning rotors and its icon all come from the game and its Mod SDK.
+The big drive wears our own model, the Needle (needle/, made with Blender by needle/build_needle.sh). With WORMHOLE_MODEL=jumpdrive
+it wears the jump drive Keen modelled for Space Engineers 2 and never used (GameData/Vanilla/Content/Blocks/JumpDrive/750) instead:
+body, damaged and broken models, four spinning rotors and icon, all from the game and its Mod SDK.
 """
 import json, os, shutil, subprocess, sys, uuid
 
@@ -58,12 +59,14 @@ for folder, items in (("Blocks", ()), ("Blocks/WormholeDrive", ()), ("Overrides"
     meta(os.path.join(assets, folder), G("folder:" + folder), items)
 
 icon = os.path.join(assets, "Blocks", "WormholeDrive", "WormholeDrive_Icon.png")
-shutil.copyfile(os.path.join(SDK, "GameData/Vanilla/Assets/Blocks/JumpDrive/750/Model/Icon/JumpDriveIcon.png"), icon)
+OWN_LOOK = os.environ.get("WORMHOLE_MODEL", "needle") == "needle"  # the switch is explained in block_defs.py (LOOK)
+shutil.copyfile(os.path.join(HERE, "needle/made/WormholeDrive_Icon.png") if OWN_LOOK else os.path.join(SDK, "GameData/Vanilla/Assets/Blocks/JumpDrive/750/Model/Icon/JumpDriveIcon.png"), icon)
 meta(icon, G("icon"))
 
 subprocess.run([sys.executable, os.path.join(HERE, "block_defs.py"), os.path.join(assets, "Blocks", "WormholeDrive"), G("icon"), GRAVITY_SUBCATEGORY], check=True)
 
-kinds = [G("WormholeDrive_BlockKind"), G("WormholeStation_BlockKind")]
+OWN = ["WormholeDrivePerformance", "WormholeDriveIndustrial", "WormholeDriveMilitary", "WormholeDrivePrototechPerformance", "WormholeDrivePrototechIndustrial", "WormholeDrivePrototechMilitary", "WormholeDriveStationCage", "WormholeDriveStationVessel"]  # drives/line_up.py; the one on standby (StationWall) is not among them
+kinds = [G(name + "_BlockKind") for name in ["WormholeDrive", "WormholeStation"] + OWN]  # without this nobody could build them in survival
 write(os.path.join(assets, "Overrides", "InitialUnlock.partialdef"), {"$Bundles": BG, "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff", "$Value": {
     "BaseDefinition": INITIAL_UNLOCK, "PartialDefinitionKind": "Override",
     "Manipulator": {"BlockKinds": {"$DeltaEncoded": True, "Removed": [], "Added": kinds}},
@@ -71,12 +74,35 @@ write(os.path.join(assets, "Overrides", "InitialUnlock.partialdef"), {"$Bundles"
 meta(os.path.join(assets, "Overrides", "InitialUnlock.partialdef"), G("unlock"))
 
 texts = os.path.join(assets, "Texts", "WormholeDrive.loc-texts")
-write(texts, {"WormholeDrive": "Wormhole Jump Drive",
-              "WormholeDriveSmall": "Wormhole Jump Drive (small)",
-              "WormholeDriveStation": "Wormhole Station Drive",
-              "WormholeStation": "Wormhole Station Drive",
-              "WormholeDriveDescription": "Opens a wormhole 100 m ahead, through which the ship jumps. Afterwards its core is hot and has to be cooled: with hydrogen from the ship's tanks, or with ice from a container that touches the drive. Only one works on a ship. The small one is for smaller ships and shorter jumps.",
-              "WormholeStationDescription": "Holds a gate open to the wormhole drive of another station of yours, for as long as both have the power."})
+# (A tile's name is what the G menu's search reads, and what stands over the hotbar: two lines there, or it would be cut off.
+#  "jump drive" is in it for the search: whoever looks for a jump drive has to find these.)
+write(texts, {"WormholeDrive": "Wormhole Generator",
+              "WormholeDriveTile": "Wormhole Generator (jump drive)\nPerformance, Industrial, Military",
+              "WormholePrototechTile": "Prototech Wormhole Generator (jump drive)\nPerformance, Industrial, Military",
+              "WormholeDriveSmall": "Wormhole Generator (small)",
+              "WormholeDriveStation": "Wormhole Station Generator",
+              "WormholeStation": "Wormhole Station Generator",
+              "WormholeStationTile": "Wormhole Station Generator (jump drive)\nCage, Vessel",
+              "WormholeDriveStationCage": "Wormhole Station Generator - Cage",
+              "WormholeDriveStationCageDescription": "Nobody signed for it. A small wormhole in a ball of glass, hung in three rings inside a frame that was put together from other people's generators, in a yard under no flag. It holds a gate open to the wormhole generator of another station of yours, for as long as both have the power. Its conveyor ports, a large one at the back and two small ones on either side, take the ice it is cooled with; hydrogen comes from the station's tanks. Only its grey plates take paint. It only works on a station.",
+              "WormholeDriveStationVessel": "Wormhole Station Generator - Vessel",
+              "WormholeDriveStationVesselDescription": "Nobody signed for it. A small wormhole in a pressure vessel of borrowed armour, held by four clamps, which it lifts off while it works. It does just what the cage does: it holds a gate open to the wormhole generator of another station of yours, for as long as both have the power. Its three large conveyor ports, at the back and on either side of its foot, take the ice it is cooled with; hydrogen comes from the station's tanks. Only its grey plates take paint. It only works on a station.",
+              "WormholeDriveStationWall": "Wormhole Station Generator - Control Wall",
+              "WormholeDriveStationWallDescription": "Not in service yet. A long machine against a wall, with a desk to stand at all along it: a mirror, a lying drum, pumps and fans behind glass. It does just what the cage and the vessel do. Its three large conveyor ports are at the back and at both ends. Only its grey plates take paint. It only works on a station.",
+              "WormholeDrivePerformance": "Wormhole Generator - Performance",
+              "WormholeDrivePerformanceDescription": "By Vesper Driveworks. Small and light, for fighters and scouts: quick trips and a core that sheds its heat at once, but a short reach. Its small conveyor port at the back takes the ice it is cooled with; hydrogen comes from the ship's tanks. Only its shell takes paint. Only one wormhole generator works on a ship.",
+              "WormholeDriveIndustrial": "Wormhole Generator - Industrial",
+              "WormholeDriveIndustrialDescription": "By Karrow Heavy Works. Wide and sturdy, for haulers and miners: the middle way in speed, reach and cooling, built to do the same job all day. Its large conveyor port at the back takes the ice it is cooled with; hydrogen comes from the ship's tanks. Only its big panels take paint. Only one wormhole generator works on a ship.",
+              "WormholeDriveMilitary": "Wormhole Generator - Military",
+              "WormholeDriveMilitaryDescription": "By Halberd Ordnance. Armoured, for warships of any size: it reaches far, but it is slow, takes long to charge, and its armour keeps the heat in. Its large conveyor ports at the back and on the right take the ice it is cooled with; hydrogen comes from the ship's tanks. Only its outer plates take paint. Only one wormhole generator works on a ship.",
+              "WormholeDrivePrototechPerformance": "Wormhole Generator - Prototech Performance",
+              "WormholeDrivePrototechPerformanceDescription": "Slim living armour round a core of unknown make. For fighters and scouts: the quickest trips of all, half as far again as Vesper's and through wider wormholes, and it charges and cools faster; it costs five times as much to build. Its small conveyor port at the back takes the ice it is cooled with; hydrogen comes from the ship's tanks. Only its armour plates take paint. Only one wormhole generator works on a ship.",
+              "WormholeDrivePrototechIndustrial": "Wormhole Generator - Prototech Industrial",
+              "WormholeDrivePrototechIndustrialDescription": "Two great drums behind armoured doors, of unknown make and half as wide as Karrow's generator. For haulers and miners: it reaches half as far again, in less time and through wider wormholes, and charges and cools faster. Its large conveyor port at the back takes the ice it is cooled with; hydrogen comes from the ship's tanks. Only its armour plates take paint. Only one wormhole generator works on a ship.",
+              "WormholeDrivePrototechMilitary": "Wormhole Generator - Prototech Military",
+              "WormholeDrivePrototechMilitaryDescription": "Living armour round a core of unknown make. A warship's generator that reaches half as far again as Halberd's, in less time and through wider wormholes, and charges and cools faster; nothing costs more to build. Its large conveyor port at the back takes the ice it is cooled with; hydrogen comes from the ship's tanks. Only its armour plates take paint. Only one wormhole generator works on a ship.",
+              "WormholeDriveDescription": "An older model: it has left the build menu, but still works. It opens a wormhole 100 m ahead, through which the ship jumps. Afterwards its core has to be cooled: with hydrogen from the ship's tanks, or with ice from a container that touches the generator. Only one wormhole generator works on a ship.",
+              "WormholeStationDescription": "An older model: it has left the build menu, but still works. Holds a gate open to the wormhole generator of another station of yours, for as long as both have the power."})
 meta(texts, G("texts"))
 write(os.path.join(assets, "Texts", "en-US_WormholeDrive.def"), {"$Bundles": B, "$Type": "VRage:Keen.VRage.Library.Localization.CultureInfoAssetDefinitionObjectBuilder", "$Value": {
     "Guid": G("culture"), "CultureId": EN_US, "Resources": [{"Key": G("texts-resource"), "Value": {"ContentId": "WormholeDriveTexts", "Asset": "{G}" + G("texts")}}]}})

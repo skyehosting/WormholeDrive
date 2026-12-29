@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A second eye on ships that go through a wormhole near each other, made by somebody who tried to break it: its own server, network and measure (tests/RulesTests/Eyes).
+       The tests hold the cases that once went wrong. After a change to the rules:
+         dotnet run -c Release (project tools/eyes) all count=200       23 kinds of situation, now and as it was without the pictures: four minutes. A count, not a pass or fail.
+         ... all count=200 why      what comes and goes near by, by its cause          ... one family=dies n=188      one case -->
+  <Import Project="..\..\Game2Dir.local.props" Condition="'$(Game2Dir)' == '' and Exists('..\..\Game2Dir.local.props')" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Game2Dir Condition="'$(Game2Dir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers2\Game2</Game2Dir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Rules\**\*.cs" LinkBase="Rules" />
+    <Compile Include="..\..\tests\RulesTests\Eyes\*.cs" LinkBase="Eyes" />
+    <Reference Include="VRage.Library"><HintPath>$(Game2Dir)\VRage.Library.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

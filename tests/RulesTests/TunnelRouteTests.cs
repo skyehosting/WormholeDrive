@@ -55,10 +55,23 @@ public class TunnelRouteTests
     {
         uint state = TunnelRoute.PackOut(2.5, 0.4);
         Assert.Equal(TunnelRoute.PackRipple(2.5), state & 0x3FFFF);
-        Assert.Equal(0.4, (state >> 18) / 16383.0, 3);
-        Assert.Equal((0u, 16383u), (TunnelRoute.PackOut(null, -1) >> 18, TunnelRoute.PackOut(null, 9) >> 18));
+        Assert.Equal(0.4, (state >> 18) / 127.0, 2);
+        Assert.Equal((0u, 127u), (TunnelRoute.PackOut(null, -1) >> 18, TunnelRoute.PackOut(null, 9) >> 18));
         Assert.Equal((0, 0.5, 1), (TunnelRoute.Cleared(0, 0.9), TunnelRoute.Cleared(0.45, 0.9), TunnelRoute.Cleared(3, 0.9)));
         Assert.Equal(1, TunnelRoute.Cleared(0, 0)); // no fade at all
+    }
+
+    [Theory]
+    [InlineData(30, 0), InlineData(30, -20), InlineData(30, 140), InlineData(30, 349), InlineData(30, 900), InlineData(120, 500)]
+    public void And_that_the_sky_begins_behind_those_who_flew_out_ahead(double radius, double ahead)
+    {
+        uint state = TunnelRoute.PackOut(2.5, 0.4, TunnelRoute.Spares(ahead, radius));
+        Assert.Equal((TunnelRoute.PackOut(2.5, 0.4) & 0x1FFFFFF), state & 0x1FFFFFF); // the ripple and the fade as ever
+        double begins = (state >> 25) / 127.0 * Course.Mist(radius);
+        if (ahead <= 0)
+            Assert.Equal(0, begins); // at the opening's plane, as ever
+        else
+            Assert.InRange(begins, Math.Min(ahead, Course.Mist(radius)), Math.Min(Math.Sqrt(ahead * ahead + radius * radius) + Course.Mist(radius) / 127, Course.Mist(radius)));
     }
 
     [Theory]
@@ -149,6 +162,9 @@ public class TunnelRouteTests
         Assert.Equal(2f, TunnelRoute.Told(2f, false));
         Assert.Equal(19f, TunnelRoute.Told(3f, true));
         Assert.Equal(21f, TunnelRoute.Told(9f, true));   // (the web held at 5, so the style never runs into it)
+        // Round a ship that sways of itself the Citizen tunnel is told so; Classic is steered the same either way.
+        Assert.Equal(27f, TunnelRoute.Told(3f, true, sways: true));
+        Assert.Equal(2f, TunnelRoute.Told(2f, false, sways: true));
         Assert.Equal((TunnelRoute.Citizen, TunnelRoute.Citizen, TunnelRoute.Classic, TunnelRoute.Classic, TunnelRoute.Classic),
             (TunnelRoute.Style("citizen"), TunnelRoute.Style(" Citizen "), TunnelRoute.Style("classic"), TunnelRoute.Style("Abyss"), TunnelRoute.Style(null)));
     }

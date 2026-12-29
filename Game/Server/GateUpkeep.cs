@@ -114,16 +114,20 @@ internal sealed class GateUpkeep(Func<WormholeConfig> config)
         return kilowatts * SharedLoad.Share(drive.Working, !side.Low);
     }
 
+    /// <summary>Whether a drive's part is taken as given: its station is paused, or it costs nothing there.</summary>
+    private bool Gives(WormholeDriveComponent drive, double now) =>
+        StandsStillAt(drive, now) && config().KeepPausedGates && drive.Working || drive.Working && FreeOfCost.For(drive.World, drive.Entity);
+
     /// <summary>Takes what a gate used in this time out of its two drives, and out of the batteries if they run dry. False if it couldn't all be had.</summary>
     public bool Pay(Wormhole gate, double kilowatts, double seconds, double now)
     {
         WormholeDriveComponent a = gate.Drive!, b = gate.Partner!;
         double need = kilowatts * seconds;
-        bool keeps = config().KeepPausedGates, stillA = StandsStillAt(a, now) && keeps && a.Working, stillB = StandsStillAt(b, now) && keeps && b.Working;
-        (double fromA, double fromB, double missing) = SharedLoad.Draw(need, stillA ? need : a.Working ? a.StoredKj : 0, stillB ? need : b.Working ? b.StoredKj : 0);
-        if (!stillA)
+        bool givesA = Gives(a, now), givesB = Gives(b, now);
+        (double fromA, double fromB, double missing) = SharedLoad.Draw(need, givesA ? need : a.Working ? a.StoredKj : 0, givesB ? need : b.Working ? b.StoredKj : 0);
+        if (!givesA)
             a.StoredKj -= fromA;
-        if (!stillB)
+        if (!givesB)
             b.StoredKj -= fromB;
         if (missing <= 1e-6 * need)
             return true;

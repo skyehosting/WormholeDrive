@@ -7,7 +7,12 @@ namespace WormholeDrive.Rules;
 public readonly record struct SectorInfo(Guid Id, string? FieldName, IReadOnlyList<string> Destinations, IReadOnlyCollection<Guid> Connected);
 
 /// <summary>A gate the network should stand between two stations, named by their fast-travel fields.</summary>
-public readonly record struct GateLink(string FieldA, string FieldB);
+public readonly record struct GateLink(string FieldA, string FieldB)
+{
+    public bool Joins(string one, string other) => Same(FieldA, one) && Same(FieldB, other) || Same(FieldA, other) && Same(FieldB, one);
+
+    private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+}
 
 /// <summary>
 /// Works out which prebuilt station gates to stand, from the game's own fast-travel links. A gate is allowed only between two

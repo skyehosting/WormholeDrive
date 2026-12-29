@@ -102,10 +102,11 @@ internal sealed class ScreenEffects : IDisposable
             camera.Entity.TryGet<CameraShakeComponent>()?.Shake(new CameraShakeArgs { Power = power });
     }
 
-    public void Shake(CameraComponent camera, Vector3D at, double radius)
+    /// <summary>A wormhole near the view tears open, stands open or falls shut.</summary>
+    public void Shake(CameraComponent camera, Vector3D at, double radius, EffectSettings settings)
     {
         double distance = (camera.Entity.Data.GetWorldTransform().Position - at).Length();
-        float power = (float)Math.Clamp(6 * (1 - distance / (radius * 12 + 300)), 0, 6);
+        float power = (float)Math.Clamp(6 * (1 - distance / (radius * 12 + 300)), 0, 6) * Math.Clamp(settings.Rumble, 0f, 3f);
         if (power > 0.2f)
             camera.Entity.TryGet<CameraShakeComponent>()?.Shake(new CameraShakeArgs { Power = power });
     }

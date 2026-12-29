@@ -20,7 +20,7 @@ namespace WormholeDrive.Game.Server;
 /// For testing alone what it is like with others: two ships that keep by a player's, one going into their wormhole ahead of
 /// them and one following them in. They take every step other ships do; only their flying outside is done for them here.
 /// </summary>
-internal sealed class Escorts(Session session, Func<WormholeConfig> config, ServerNews news)
+internal sealed class Escorts(Session session, Func<WormholeConfig> config, ServerNews news, TeleportMarks marks)
 {
     private const string Called = "Escort (WormholeDrive test)";
     private const double GoIn = 55, Patience = 45; // m/s; seconds
@@ -53,6 +53,7 @@ internal sealed class Escorts(Session session, Func<WormholeConfig> config, Serv
     /// <summary>Copies that wait to be put in a player's way, and those that stand there.</summary>
     private readonly Dictionary<WormholeDriveComponent, EntityBundle> _blocks = new();
     private readonly List<(Entity Ship, double Until)> _standing = new();
+    private readonly Dictionary<Entity, List<Entity>> _made = new(); // every grid of each copy
 
     /// <summary>For testing: a copy of the player's ship will stand right behind their next opening as they go in.</summary>
     public string Block(WormholeDriveComponent drive)
@@ -120,7 +121,7 @@ internal sealed class Escorts(Session session, Func<WormholeConfig> config, Serv
 
     public void Tick(double now, double seconds, IReadOnlyCollection<Wormhole> holes)
     {
-        if (!_swept)
+        if (!_swept && config().Debug) // (only who tests has any: else a player's own ship of that very name would go)
         {
             _swept = true;
             SweepOld();
@@ -197,7 +198,11 @@ internal sealed class Escorts(Session session, Func<WormholeConfig> config, Serv
     {
         EntityBundle copy = Shipyard.Ready(ship, at, velocity, Called); // by its name it is known again if the world is saved with it
         OwnershipSessionComponent.ChangeOwnership(copy, session.Get<OwnershipSessionComponent>().GetDefaultOwner());
-        return session.Get<IEntitySpawner>().SpawnBundle(copy)[0];
+        List<Entity> made = [];
+        foreach (Entity part in session.Get<IEntitySpawner>().SpawnBundle(copy))
+            made.Add(part);
+        _made[made[0]] = made;
+        return made[0];
     }
 
     private void Fly(Escort e, Travellers player, ShipProfile size, Vector3D forward, bool playerInside, IReadOnlyCollection<Wormhole> holes, double now, double seconds)
@@ -226,6 +231,7 @@ internal sealed class Escorts(Session session, Func<WormholeConfig> config, Serv
             Quaternion was = Quaternion.Normalize(at.Orientation * e.Faces.Value);
             Vector3D middle = group.Measure(forward).Centre;
             group.Move(new WorldTransform(middle, was), new WorldTransform(middle, Frame(forward, Up(e.Drive, forward))), (Vector3)player.Velocity);
+            marks.Keep(group.Grids, now);
             e.Speed = player.Velocity;
             at = e.Ship.Data.GetWorldTransform();
         }
@@ -333,12 +339,14 @@ internal sealed class Escorts(Session session, Func<WormholeConfig> config, Serv
         Close(e.Ship);
     }
 
+    /// <summary>Only what was made with it: a player's own ship may be docked to it by now.</summary>
     private void Close(Entity ship)
     {
+        List<Entity> made = _made.Remove(ship, out List<Entity>? parts) ? parts : [ship];
         if (ship.Gone() || ship.TryGet<CubeGridComponent>() is not { } grid)
             return;
         foreach (Entity part in grid.GetAllGridsInShip().Append(ship).Distinct().ToArray())
-            if (!part.Gone())
+            if (!part.Gone() && made.Contains(part))
                 session.MarkEntityForClose(part);
     }
 

@@ -1,0 +1,1100 @@
+{
+ "materials": {
+  "PaintedMetalColorable": "be89c5c3-25ce-42e9-93f9-72ba32c3d8a7",
+  "PaintedMetalDarker": "cb933a73-bce4-4224-a7d8-c5083935dac8",
+  "MetalDull": "0e9e7d42-9533-47ed-b814-cf4be55b6aa8",
+  "BrushedMetal": "0c3be477-8bff-4e2c-8a0e-d7d842905ae9",
+  "Chrome": "3312f76c-b118-4616-bd95-adfb9b59a996",
+  "Rubber": "ea603341-6e46-42f7-afae-ce60b8848ec5",
+  "EmissiveWhite": "8ffced10-c911-4a5a-921f-075ee31ca2cc",
+  "EmissiveGreen": "78f2cbaa-112e-4068-99e7-c146d4da58f2",
+  "Terminal": "60363146-c219-42d4-ba67-eceb934647ce",
+  "GratingMetallic": "2cc33fe2-00c5-4a64-a648-d1ea7aa8e3ee",
+  "AtlasDecal_Stickers02": "c3e749ff-35ff-469c-b7ae-84a5a5d829b3",
+  "FracturedMaterial01": "0f2772fd-72d6-4ee9-9211-38d1781ba8b9"
+ },
+ "places": {
+  "Terminal_01": {
+   "at": [
+    -2.43,
+    0.0,
+    -3.27
+   ],
+   "size": [
+    0.2,
+    0.42,
+    0.56
+   ]
+  },
+  "Terminal_02": {
+   "at": [
+    0.0,
+    3.68,
+    -1.1
+   ],
+   "size": [
+    0.56,
+    0.2,
+    0.42
+   ]
+  },
+  "Terminal_03": {
+   "at": [
+    0.0,
+    -3.68,
+    1.1
+   ],
+   "size": [
+    0.56,
+    0.2,
+    0.42
+   ]
+  },
+  "Terminal_05": {
+   "at": [
+    0.0,
+    1.1,
+    3.68
+   ],
+   "size": [
+    0.56,
+    0.42,
+    0.2
+   ]
+  },
+  "Terminal_04": {
+   "at": [
+    0.0,
+    1.1,
+    -3.68
+   ],
+   "size": [
+    0.56,
+    0.42,
+    0.2
+   ]
+  }
+ },
+ "rings": [
+  {
+   "at": [
+    -0.15,
+    0.0,
+    -2.4000000000000004
+   ],
+   "slide": 0.4,
+   "rotor": "Needle_RotorSmall",
+   "piece": "Fracture_09"
+  },
+  {
+   "at": [
+    -0.15,
+    0.0,
+    -1.3
+   ],
+   "slide": 0.4,
+   "rotor": "Needle_RotorMedium",
+   "piece": "Fracture_10"
+  },
+  {
+   "at": [
+    -0.15,
+    0.0,
+    -0.2
+   ],
+   "slide": 0.4,
+   "rotor": "Needle_RotorLarge",
+   "piece": "Fracture_11"
+  },
+  {
+   "at": [
+    -0.15,
+    0.0,
+    0.9000000000000001
+   ],
+   "slide": 0.4,
+   "rotor": "Needle_RotorMedium",
+   "piece": "Fracture_12"
+  },
+  {
+   "at": [
+    -0.15,
+    0.0,
+    2.0
+   ],
+   "slide": 0.4,
+   "rotor": "Needle_RotorSmall",
+   "piece": "Fracture_13"
+  }
+ ],
+ "meshes": {
+  "Needle_Whole": [
+   {
+    "file": "Needle_Whole_LOD0.fbx",
+    "triangles": 26554,
+    "materials": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ],
+    "parts": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ]
+   },
+   {
+    "file": "Needle_Whole_LOD1.fbx",
+    "triangles": 11358,
+    "materials": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ],
+    "parts": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ]
+   },
+   {
+    "file": "Needle_Whole_LOD2.fbx",
+    "triangles": 3054,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Terminal"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Terminal"
+    ]
+   },
+   {
+    "file": "Needle_Whole_LOD3.fbx",
+    "triangles": 504,
+    "materials": [
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_Whole_LOD4.fbx",
+    "triangles": 12,
+    "materials": [
+     "PaintedMetalColorable"
+    ],
+    "parts": [
+     "PaintedMetalColorable"
+    ]
+   }
+  ],
+  "Needle_Dented": [
+   {
+    "file": "Needle_Dented_LOD0.fbx",
+    "triangles": 39350,
+    "materials": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ],
+    "parts": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rings-BrushedMetal",
+     "Rings-Chrome",
+     "Rings-EmissiveGreen",
+     "Rings-EmissiveWhite",
+     "Rings-MetalDull",
+     "Rings-PaintedMetalColorable",
+     "Rings-PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ]
+   },
+   {
+    "file": "Needle_Dented_LOD1.fbx",
+    "triangles": 11518,
+    "materials": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ],
+    "parts": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rings-PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ]
+   },
+   {
+    "file": "Needle_Dented_LOD2.fbx",
+    "triangles": 3214,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Terminal"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rings-PaintedMetalDarker",
+     "Terminal"
+    ]
+   },
+   {
+    "file": "Needle_Dented_LOD3.fbx",
+    "triangles": 664,
+    "materials": [
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rings-PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_Dented_LOD4.fbx",
+    "triangles": 12,
+    "materials": [
+     "PaintedMetalColorable"
+    ],
+    "parts": [
+     "PaintedMetalColorable"
+    ]
+   }
+  ],
+  "Needle_Broken": [
+   {
+    "file": "Needle_Broken_LOD0.fbx",
+    "triangles": 40290,
+    "materials": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "FracturedMaterial01",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ],
+    "parts": [
+     "Fracture_01-FracturedMaterial01",
+     "Fracture_01-PaintedMetalColorable",
+     "Fracture_01_Frame-FracturedMaterial01",
+     "Fracture_01_Frame-PaintedMetalDarker",
+     "Fracture_01_Hide-AtlasDecal_Stickers02",
+     "Fracture_01_Hide-EmissiveWhite",
+     "Fracture_01_Hide-FracturedMaterial01",
+     "Fracture_01_Hide-MetalDull",
+     "Fracture_01_Hide-PaintedMetalDarker",
+     "Fracture_01_Hide-Terminal",
+     "Fracture_01_Support-BrushedMetal",
+     "Fracture_01_Support-Chrome",
+     "Fracture_01_Support-FracturedMaterial01",
+     "Fracture_01_Support-GratingMetallic",
+     "Fracture_01_Support-MetalDull",
+     "Fracture_01_Support-PaintedMetalDarker",
+     "Fracture_01_Support-Rubber",
+     "Fracture_02-FracturedMaterial01",
+     "Fracture_02-PaintedMetalColorable",
+     "Fracture_02-PaintedMetalDarker",
+     "Fracture_02_Frame-FracturedMaterial01",
+     "Fracture_02_Frame-PaintedMetalDarker",
+     "Fracture_02_Hide-AtlasDecal_Stickers02",
+     "Fracture_02_Hide-EmissiveGreen",
+     "Fracture_02_Hide-EmissiveWhite",
+     "Fracture_02_Hide-FracturedMaterial01",
+     "Fracture_02_Hide-MetalDull",
+     "Fracture_02_Hide-PaintedMetalDarker",
+     "Fracture_02_Support-BrushedMetal",
+     "Fracture_02_Support-Chrome",
+     "Fracture_02_Support-FracturedMaterial01",
+     "Fracture_02_Support-GratingMetallic",
+     "Fracture_02_Support-PaintedMetalDarker",
+     "Fracture_03-FracturedMaterial01",
+     "Fracture_03-PaintedMetalColorable",
+     "Fracture_03-PaintedMetalDarker",
+     "Fracture_03_Frame-FracturedMaterial01",
+     "Fracture_03_Frame-PaintedMetalDarker",
+     "Fracture_03_Hide-AtlasDecal_Stickers02",
+     "Fracture_03_Hide-EmissiveGreen",
+     "Fracture_03_Hide-EmissiveWhite",
+     "Fracture_03_Hide-FracturedMaterial01",
+     "Fracture_03_Hide-MetalDull",
+     "Fracture_03_Hide-PaintedMetalDarker",
+     "Fracture_03_Support-BrushedMetal",
+     "Fracture_03_Support-Chrome",
+     "Fracture_03_Support-FracturedMaterial01",
+     "Fracture_03_Support-GratingMetallic",
+     "Fracture_03_Support-PaintedMetalDarker",
+     "Fracture_04-FracturedMaterial01",
+     "Fracture_04-PaintedMetalColorable",
+     "Fracture_04_Frame-FracturedMaterial01",
+     "Fracture_04_Frame-PaintedMetalDarker",
+     "Fracture_04_Hide-AtlasDecal_Stickers02",
+     "Fracture_04_Hide-EmissiveWhite",
+     "Fracture_04_Hide-FracturedMaterial01",
+     "Fracture_04_Hide-MetalDull",
+     "Fracture_04_Hide-PaintedMetalDarker",
+     "Fracture_04_Hide-Terminal",
+     "Fracture_04_Support-BrushedMetal",
+     "Fracture_04_Support-Chrome",
+     "Fracture_04_Support-FracturedMaterial01",
+     "Fracture_04_Support-GratingMetallic",
+     "Fracture_04_Support-MetalDull",
+     "Fracture_04_Support-PaintedMetalDarker",
+     "Fracture_04_Support-Rubber",
+     "Fracture_05-PaintedMetalColorable",
+     "Fracture_05_Frame-FracturedMaterial01",
+     "Fracture_05_Frame-PaintedMetalDarker",
+     "Fracture_05_Hide-AtlasDecal_Stickers02",
+     "Fracture_05_Hide-EmissiveWhite",
+     "Fracture_05_Hide-FracturedMaterial01",
+     "Fracture_05_Hide-MetalDull",
+     "Fracture_05_Hide-PaintedMetalDarker",
+     "Fracture_05_Hide-Terminal",
+     "Fracture_05_Support-BrushedMetal",
+     "Fracture_05_Support-Chrome",
+     "Fracture_05_Support-FracturedMaterial01",
+     "Fracture_05_Support-GratingMetallic",
+     "Fracture_05_Support-MetalDull",
+     "Fracture_05_Support-PaintedMetalDarker",
+     "Fracture_05_Support-Rubber",
+     "Fracture_06-FracturedMaterial01",
+     "Fracture_06-PaintedMetalColorable",
+     "Fracture_06-PaintedMetalDarker",
+     "Fracture_06_Frame-FracturedMaterial01",
+     "Fracture_06_Frame-PaintedMetalDarker",
+     "Fracture_06_Hide-AtlasDecal_Stickers02",
+     "Fracture_06_Hide-EmissiveGreen",
+     "Fracture_06_Hide-EmissiveWhite",
+     "Fracture_06_Hide-FracturedMaterial01",
+     "Fracture_06_Hide-MetalDull",
+     "Fracture_06_Hide-PaintedMetalDarker",
+     "Fracture_06_Support-BrushedMetal",
+     "Fracture_06_Support-Chrome",
+     "Fracture_06_Support-FracturedMaterial01",
+     "Fracture_06_Support-GratingMetallic",
+     "Fracture_06_Support-MetalDull",
+     "Fracture_06_Support-PaintedMetalDarker",
+     "Fracture_07-FracturedMaterial01",
+     "Fracture_07-PaintedMetalColorable",
+     "Fracture_07-PaintedMetalDarker",
+     "Fracture_07_Frame-FracturedMaterial01",
+     "Fracture_07_Frame-PaintedMetalDarker",
+     "Fracture_07_Hide-AtlasDecal_Stickers02",
+     "Fracture_07_Hide-EmissiveGreen",
+     "Fracture_07_Hide-EmissiveWhite",
+     "Fracture_07_Hide-FracturedMaterial01",
+     "Fracture_07_Hide-MetalDull",
+     "Fracture_07_Hide-PaintedMetalDarker",
+     "Fracture_07_Hide-Terminal",
+     "Fracture_07_Support-BrushedMetal",
+     "Fracture_07_Support-Chrome",
+     "Fracture_07_Support-FracturedMaterial01",
+     "Fracture_07_Support-GratingMetallic",
+     "Fracture_07_Support-MetalDull",
+     "Fracture_07_Support-PaintedMetalDarker",
+     "Fracture_08-FracturedMaterial01",
+     "Fracture_08-PaintedMetalColorable",
+     "Fracture_08_Frame-FracturedMaterial01",
+     "Fracture_08_Frame-PaintedMetalDarker",
+     "Fracture_08_Hide-AtlasDecal_Stickers02",
+     "Fracture_08_Hide-EmissiveWhite",
+     "Fracture_08_Hide-FracturedMaterial01",
+     "Fracture_08_Hide-MetalDull",
+     "Fracture_08_Hide-PaintedMetalDarker",
+     "Fracture_08_Support-BrushedMetal",
+     "Fracture_08_Support-Chrome",
+     "Fracture_08_Support-FracturedMaterial01",
+     "Fracture_08_Support-GratingMetallic",
+     "Fracture_08_Support-MetalDull",
+     "Fracture_08_Support-PaintedMetalDarker",
+     "Fracture_08_Support-Rubber",
+     "Fracture_09-BrushedMetal",
+     "Fracture_09-Chrome",
+     "Fracture_09-MetalDull",
+     "Fracture_09-PaintedMetalColorable",
+     "Fracture_09-PaintedMetalDarker",
+     "Fracture_09_Hide-EmissiveGreen",
+     "Fracture_09_Hide-EmissiveWhite",
+     "Fracture_10-BrushedMetal",
+     "Fracture_10-Chrome",
+     "Fracture_10-MetalDull",
+     "Fracture_10-PaintedMetalColorable",
+     "Fracture_10-PaintedMetalDarker",
+     "Fracture_10_Hide-EmissiveGreen",
+     "Fracture_10_Hide-EmissiveWhite",
+     "Fracture_11-BrushedMetal",
+     "Fracture_11-Chrome",
+     "Fracture_11-MetalDull",
+     "Fracture_11-PaintedMetalColorable",
+     "Fracture_11-PaintedMetalDarker",
+     "Fracture_11_Hide-EmissiveGreen",
+     "Fracture_11_Hide-EmissiveWhite",
+     "Fracture_12-BrushedMetal",
+     "Fracture_12-Chrome",
+     "Fracture_12-MetalDull",
+     "Fracture_12-PaintedMetalColorable",
+     "Fracture_12-PaintedMetalDarker",
+     "Fracture_12_Hide-EmissiveGreen",
+     "Fracture_12_Hide-EmissiveWhite",
+     "Fracture_13-BrushedMetal",
+     "Fracture_13-Chrome",
+     "Fracture_13-MetalDull",
+     "Fracture_13-PaintedMetalColorable",
+     "Fracture_13-PaintedMetalDarker",
+     "Fracture_13_Hide-EmissiveGreen",
+     "Fracture_13_Hide-EmissiveWhite",
+     "Fracture_14-BrushedMetal",
+     "Fracture_14-Chrome",
+     "Fracture_14-PaintedMetalDarker",
+     "Fracture_14_Hide-EmissiveWhite",
+     "Fracture_15-Chrome",
+     "Fracture_15-PaintedMetalDarker",
+     "Fracture_15_Hide-EmissiveWhite"
+    ]
+   },
+   {
+    "file": "Needle_Broken_LOD1.fbx",
+    "triangles": 16054,
+    "materials": [
+     "AtlasDecal_Stickers02",
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveGreen",
+     "EmissiveWhite",
+     "FracturedMaterial01",
+     "GratingMetallic",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Rubber",
+     "Terminal"
+    ],
+    "parts": [
+     "Fracture_01-FracturedMaterial01",
+     "Fracture_01-PaintedMetalColorable",
+     "Fracture_01_Frame-FracturedMaterial01",
+     "Fracture_01_Frame-PaintedMetalDarker",
+     "Fracture_01_Hide-AtlasDecal_Stickers02",
+     "Fracture_01_Hide-EmissiveWhite",
+     "Fracture_01_Hide-FracturedMaterial01",
+     "Fracture_01_Hide-MetalDull",
+     "Fracture_01_Hide-Terminal",
+     "Fracture_01_Support-BrushedMetal",
+     "Fracture_01_Support-Chrome",
+     "Fracture_01_Support-FracturedMaterial01",
+     "Fracture_01_Support-GratingMetallic",
+     "Fracture_01_Support-MetalDull",
+     "Fracture_01_Support-PaintedMetalDarker",
+     "Fracture_01_Support-Rubber",
+     "Fracture_02-FracturedMaterial01",
+     "Fracture_02-PaintedMetalColorable",
+     "Fracture_02-PaintedMetalDarker",
+     "Fracture_02_Frame-FracturedMaterial01",
+     "Fracture_02_Frame-PaintedMetalDarker",
+     "Fracture_02_Hide-AtlasDecal_Stickers02",
+     "Fracture_02_Hide-EmissiveGreen",
+     "Fracture_02_Hide-EmissiveWhite",
+     "Fracture_02_Hide-FracturedMaterial01",
+     "Fracture_02_Hide-MetalDull",
+     "Fracture_02_Hide-PaintedMetalDarker",
+     "Fracture_02_Support-BrushedMetal",
+     "Fracture_02_Support-Chrome",
+     "Fracture_02_Support-FracturedMaterial01",
+     "Fracture_02_Support-GratingMetallic",
+     "Fracture_02_Support-PaintedMetalDarker",
+     "Fracture_03-FracturedMaterial01",
+     "Fracture_03-PaintedMetalColorable",
+     "Fracture_03-PaintedMetalDarker",
+     "Fracture_03_Frame-FracturedMaterial01",
+     "Fracture_03_Frame-PaintedMetalDarker",
+     "Fracture_03_Hide-AtlasDecal_Stickers02",
+     "Fracture_03_Hide-EmissiveGreen",
+     "Fracture_03_Hide-EmissiveWhite",
+     "Fracture_03_Hide-FracturedMaterial01",
+     "Fracture_03_Hide-PaintedMetalDarker",
+     "Fracture_03_Support-BrushedMetal",
+     "Fracture_03_Support-Chrome",
+     "Fracture_03_Support-FracturedMaterial01",
+     "Fracture_03_Support-GratingMetallic",
+     "Fracture_03_Support-PaintedMetalDarker",
+     "Fracture_04-FracturedMaterial01",
+     "Fracture_04-PaintedMetalColorable",
+     "Fracture_04_Frame-FracturedMaterial01",
+     "Fracture_04_Frame-PaintedMetalDarker",
+     "Fracture_04_Hide-AtlasDecal_Stickers02",
+     "Fracture_04_Hide-EmissiveWhite",
+     "Fracture_04_Hide-FracturedMaterial01",
+     "Fracture_04_Hide-MetalDull",
+     "Fracture_04_Hide-Terminal",
+     "Fracture_04_Support-BrushedMetal",
+     "Fracture_04_Support-Chrome",
+     "Fracture_04_Support-FracturedMaterial01",
+     "Fracture_04_Support-GratingMetallic",
+     "Fracture_04_Support-MetalDull",
+     "Fracture_04_Support-PaintedMetalDarker",
+     "Fracture_04_Support-Rubber",
+     "Fracture_05-PaintedMetalColorable",
+     "Fracture_05_Frame-FracturedMaterial01",
+     "Fracture_05_Frame-PaintedMetalDarker",
+     "Fracture_05_Hide-AtlasDecal_Stickers02",
+     "Fracture_05_Hide-EmissiveWhite",
+     "Fracture_05_Hide-FracturedMaterial01",
+     "Fracture_05_Hide-MetalDull",
+     "Fracture_05_Hide-Terminal",
+     "Fracture_05_Support-BrushedMetal",
+     "Fracture_05_Support-Chrome",
+     "Fracture_05_Support-FracturedMaterial01",
+     "Fracture_05_Support-GratingMetallic",
+     "Fracture_05_Support-MetalDull",
+     "Fracture_05_Support-PaintedMetalDarker",
+     "Fracture_05_Support-Rubber",
+     "Fracture_06-FracturedMaterial01",
+     "Fracture_06-PaintedMetalColorable",
+     "Fracture_06-PaintedMetalDarker",
+     "Fracture_06_Frame-FracturedMaterial01",
+     "Fracture_06_Frame-PaintedMetalDarker",
+     "Fracture_06_Hide-AtlasDecal_Stickers02",
+     "Fracture_06_Hide-EmissiveGreen",
+     "Fracture_06_Hide-EmissiveWhite",
+     "Fracture_06_Hide-FracturedMaterial01",
+     "Fracture_06_Hide-MetalDull",
+     "Fracture_06_Hide-PaintedMetalDarker",
+     "Fracture_06_Support-BrushedMetal",
+     "Fracture_06_Support-Chrome",
+     "Fracture_06_Support-FracturedMaterial01",
+     "Fracture_06_Support-GratingMetallic",
+     "Fracture_06_Support-MetalDull",
+     "Fracture_06_Support-PaintedMetalDarker",
+     "Fracture_07-FracturedMaterial01",
+     "Fracture_07-PaintedMetalColorable",
+     "Fracture_07-PaintedMetalDarker",
+     "Fracture_07_Frame-FracturedMaterial01",
+     "Fracture_07_Frame-PaintedMetalDarker",
+     "Fracture_07_Hide-AtlasDecal_Stickers02",
+     "Fracture_07_Hide-EmissiveGreen",
+     "Fracture_07_Hide-EmissiveWhite",
+     "Fracture_07_Hide-FracturedMaterial01",
+     "Fracture_07_Hide-PaintedMetalDarker",
+     "Fracture_07_Hide-Terminal",
+     "Fracture_07_Support-BrushedMetal",
+     "Fracture_07_Support-Chrome",
+     "Fracture_07_Support-FracturedMaterial01",
+     "Fracture_07_Support-GratingMetallic",
+     "Fracture_07_Support-MetalDull",
+     "Fracture_07_Support-PaintedMetalDarker",
+     "Fracture_08-FracturedMaterial01",
+     "Fracture_08-PaintedMetalColorable",
+     "Fracture_08_Frame-FracturedMaterial01",
+     "Fracture_08_Frame-PaintedMetalDarker",
+     "Fracture_08_Hide-AtlasDecal_Stickers02",
+     "Fracture_08_Hide-EmissiveWhite",
+     "Fracture_08_Hide-FracturedMaterial01",
+     "Fracture_08_Hide-MetalDull",
+     "Fracture_08_Support-BrushedMetal",
+     "Fracture_08_Support-Chrome",
+     "Fracture_08_Support-FracturedMaterial01",
+     "Fracture_08_Support-GratingMetallic",
+     "Fracture_08_Support-MetalDull",
+     "Fracture_08_Support-PaintedMetalDarker",
+     "Fracture_08_Support-Rubber",
+     "Fracture_09-BrushedMetal",
+     "Fracture_09-MetalDull",
+     "Fracture_09-PaintedMetalColorable",
+     "Fracture_09-PaintedMetalDarker",
+     "Fracture_10-BrushedMetal",
+     "Fracture_10-MetalDull",
+     "Fracture_10-PaintedMetalColorable",
+     "Fracture_10-PaintedMetalDarker",
+     "Fracture_11-BrushedMetal",
+     "Fracture_11-MetalDull",
+     "Fracture_11-PaintedMetalColorable",
+     "Fracture_11-PaintedMetalDarker",
+     "Fracture_12-BrushedMetal",
+     "Fracture_12-MetalDull",
+     "Fracture_12-PaintedMetalColorable",
+     "Fracture_12-PaintedMetalDarker",
+     "Fracture_13-BrushedMetal",
+     "Fracture_13-MetalDull",
+     "Fracture_13-PaintedMetalColorable",
+     "Fracture_13-PaintedMetalDarker",
+     "Fracture_14-BrushedMetal",
+     "Fracture_14-Chrome",
+     "Fracture_14-PaintedMetalDarker",
+     "Fracture_14_Hide-EmissiveWhite",
+     "Fracture_15-Chrome",
+     "Fracture_15-PaintedMetalDarker",
+     "Fracture_15_Hide-EmissiveWhite"
+    ]
+   },
+   {
+    "file": "Needle_Broken_LOD2.fbx",
+    "triangles": 4222,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker",
+     "Terminal"
+    ],
+    "parts": [
+     "Fracture_01-PaintedMetalColorable",
+     "Fracture_01_Frame-PaintedMetalDarker",
+     "Fracture_01_Hide-EmissiveWhite",
+     "Fracture_01_Hide-Terminal",
+     "Fracture_01_Support-BrushedMetal",
+     "Fracture_01_Support-Chrome",
+     "Fracture_01_Support-MetalDull",
+     "Fracture_01_Support-PaintedMetalDarker",
+     "Fracture_02-PaintedMetalColorable",
+     "Fracture_02-PaintedMetalDarker",
+     "Fracture_02_Frame-PaintedMetalDarker",
+     "Fracture_02_Hide-EmissiveWhite",
+     "Fracture_02_Support-BrushedMetal",
+     "Fracture_02_Support-Chrome",
+     "Fracture_02_Support-PaintedMetalDarker",
+     "Fracture_03-PaintedMetalColorable",
+     "Fracture_03-PaintedMetalDarker",
+     "Fracture_03_Frame-PaintedMetalDarker",
+     "Fracture_03_Hide-EmissiveWhite",
+     "Fracture_03_Support-BrushedMetal",
+     "Fracture_03_Support-Chrome",
+     "Fracture_03_Support-PaintedMetalDarker",
+     "Fracture_04-PaintedMetalColorable",
+     "Fracture_04_Frame-PaintedMetalDarker",
+     "Fracture_04_Hide-EmissiveWhite",
+     "Fracture_04_Hide-Terminal",
+     "Fracture_04_Support-BrushedMetal",
+     "Fracture_04_Support-Chrome",
+     "Fracture_04_Support-MetalDull",
+     "Fracture_04_Support-PaintedMetalDarker",
+     "Fracture_05-PaintedMetalColorable",
+     "Fracture_05_Frame-PaintedMetalDarker",
+     "Fracture_05_Hide-EmissiveWhite",
+     "Fracture_05_Hide-Terminal",
+     "Fracture_05_Support-BrushedMetal",
+     "Fracture_05_Support-Chrome",
+     "Fracture_05_Support-MetalDull",
+     "Fracture_05_Support-PaintedMetalDarker",
+     "Fracture_06-PaintedMetalColorable",
+     "Fracture_06-PaintedMetalDarker",
+     "Fracture_06_Frame-PaintedMetalDarker",
+     "Fracture_06_Hide-EmissiveWhite",
+     "Fracture_06_Support-BrushedMetal",
+     "Fracture_06_Support-Chrome",
+     "Fracture_06_Support-MetalDull",
+     "Fracture_06_Support-PaintedMetalDarker",
+     "Fracture_07-PaintedMetalColorable",
+     "Fracture_07-PaintedMetalDarker",
+     "Fracture_07_Frame-PaintedMetalDarker",
+     "Fracture_07_Hide-EmissiveWhite",
+     "Fracture_07_Hide-Terminal",
+     "Fracture_07_Support-BrushedMetal",
+     "Fracture_07_Support-Chrome",
+     "Fracture_07_Support-MetalDull",
+     "Fracture_07_Support-PaintedMetalDarker",
+     "Fracture_08-PaintedMetalColorable",
+     "Fracture_08_Frame-PaintedMetalDarker",
+     "Fracture_08_Hide-EmissiveWhite",
+     "Fracture_08_Support-BrushedMetal",
+     "Fracture_08_Support-Chrome",
+     "Fracture_08_Support-MetalDull",
+     "Fracture_08_Support-PaintedMetalDarker",
+     "Fracture_09-PaintedMetalDarker",
+     "Fracture_10-PaintedMetalDarker",
+     "Fracture_11-PaintedMetalDarker",
+     "Fracture_12-PaintedMetalDarker",
+     "Fracture_13-PaintedMetalDarker",
+     "Fracture_14-BrushedMetal",
+     "Fracture_14-PaintedMetalDarker",
+     "Fracture_14_Hide-EmissiveWhite",
+     "Fracture_15-PaintedMetalDarker",
+     "Fracture_15_Hide-EmissiveWhite"
+    ]
+   },
+   {
+    "file": "Needle_Broken_LOD3.fbx",
+    "triangles": 952,
+    "materials": [
+     "PaintedMetalColorable"
+    ],
+    "parts": [
+     "Fracture_01-PaintedMetalColorable",
+     "Fracture_01_Frame-PaintedMetalColorable",
+     "Fracture_02-PaintedMetalColorable",
+     "Fracture_02_Frame-PaintedMetalColorable",
+     "Fracture_03-PaintedMetalColorable",
+     "Fracture_03_Frame-PaintedMetalColorable",
+     "Fracture_04-PaintedMetalColorable",
+     "Fracture_04_Frame-PaintedMetalColorable",
+     "Fracture_05-PaintedMetalColorable",
+     "Fracture_05_Frame-PaintedMetalColorable",
+     "Fracture_06-PaintedMetalColorable",
+     "Fracture_06_Frame-PaintedMetalColorable",
+     "Fracture_07-PaintedMetalColorable",
+     "Fracture_07_Frame-PaintedMetalColorable",
+     "Fracture_08-PaintedMetalColorable",
+     "Fracture_08_Frame-PaintedMetalColorable",
+     "Fracture_09-PaintedMetalColorable",
+     "Fracture_10-PaintedMetalColorable",
+     "Fracture_11-PaintedMetalColorable",
+     "Fracture_12-PaintedMetalColorable",
+     "Fracture_13-PaintedMetalColorable",
+     "Fracture_15-PaintedMetalColorable"
+    ]
+   },
+   {
+    "file": "Needle_Broken_LOD4.fbx",
+    "triangles": 48,
+    "materials": [
+     "PaintedMetalColorable"
+    ],
+    "parts": [
+     "Fracture_01-PaintedMetalColorable",
+     "Fracture_02-PaintedMetalColorable",
+     "Fracture_03-PaintedMetalColorable",
+     "Fracture_04-PaintedMetalColorable",
+     "Fracture_05-PaintedMetalColorable",
+     "Fracture_06-PaintedMetalColorable",
+     "Fracture_07-PaintedMetalColorable",
+     "Fracture_08-PaintedMetalColorable"
+    ]
+   }
+  ],
+  "Needle_Carriage": [
+   {
+    "file": "Needle_Carriage_LOD0.fbx",
+    "triangles": 1776,
+    "materials": [
+     "BrushedMetal",
+     "EmissiveGreen",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "EmissiveGreen",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_Carriage_LOD1.fbx",
+    "triangles": 176,
+    "materials": [
+     "BrushedMetal",
+     "PaintedMetalColorable"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "PaintedMetalColorable"
+    ]
+   },
+   {
+    "file": "Needle_Carriage_LOD2.fbx",
+    "triangles": 32,
+    "materials": [
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "PaintedMetalDarker"
+    ]
+   }
+  ],
+  "Needle_RotorSmall": [
+   {
+    "file": "Needle_RotorSmall_LOD0.fbx",
+    "triangles": 2928,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorSmall_LOD1.fbx",
+    "triangles": 1392,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorSmall_LOD2.fbx",
+    "triangles": 224,
+    "materials": [
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorSmall_LOD3.fbx",
+    "triangles": 32,
+    "materials": [
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "PaintedMetalDarker"
+    ]
+   }
+  ],
+  "Needle_RotorMedium": [
+   {
+    "file": "Needle_RotorMedium_LOD0.fbx",
+    "triangles": 2928,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorMedium_LOD1.fbx",
+    "triangles": 1392,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorMedium_LOD2.fbx",
+    "triangles": 224,
+    "materials": [
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorMedium_LOD3.fbx",
+    "triangles": 32,
+    "materials": [
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "PaintedMetalDarker"
+    ]
+   }
+  ],
+  "Needle_RotorLarge": [
+   {
+    "file": "Needle_RotorLarge_LOD0.fbx",
+    "triangles": 2928,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorLarge_LOD1.fbx",
+    "triangles": 1392,
+    "materials": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "BrushedMetal",
+     "Chrome",
+     "EmissiveWhite",
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorLarge_LOD2.fbx",
+    "triangles": 224,
+    "materials": [
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "MetalDull",
+     "PaintedMetalColorable",
+     "PaintedMetalDarker"
+    ]
+   },
+   {
+    "file": "Needle_RotorLarge_LOD3.fbx",
+    "triangles": 32,
+    "materials": [
+     "PaintedMetalDarker"
+    ],
+    "parts": [
+     "PaintedMetalDarker"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+# What a generator saves of itself. A world with a field that the game no longer finds in the plugin DOES NOT LOAD AT ALL.
+# Written by: WORMHOLE_SAVED=new bash tools/contentcheck/run.sh (it only adds). No release goes out while something in here is gone or is
+# something else (SavedProbe.cs). If that is really wanted, take its line out by hand and say why in the commit.
+# since  whose  what  is
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  JumpKm           Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateMetres       Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateId           String
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  PartnerId        String
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateOpen         Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  StoredKj         Double
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  CooldownLeft     Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateRight        Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateUp           Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateAhead        Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  GateTurn         Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  Heat             Double
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  HeatClimb        Double
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  HeatTripped      Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  HeatLoad         Double
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  OpenSeconds      Single
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  CloseBehind      Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  Coolant          String
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  NoBackupCoolant  Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  NoLightFlicker   Boolean
+0.8.32   WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  Alarm            String
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  NoFailsafe       Boolean
+0.13.12  WormholeDrive.Game.Drive.WormholeDriveObjectBuilder  WormholeScale    Single

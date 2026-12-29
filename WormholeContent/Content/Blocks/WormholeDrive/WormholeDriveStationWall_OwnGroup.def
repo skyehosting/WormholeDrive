@@ -1,0 +1,25 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "07eb91d6-ca89-56e6-b1c4-e305da754e20",
+    "Name": "WormholeDriveStationWall",
+    "Order": 0,
+    "Subcategories": [
+      {
+        "Key": "1c55d26d-f8eb-5ba5-ac33-ef4f89989041",
+        "Value": "846e15ed-ed42-4761-a810-6dafb4dc696a"
+      }
+    ],
+    "BlockKinds": [
+      {
+        "Key": "a7793b75-9027-5519-b0e6-38663bf9215f",
+        "Value": "63a97750-f7d2-5a91-a99a-6a1caeb05940"
+      }
+    ]
+  }
+}

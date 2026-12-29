@@ -36,6 +36,11 @@ internal sealed class Landing : IDisposable
     /// <summary>It looked everywhere it was allowed to and found no place big enough.</summary>
     public bool NoRoom { get; private set; }
 
+    /// <summary>It was loaded and looked at: what it says is so. Not where it only went without an answer after waiting long enough.</summary>
+    public bool Answered { get; private set; }
+    /// <summary>Set for a place that nobody has to go to: it is only looked at once it is loaded, and has so many seconds for that.</summary>
+    public double? Sure { get; init; }
+
     public Landing(Session session, Vector3D centre, Quaternion orientation, Vector3D halfSize, float maxDistance, double now)
     {
         _session = session;
@@ -89,7 +94,7 @@ internal sealed class Landing : IDisposable
         {
             if (_maxDistance <= 0)
                 return Ready = true; // only holding the area loaded
-            if (!_searching && (_preload.IsCompleted || now - _startedAt > Patience / 2))
+            if (!_searching && (_preload.IsCompleted || Sure == null && now - _startedAt > Patience / 2))
             {
                 if (_preload.IsCompleted && _preload.TryGetResult(out IPreloadedSpace? space))
                     _space = space;
@@ -103,6 +108,7 @@ internal sealed class Landing : IDisposable
                         Spot = spot.Position;
                     else
                         NoRoom = true;
+                    Answered = _space != null;
                 }
                 Done();
             }
@@ -112,7 +118,7 @@ internal sealed class Landing : IDisposable
             Log.Write($"Looking for room at the far end failed, using the planned spot: {ex.Message}");
             Done();
         }
-        if (!Ready && now - _startedAt > Patience)
+        if (!Ready && now - _startedAt > (Sure ?? Patience))
             Done();
         return Ready;
     }

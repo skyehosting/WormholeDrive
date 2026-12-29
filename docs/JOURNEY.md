@@ -172,6 +172,23 @@ frame, from every seat). How it works round the server's two moves of the ship:
    starts it (`EffectPlaces`, a hook on the game's one place for that), since the game keeps it only in its renderer. A ship
    `WhoPasses` takes out of the picture whole loses its effects the same way: the renderer draws them whether what they hang
    on is shown or not, and stops moving that along, so they would hang still where the ship was hidden.
+   Glass is see-through as well, and mirrors the sky and the sun: averaged with the shroud's sky, the windows of what had gone in
+   went on shining in empty space. While they go through, ships and people wear glass that is cut off at the opening, pixel by
+   pixel, by the shroud's own rule: the game's shader states with a shader of ours (`CutGlass`, `WormholeGlass.hlsl`: the game's
+   own file, taken in whole, with that one question asked first), put in place of the game's on just those models (`PassingGlass`)
+   by the game's own means for that. So does the lit screen of a medical room, which the game itself puts on the block while it
+   works (`DrawnModels`). It is told of the openings in world coordinates, through constants the renderer keeps once for all such
+   glass: telling is dear and openings don't move, so it is told as somebody begins or ends to go through, and of what does change
+   only in coarse steps (`Rules/GlassCut.cs`): how wide an opening is clear while it tears or shuts, and how far behind it all glass
+   is theirs. That is as far as `WhoPasses` looks for anyone; but while somebody else is about there, who may go through an opening
+   of their own, only as deep as they reach. Lamps that have gone in are put out (`PassingLights`), as their glare is laid over the
+   finished picture. And what has gone in whole and is seen from nowhere isn't drawn at all (`PassingHull`, `GoneIn.Wholly`), block
+   by block and armour by the 8 m piece: covered, it still stood in the depth picture, which the sun's glare and players' own
+   ReShade effects go by. All of it on that screen only.
+   Who goes through is told from who merely stands behind the opening by how they move (`Passer`); the player's own ship goes
+   through where its own trip does, and at somebody else's opening it stands there like any other. While an opening holds open, its
+   back and the ring's cloud hide only as deep as the ship going through reaches (`MouthBits`): who stands further off is seen. And a
+   station's shield draws the scene over again, the hidden ship with it, so there what hides the ship counts a hundredfold.
 
 9. **The view.** A mouse-steered cockpit loses its camera mode while no gyro works, and the game then resets the camera's angle
    and distance; with ours off for a trip that happened twice. The mode is held (`CameraMode`). Round each move the view is also

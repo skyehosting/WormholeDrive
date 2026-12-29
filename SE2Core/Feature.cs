@@ -1,10 +1,14 @@
 // SE2Core - shared prototype core. VENDORED from the prototype-engineers skill (core\). It changes
 // only with a skill update; scripts\update-core.ps1 then refreshes this copy. Do not edit either.
+// THIS COPY DIFFERS, and update-core.ps1 would undo it: errors that aren't ours are written down whole (Note, with ErrorTally and
+// ErrorWay from Rules\), and the guard passes over methods without a token instead of failing on them (Token). After a refresh, put
+// both back; the second belongs in the skill's own core too.
 using System.Diagnostics;
 using System.Reflection;
 using HarmonyLib;
 using Keen.VRage.Core;
 using Keen.VRage.Library.Utils;
+using WormholeDrive.Rules;
 
 namespace SE2Core;
 
@@ -17,7 +21,8 @@ namespace SE2Core;
 ///    half-patched, and the plugin's other features still run.
 /// 2. GUARDED HOOKS. Every patched game method gets a finalizer that catches exceptions thrown by
 ///    THIS plugin's patch code (never the game's own), so a bug or an API change can't crash the
-///    game. A throwing prefix turns its feature off at once; other hooks after 5 errors.
+///    game. A throwing prefix turns its feature off at once; other hooks after 5 errors. The game's
+///    own go on as they came, and where they came from is in our log.
 /// 3. OFFLINE CHECK. scripts\compat-check.ps1 runs the same declarations against a new game build
 ///    without launching it.
 ///
@@ -284,32 +289,84 @@ internal sealed class Feature
     // ---------------------------------------------------------------- guard + circuit breaker
 
     /// <summary>Harmony finalizer on every target we patch. Swallows exceptions that came from THIS
-    /// plugin's patch methods; anything thrown by the game (or another plugin) passes through untouched.</summary>
+    /// plugin's patch methods; anything thrown by the game (or another plugin) passes through untouched,
+    /// once it is written down (Note).</summary>
     private static Exception? Guard(Exception? __exception)
     {
         if (__exception == null)
             return null;
-        var owner = OwnerOf(__exception);
+        var frames = new StackTrace(__exception, false).GetFrames();
+        var owner = OwnerOf(frames);
         if (owner == null)
+        {
+            Note(__exception, frames);
             return __exception;
+        }
         owner.Value.Owner.Trip(__exception, immediate: owner.Value.IsPrefix);
         return null;
     }
 
-    private static (Feature Owner, bool IsPrefix)? OwnerOf(Exception ex)
+    private static readonly ErrorTally Foreign = new();
+    private static readonly ErrorWay Way = new(Harmony.GetOriginalMethodFromStackframe);
+
+    /// <summary>Harmony throws an error that isn't ours anew from here: whoever logs it further up, the game too,
+    /// has it begin at our hook and not where it did. So it goes into our log first, whole, and to disk at once, as
+    /// it may be the game's last; one that keeps coming is only counted (ErrorTally). Any thread may get here.</summary>
+    private static void Note(Exception ex, StackFrame[] frames)
     {
-        var frames = new StackTrace(ex, false).GetFrames();
+        try
+        {
+            // On its way up it may pass more of our hooks, thrown anew at each: only the first saw where it began.
+            if (!Way.Begins(ex, frames) || Foreign.Hear(Kind(ex), Environment.TickCount64 / 1000.0) is not { } heard)
+                return;
+            string through = frames.Length > 0 && Harmony.GetOriginalMethodFromStackframe(frames[^1]) is { DeclaringType: { } type } target
+                ? $"{type.Name}.{target.Name} (hooked: {HooksAt(target)})" : "a method we hook";
+            Log.Write(heard.Whole
+                ? $"An error that isn't ours came through {through} and goes on from there; other logs will have it begin there. {(heard.Times > 1 ? $"It has come {heard.Times} times by now. " : "")}In full: {ex}"
+                : $"An error that isn't ours has come through {through} {heard.Times} times by now: {ex.GetType().Name} in {frames.FirstOrDefault()?.GetMethod()?.Name}: {ex.Message}");
+            Log.Flush();
+        }
+        catch (Exception)
+        {
+            // whatever fails here, that error goes on as it came
+        }
+    }
+
+    /// <summary>What makes it the same error as one before: its type and the way it came, whatever its message says this time.</summary>
+    private static int Kind(Exception ex)
+    {
+        var kind = new HashCode();
+        for (Exception? e = ex; e != null; e = e.InnerException)
+        {
+            var frames = new StackTrace(e, false).GetFrames();
+            kind.Add(e.GetType());
+            kind.Add(frames.FirstOrDefault()?.GetILOffset());
+            foreach (var frame in frames)
+            {
+                kind.Add(frame.GetMethod()?.Name);
+                kind.Add(Token(frame.GetMethod()));
+            }
+        }
+        return kind.ToHashCode();
+    }
+
+    private static string HooksAt(MethodBase target) => string.Join(", ", Defined.SelectMany(f => f._specs
+        .Where(s => s.PatchMethod != null && s.Targets.Any(t => SameMethod(t, target))).Select(s => $"{s.PatchMethod!.Name} of \"{f.Name}\"{(f.On ? "" : ", off")}")));
+
+    private static (Feature Owner, bool IsPrefix)? OwnerOf(StackFrame[] frames)
+    {
         lock (PatchOwners)
         {
             foreach (var frame in frames)
-            {
-                var m = frame.GetMethod();
-                if (m != null && PatchOwners.TryGetValue((m.Module, m.MetadataToken), out var owner))
+                if (Token(frame.GetMethod()) is { } token && PatchOwners.TryGetValue(token, out var owner))
                     return owner;
-            }
         }
         return null;
     }
+
+    /// <summary>What tells a method from any other. Null for one made while the game runs, as what Harmony puts in
+    /// a patched method's place is: it has no token, and throws when asked for it.</summary>
+    private static (Module, int)? Token(MethodBase? m) => m?.DeclaringType == null ? null : (m.Module, m.MetadataToken);
 
     private void Trip(Exception ex, bool immediate)
     {

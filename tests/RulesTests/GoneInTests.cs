@@ -63,4 +63,41 @@ public class GoneInTests
         Assert.True(GoneIn.Hidden(new Vector3D(300, 0, -60), new Vector3D(0, 0, 30), back, Radius, Deep, Wide, aboard: false));
         Assert.False(GoneIn.Hidden(new Vector3D(300, 0, -60), new Vector3D(0, 0, -5), back, Radius, Deep, Wide, aboard: false));
     }
+
+    /// <summary>A part of the ship (a block, a piece of its armour) is left out of the picture only while no spot of it could be seen; and mostly then, or it would be of no use.</summary>
+    [Fact]
+    public void A_part_is_hidden_whole_only_if_no_spot_of_it_is_to_be_seen()
+    {
+        var random = new Random(3);
+        double Any(double most) => (2 * random.NextDouble() - 1) * most;
+        int whole = 0, could = 0;
+        for (int i = 0; i < 4000; i++)
+        {
+            var eye = new Vector3D(Any(400), Any(400), Any(400));
+            var middle = new Vector3D(Any(45), Any(45), -160 * random.NextDouble());
+            Vector3D x = new Vector3D(1, 0, 0) * (4 * random.NextDouble()), y = new Vector3D(0, 1, 0) * (4 * random.NextDouble()), z = new Vector3D(0, 0, 1) * (4 * random.NextDouble());
+            bool all = true;
+            for (int corner = 0; corner < 27; corner++) // (its corners, the middles of its edges and faces, and its own)
+                all &= Hidden(eye, middle + x * (corner % 3 - 1) + y * (corner / 3 % 3 - 1) + z * (corner / 9 - 1), deep: 8);
+            bool hidden = GoneIn.Wholly(eye, middle, z.Length(), (x + y + z).Length(), Way, Radius, 8, Wide, spare: 0);
+            Assert.False(hidden && !all, $"seen from {eye}, {middle} reaching {x + y + z} is not all out of sight");
+            (whole, could) = (whole + (hidden ? 1 : 0), could + (all ? 1 : 0));
+        }
+        Assert.True(could > 1000 && whole > 0.85 * could, $"{whole} hidden whole of the {could} that could be");
+    }
+
+    [Fact]
+    public void A_part_of_a_long_ship_is_hidden_however_far_in_it_is() =>
+        Assert.True(GoneIn.Wholly(new Vector3D(300, 0, 60), new Vector3D(0, 0, -12 * Radius), 2, 3, Way, Radius, double.PositiveInfinity, Wide, spare: 1));
+
+    [Fact]
+    public void A_part_that_is_hidden_whole_already_stays_so_a_little_longer_than_it_took_to_go()
+    {
+        var behind = new Vector3D(300, 0, -100);
+        bool Whole(double deep, double spare) => GoneIn.Wholly(behind, new Vector3D(0, 0, -deep), 2, 3, Way, Radius, 8, Wide, spare);
+        Assert.False(Whole(deep: 2.5, spare: 1));
+        Assert.True(Whole(deep: 2.5, spare: 0.3));
+        Assert.True(Whole(deep: 3.1, spare: 1));
+        Assert.False(Whole(deep: 2.2, spare: 0.3));
+    }
 }

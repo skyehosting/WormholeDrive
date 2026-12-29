@@ -36,8 +36,9 @@ def prefab(value):
         builders.append({"Key": SLOT, "Value": dict(BUILDER)})
 
 
-for block in ("WormholeDrive", "WormholeDriveSmall", "WormholeDriveStation"):
+END = "_ServerComposition.def"
+for block in sorted(f[:-len(END)] for f in os.listdir(folder) if f.endswith(END)):
     for end in ("Server", "Client"):
         edit(f"{block}_{end}Composition.def", composition)
         edit(f"{block}_{end}.def", prefab)
-print("drive component added to the block")
+    print("drive component added to", block)

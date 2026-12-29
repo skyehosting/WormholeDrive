@@ -17,12 +17,14 @@ namespace WormholeDrive.Game.Client;
 /// As a wormhole tears open, the lights of the ships round it flicker and dim, as if its drive drew all the power there is. Only on
 /// this player's screen: the game's own light update is run for each light with its brightness scaled on the way to the renderer
 /// (<see cref="Dim"/>, hooked before each kind of render light's SetParameters), so no block's settings are touched, saved or sent.
-/// Once it is over, each light is updated once more as it is.
+/// Once it is over, each light is updated once more as it is. In the same way those that have gone into an opening with their ship
+/// are out while they are in there (<see cref="PutOut"/>), and with them their glare.
 /// </summary>
 internal sealed class ShipLights(Session session) : IDisposable
 {
     private const double LookEvery = 1;      // s between looks for which ships stand near, and their lights
     private const double Reach = 300;        // m past the opening's own radius that ships count as near
+    private const double OutEvery = 0.5;     // s between times one that is out is sent so again: the game sends it lit as its power or its colour changes
 
     private static readonly MethodInfo? Update = AccessTools.Method(typeof(LightRenderComponent), "UpdateLight");
     // Whether it has a light in the renderer now: one that is off, unpowered, half built or going away has none, and an update sent for
@@ -33,6 +35,8 @@ internal sealed class ShipLights(Session session) : IDisposable
 
     private readonly Random _random = new();
     private readonly HashSet<LightRenderComponent> _dimmed = new();
+    private readonly HashSet<LightRenderComponent> _out = new();
+    private double _outAt = double.NegativeInfinity;
     private List<LightRenderComponent> _near = [];
     private double _lookedAt = double.NegativeInfinity;
     private float _level = 1, _target = 1;
@@ -57,7 +61,7 @@ internal sealed class ShipLights(Session session) : IDisposable
         bool stutter = tearing.Count == 0 && now < _stutterUntil;
         if (tearing.Count == 0 && !stutter)
         {
-            Restore();
+            Steady();
             return;
         }
         IReadOnlyList<(Vector3D Centre, double Radius, double Tear)> round = stutter ? [(_stutterAt, 0.0, 0.5)] : tearing;
@@ -78,7 +82,25 @@ internal sealed class ShipLights(Session session) : IDisposable
         }
         _level += (_target - _level) * 0.6f;
         foreach (LightRenderComponent light in _near)
-            Send(light, _level);
+            if (!_out.Contains(light))
+                Send(light, _level);
+    }
+
+    /// <summary>Once a frame, before <see cref="Tick"/>: the lights that are to be out on this screen, all of them. Any that no longer is comes on again.</summary>
+    public void PutOut(IReadOnlySet<LightRenderComponent> gone, double now)
+    {
+        if (Update == null || Lit == null || gone.Count + _out.Count == 0)
+            return;
+        foreach (LightRenderComponent light in _out.Where(l => !gone.Contains(l)).ToList())
+        {
+            _out.Remove(light);
+            Send(light, 1);
+        }
+        bool again = now - _outAt > OutEvery;
+        _outAt = again ? now : _outAt;
+        foreach (LightRenderComponent light in gone)
+            if (_out.Add(light) || again)
+                Send(light, 0);
     }
 
     /// <summary>The lights of the ships round a place (the view, in the tunnel) stutter for a moment, as the ship bumps.</summary>
@@ -93,10 +115,18 @@ internal sealed class ShipLights(Session session) : IDisposable
     private Vector3D _stutterAt;
     private double _stutterUntil = double.NegativeInfinity;
 
-    /// <summary>Every light it dimmed goes back to what the game has for it.</summary>
+    /// <summary>Every light it dimmed or put out goes back to what the game has for it.</summary>
     public void Restore()
     {
-        foreach (LightRenderComponent light in _dimmed.ToList())
+        _dimmed.UnionWith(_out);
+        _out.Clear();
+        Steady();
+    }
+
+    /// <summary>The flicker is over: every light it dimmed goes back to what the game has for it.</summary>
+    private void Steady()
+    {
+        foreach (LightRenderComponent light in _dimmed.Where(l => !_out.Contains(l)).ToList())
             Send(light, 1);
         _dimmed.Clear();
         _near = [];

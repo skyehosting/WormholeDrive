@@ -27,4 +27,28 @@ public static class GoneIn
         Vector3D thing = along > 0 ? at : at + way * (1e-3 - along);
         return !Behind.SeenThrough(eye, thing, way, radius - slack, aboard);
     }
+
+    /// <summary>
+    /// The same for something of a size, a part of the ship: whether all of it has gone in, and nothing of it is to be seen through the
+    /// opening. In doubt it is to be seen: what is only just out of sight may count so.
+    /// </summary>
+    /// <param name="eye">From the middle of the opening; not in the tunnel.</param>
+    /// <param name="middle">Of the part, likewise.</param>
+    /// <param name="along">How far it reaches from there along <paramref name="way"/>, either way, in metres.</param>
+    /// <param name="reach">How far it reaches from there at all.</param>
+    /// <param name="spare">By how much it has to be out of sight, in metres: less for one that is hidden already.</param>
+    public static bool Wholly(Vector3D eye, Vector3D middle, double along, double reach, Vector3D way, double radius, double deep, double wide, double spare)
+    {
+        double at = Vector3D.Dot(middle, way), from = -Vector3D.Dot(eye, way);
+        Vector3D aside = middle - way * at;
+        if (at - along <= spare || at + along >= deep * radius || aside.Length() + reach >= wide * radius)
+            return false;
+        if (from <= 0)
+            return true; // (looked at from behind the opening)
+        // Where the look at its middle passes the opening, and how far from there a look at any other spot of it can pass at most: the
+        // spots nearer the opening are looked at through more of it, and more so the further aside the eye is.
+        Vector3D eyeAside = eye + way * from, sideways = aside - eyeAside;
+        double most = from / (from + at - along) * (reach + sideways.Length() * along / (from + at));
+        return (eyeAside + sideways * (from / (from + at))).Length() - most > radius + spare;
+    }
 }

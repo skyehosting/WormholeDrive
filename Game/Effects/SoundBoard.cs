@@ -59,6 +59,15 @@ internal sealed class SoundBoard : IDisposable
         internal float FadePerSecond = 4f;
 
         public void SetVolume(float volume) => Target = volume;
+        /// <param name="perSecond">How much louder or quieter it gets in a second. Without it, a sound goes on as it was faded in.</param>
+        public void SetVolume(float volume, float perSecond)
+        {
+            if (Ending)
+                return;
+            (Target, FadePerSecond) = (volume, perSecond);
+        }
+        /// <summary>It plays no more, whoever still has it: it was stopped, or the game has made its sound engine anew.</summary>
+        public bool Over { get; internal set; }
         public void FadeOut(float seconds) { Target = 0f; FadePerSecond = 1f / MathF.Max(0.02f, seconds); Ending = true; }
         internal bool Ending;
     }
@@ -99,12 +108,13 @@ internal sealed class SoundBoard : IDisposable
     /// <summary>A sound the game brings along, the way its sound block plays it.</summary>
     private Voice? PlayEvent(string path, Vector3D? place, float volume, bool loop, float reach)
     {
+        FMOD.Studio.EventInstance sound = default;
         try
         {
             Connect();
             Check(_studio.getEvent(path, out FMOD.Studio.EventDescription described));
             Check(described.is3D(out bool placed));
-            Check(described.createInstance(out FMOD.Studio.EventInstance sound));
+            Check(described.createInstance(out sound));
             var voice = new Voice { Event = sound, Place = place, Target = volume, Volume = volume, Placed = placed, Again = loop, Reach = reach };
             Put(voice);
             Check(sound.start());
@@ -113,7 +123,9 @@ internal sealed class SoundBoard : IDisposable
         }
         catch (Exception ex)
         {
-            Log.Write($"The game's sound '{path}' not played: {ex.Message}");
+            Complain(path, ex.Message);
+            if (sound.hasHandle())
+                sound.release(); // made, but never started: nobody else would let go of it
             return null;
         }
     }
@@ -169,6 +181,7 @@ internal sealed class SoundBoard : IDisposable
                 if (Keep(voice, paused))
                     continue;
                 Stop(voice);
+                voice.Over = true;
                 _voices.RemoveAt(i);
                 continue;
             }
@@ -176,6 +189,7 @@ internal sealed class SoundBoard : IDisposable
             if (!alive)
             {
                 voice.Channel.stop();
+                voice.Over = true;
                 _voices.RemoveAt(i);
                 continue;
             }
@@ -241,6 +255,8 @@ internal sealed class SoundBoard : IDisposable
 
     private void Forget()
     {
+        foreach (Voice voice in _voices)
+            voice.Over = true;
         _voices.Clear();
         _loaded.Clear();
     }

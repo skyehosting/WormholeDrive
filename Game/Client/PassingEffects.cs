@@ -19,12 +19,12 @@ namespace WormholeDrive.Game.Client;
 /// it. Only the renderer drops what it had drawn of it, so it grows back from where it hangs when shown: a flame within a fifth of a
 /// second, smoke within a few. Its light goes out and comes back with it, and with that its glare.
 /// </summary>
-internal sealed class PassingEffects : IDisposable
+internal sealed class PassingEffects(DrawnPlaces places) : IDisposable
 {
     private const double Slack = 1; // metres: once hidden, how far one may be out again before it is shown (GoneIn.Hidden)
 
     /// <summary>A mouth a ship goes through this frame, as the shroud has it.</summary>
-    private sealed record Opening(Vector3D Centre, Vector3D Way, double Radius, double Deep, double Wide, bool Aboard);
+    private sealed record Opening(Vector3D Centre, Vector3D Way, double Radius, double Deep, double Wide);
 
     /// <summary>One who goes through this frame, where they are, and through which of this frame's openings.</summary>
     private sealed record Passer(Entity Who, WorldTransform At, List<int> Openings);
@@ -46,22 +46,21 @@ internal sealed class PassingEffects : IDisposable
 
     /// <summary>For every mouth a ship goes through, each frame, after <see cref="WhoPasses.Room"/> for it.</summary>
     /// <param name="way">From the opening to where the ship is hidden.</param>
-    /// <param name="room">How deep and how wide the shroud hides it, in radii (<see cref="Effects.MouthView.Room"/>).</param>
-    /// <param name="aboard">The viewer is of the ship going through.</param>
+    /// <param name="room">How deep and how wide all in there is theirs, in radii (<see cref="WhoPasses.Room"/>); nothing of it while nobody is.</param>
     /// <param name="passers">Who goes through it (<see cref="WhoPasses.Passers"/>).</param>
-    public void Passes(Vector3D centre, Vector3D way, double radius, (double Deep, double Wide) room, Vector3D eye, bool aboard, IEnumerable<Entity> passers)
+    public void Passes(Vector3D centre, Vector3D way, double radius, (double Deep, double Wide) room, Vector3D eye, IEnumerable<Entity> passers)
     {
         if (_broken || room.Deep <= 0)
             return; // (nobody in there yet: nothing is hidden)
         try
         {
             _eye = eye;
-            _openings.Add(new Opening(centre, way, radius, room.Deep, room.Wide, aboard));
+            _openings.Add(new Opening(centre, way, radius, room.Deep, room.Wide));
             foreach (Entity who in passers)
             {
                 if (!_passers.TryGetValue(who.DEntity, out Passer? on))
                 {
-                    if (who.Gone() || !who.Data.TryGet<WorldTransform>(out WorldTransform at))
+                    if (who.Gone() || !places.Of(who, out WorldTransform at))
                         continue;
                     _passers[who.DEntity] = on = new Passer(who, at, new List<int>());
                 }
@@ -149,7 +148,9 @@ internal sealed class PassingEffects : IDisposable
             foreach (int i in on.Openings)
             {
                 Opening o = _openings[i];
-                if (GoneIn.Hidden(_eye - o.Centre, spot - o.Centre, o.Way, o.Radius, o.Deep, o.Wide, o.Aboard, slack))
+                // (Never as one of the crew: while their eyes are in the tunnel nothing is asked for here, and past the opening but beside
+                // the tunnel the shroud hides the hull from them as from anyone.)
+                if (GoneIn.Hidden(_eye - o.Centre, spot - o.Centre, o.Way, o.Radius, o.Deep, o.Wide, aboard: false, slack))
                 {
                     _toHide[effect] = on.Who;
                     break;

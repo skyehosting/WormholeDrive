@@ -1,0 +1,93 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "f69b4085-b765-5254-b67e-90637cfedef6",
+    "SubParts": {
+      "2a0805a7-df4b-53f2-abcd-2c951105aea9": "ba1c7576-76f0-5920-b087-79edb80f083a",
+      "e71de0ea-5f77-5ffd-982c-95a6481abef8": "d1f4e7c7-8fe3-557f-97a0-dc8a497d30ad"
+    },
+    "MeshPartsToHideWhenActive": [
+      {
+        "Key": "0470deb7-3307-52fd-87b1-3f989acf0a15",
+        "Value": "Fracture_02_Lies-BrushedMetal"
+      },
+      {
+        "Key": "b307bb3c-845a-5832-94e4-2acc9c89df41",
+        "Value": "Fracture_02_Lies-VesperOrange"
+      },
+      {
+        "Key": "6ba4ee31-74d1-5d98-9a7b-c3ab31ff1791",
+        "Value": "Fracture_04_Lies-BrushedMetal"
+      },
+      {
+        "Key": "da8ae42a-8eca-552d-a16d-1ffb924999b7",
+        "Value": "Fracture_04_Lies-VesperOrange"
+      },
+      {
+        "Key": "6350720e-bbfc-523d-8b50-99aacd206cae",
+        "Value": "Fracture_08_Lies-Chrome"
+      },
+      {
+        "Key": "3dfe3018-f325-5299-a208-fa7d266f4a6e",
+        "Value": "Fracture_08_Lies-Copper"
+      },
+      {
+        "Key": "512b3b0e-3bf4-5931-902b-db54acca00d6",
+        "Value": "Fracture_08_Lies-MetalDull"
+      },
+      {
+        "Key": "3e1b6bdd-5f13-51d4-90c3-f15a49c896ba",
+        "Value": "Fracture_08_Lies-VesperBlack"
+      },
+      {
+        "Key": "0aa5963d-d74d-59ba-8b16-da613ccb63f5",
+        "Value": "Fracture_08_Lies-VesperIron"
+      },
+      {
+        "Key": "9a6442d2-59cc-5862-b403-f5f3c67c47d3",
+        "Value": "Fracture_08_Lies-VesperOrange"
+      },
+      {
+        "Key": "6eb24fa1-c716-5a81-aee7-fd46eeb93c52",
+        "Value": "Fracture_08_Lies-VesperOrangeEdge"
+      },
+      {
+        "Key": "c135083c-4c91-5e5a-b394-79ee59576ff9",
+        "Value": "Moving_Lies-BrushedMetal"
+      },
+      {
+        "Key": "cf0f492a-6c90-53b9-84ac-f9cca5d58de2",
+        "Value": "Moving_Lies-Chrome"
+      },
+      {
+        "Key": "f4c4860c-f226-508b-8aeb-19e058d83742",
+        "Value": "Moving_Lies-Copper"
+      },
+      {
+        "Key": "e412e999-a9ba-5375-9aa5-adb3a386ebf6",
+        "Value": "Moving_Lies-MetalDull"
+      },
+      {
+        "Key": "280a4126-2bee-5720-8a5e-f50677c2168c",
+        "Value": "Moving_Lies-VesperBlack"
+      },
+      {
+        "Key": "b65f9aa1-5812-53ff-90da-c922c684f831",
+        "Value": "Moving_Lies-VesperIron"
+      },
+      {
+        "Key": "58ead131-020d-5ce3-aec7-1802dd496ff5",
+        "Value": "Moving_Lies-VesperOrange"
+      },
+      {
+        "Key": "167e5c1e-1641-57c3-a620-e12d760d6bcd",
+        "Value": "Moving_Lies-VesperOrangeEdge"
+      }
+    ]
+  }
+}

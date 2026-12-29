@@ -22,4 +22,7 @@ public readonly struct ExitCue(double openingSeconds, double spareSeconds)
     /// <summary>The least time a ship has to be in the tunnel, for its exit to be ready.</summary>
     /// <param name="exitAge">How long ago the exit began to open; below 0 if it hasn't.</param>
     public double Least(double exitAge) => Math.Max(0, Lead - Math.Max(0, exitAge));
+
+    /// <summary>How long a ship is in the tunnel: its trip, or longer where its exit isn't ready by then.</summary>
+    public double Inside(double tripSeconds, double exitAge) => Math.Max(tripSeconds, Least(exitAge));
 }

@@ -12,9 +12,10 @@
     <!-- 13, not latest: the game's code generators fail on newer language versions. -->
     <LangVersion>13</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.8.32</Version>
-    <!-- As 0.8.30: the game writes this into every message, and so all versions since then hear each other. Game\PluginVersion.cs says the real one. -->
-    <AssemblyVersion>0.8.30.0</AssemblyVersion>
+    <Version>0.13.13</Version>
+    <!-- Never raise this one. The game writes it into every message, and only a plugin with the same number or a higher one can read
+         the message: with it fixed, server and players hear each other whatever version each has. Game\PluginVersion.cs says the real one. -->
+    <AssemblyVersion>0.8.0.0</AssemblyVersion>
     <FileVersion>$(Version).0</FileVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -37,10 +38,11 @@
     <Game2Dir>$(SE2Bin)</Game2Dir>
   </PropertyGroup>
   <!-- What ships beside the DLL, so a plain build (the catalog's) lays out a working plugin: the block, its sounds, and the
-       one self-contained shader (WormholeContent\Shaders is generated from Shaders\ by tools/inline_shader.js). -->
+       two self-contained shaders (WormholeContent\Shaders is generated from Shaders\ by tools/inline_shader.js). -->
   <ItemGroup>
     <!-- (Include, not Update: .NET leaves files ending in "proj" out of a project by itself, and without this one the game has no blocks.) -->
     <None Include="WormholeContent\WormholeDrive.vrgproj" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="LICENSE;NOTICE;docs\0Harmony-LICENSE.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Update="WormholeContent\Content\**\*;WormholeContent\Shaders\**\*;Sounds\*.ogg" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="CheckContentShips" AfterTargets="Build">
@@ -50,10 +52,22 @@
     <Error Text="Space Engineers 2 not found at '$(Game2Dir)'. Copy Game2Dir.local.props.example to Game2Dir.local.props and put your Game2 folder in it." />
   </Target>
   <Import Project="SE2Core\SE2Core.targets" />
+  <!-- Where NuGet keeps its packages. A build that restores in the same go (msbuild -t:Restore;Build) doesn't know it yet: then it is where NuGet puts them. -->
+  <PropertyGroup>
+    <HarmonyFrom>$(NuGetPackageRoot)</HarmonyFrom>
+    <HarmonyFrom Condition="'$(HarmonyFrom)' == ''">$(NUGET_PACKAGES)</HarmonyFrom>
+    <HarmonyFrom Condition="'$(HarmonyFrom)' == ''">$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))/.nuget/packages</HarmonyFrom>
+  </PropertyGroup>
 
   <ItemGroup>
-    <!-- Match the Harmony SE2 Online ships (2.4.3): both plugins load together and Harmony is strong-named. -->
-    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+    <!-- Shipped with Harmony 2.4.3, compiled against 2.3.6. All plugins of a game share one Harmony, that of whichever is loaded first, and .NET
+         gives us that one only if it isn't older than what we were compiled against: against 2.4.3 the game didn't start for whoever had
+         SE2 Online before us in their list, which brings 2.4.2, and plugins made from the common template bring 2.3.6. A newer one than asked
+         for is taken. tools/loadcheck tries them all.
+         (By its path: asked for by name, any 0Harmony.dll that lies about in this folder would be compiled against instead.) -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" ExcludeAssets="compile" />
+    <PackageDownload Include="Lib.Harmony" Version="[2.3.6]" />
+    <Reference Include="$([MSBuild]::EnsureTrailingSlash('$(HarmonyFrom)'))lib.harmony/2.3.6/lib/net9.0/0Harmony.dll" Private="false" />
     <CompilerVisibleProperty Include="VRageBundleName" />
     <CompilerVisibleProperty Include="VRageBundleVersion" />
     <!-- The game's own generators write the saving, syncing and networking code of the block's component. -->
@@ -62,7 +76,7 @@
 
   <!-- Game assemblies: referenced in place, never copied. -->
   <ItemGroup>
-    <GameRef Include="VRage.Library;VRage.DCS;VRage.Core;VRage.Core.Game;VRage.Game;VRage.Game.Client;VRage.Physics;VRage.Multiplayer;VRage.Voxels;VRage.Voxels.Client;VRage.Render;VRage.Audio;VRage.UI;VRage.UI.Shared;Game2.Simulation;Game2.Game;Game2.Client;Avalonia.Base;Avalonia.Controls;Avalonia.Markup" />
+    <GameRef Include="VRage.Library;VRage.DCS;VRage.Core;VRage.Core.Game;VRage.Game;VRage.Game.Client;VRage.Physics;VRage.Multiplayer;VRage.Voxels;VRage.Voxels.Client;VRage.Render;VRage.Audio;VRage.UI;VRage.UI.Shared;Game2.Simulation;Game2.Game;Game2.Client;Avalonia.Base;Avalonia.Controls;Avalonia.Markup;Vortice.Direct3D12;SharpGen.Runtime" />
     <Reference Include="@(GameRef)">
       <HintPath>$(Game2Dir)\%(Identity).dll</HintPath>
       <Private>false</Private>
@@ -71,7 +85,9 @@
 
 
   <ItemGroup>
-    <!-- The shader the renderer uses (WormholeShaders.cs). In the DLL, so it can't be missing or of another version. -->
+    <!-- The shaders the renderer uses (WormholeShaders.cs). In the DLL, so they can't be missing or of another version. -->
     <EmbeddedResource Include="WormholeContent\Shaders\Wormhole\WormholePixel.hlsl" LogicalName="WormholePixel.hlsl" />
+    <EmbeddedResource Include="WormholeContent\Shaders\Wormhole\WormholeGlass.hlsl" LogicalName="WormholeGlass.hlsl" />
+    <EmbeddedResource Include="WormholeContent\Shaders\Wormhole\DriveLight.hlsl" LogicalName="DriveLight.hlsl" />
   </ItemGroup>
 </Project>

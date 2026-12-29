@@ -32,13 +32,18 @@ static class Harness {
     var sets = host.Engine.Get<DefinitionSetManagerEngineComponent>();
     Console.WriteLine("sets: " + string.Join(", ", sets.AvailableDefinitionSets));
     Probe.Merged(sets);
-    foreach (var s in new[] { "Core", "World" }) {
+    IDefinitionSet Push(string s) {
       var b = ServiceLocatorContext.Builder.Create(default(ReadOnlySpan<object>));
       foreach (var c in host.Engine.Components) if (c is IDefinitionLoadingServiceProvider sp) sp.AddServices(ref b);
       GameServices.Add(host, ref b);
       var t = sets.PushDefinitionSetAsync(s, new Keen.VRage.Library.Serialization.ObjectBuilders.ObjectBuilderLoadingContext(b)); var sw = System.Diagnostics.Stopwatch.StartNew();
       while (!t.IsCompleted && sw.Elapsed.TotalMinutes < 5) { host.UpdateQueue.ProcessQueue(); Thread.Sleep(2); }
-      try { var set = t.GetAwaiter().GetResult(); Console.WriteLine($"PUSHED {s} in {sw.Elapsed.TotalSeconds:0.0}s"); if (s == "Core") Probe.Core(); else { Probe.World(); DriveProbe.Run(); EscortProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1]))); } }
+      var set = t.GetAwaiter().GetResult(); Console.WriteLine($"PUSHED {s} in {sw.Elapsed.TotalSeconds:0.0}s"); return set;
+    }
+    foreach (var s in new[] { "Core", "World" }) {
+      try { var set = Push(s); if (s == "Core") Probe.Core(); else { SavedProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1]))); Probe.World(); OurDrive.Count(); MovingProbe.Run(); HungProbe.Run(); PlacedColourProbe.Run(); DriveProbe.Run(); SurvivalProbe.Run(); BlockSheetProbe.Run(); PortProbe.Run(); BalanceReport.Run(); ModelReport.Run(Path.GetDirectoryName(Path.GetFullPath(extra[0]))); EscortProbe.Run(System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[1])));
+          // (Last: as for a world with other mods, all of the game's definitions are thrown away and made anew.)
+          CostProbe.Run(() => { IDisposable old = null; Singleton<DefinitionManager>.Instance.PopDefinitionSet(set, d => old = d); old?.Dispose(); Push(s); }); } }
       catch (Exception e) { Console.WriteLine($"PUSH {s} FAILED: " + e.ToString()[..Math.Min(6000, e.ToString().Length)]); break; }
     }
     Log.Default?.Flush(); Console.Out.Flush();

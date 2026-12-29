@@ -2,7 +2,9 @@ using Keen.Game2.Simulation.GameSystems.EntityConfigurators;
 using Keen.Game2.Simulation.WorldObjects.CubeBlocks;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids.ResourceDistribution.Resources;
+using Keen.VRage.Core;
 using Keen.VRage.Core.Game.Components;
+using Keen.VRage.Core.Game.Data;
 using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.DCS.Accessors;
 using Keen.VRage.Library.Reflection.DependencyInjections;
@@ -13,7 +15,7 @@ using Keen.VRage.Library.Utils;
 
 namespace WormholeDrive.Game.Drive;
 
-public enum DriveOrder { None, Open, Close, ChargeNow, Escorts, Block, OpenBackwards, Heat, Ice, Hydrogen, Drain, TryAlarm }
+public enum DriveOrder { None, Open, Close, ChargeNow, Escorts, Block, OpenBackwards, Heat, Ice, Hydrogen, Drain, TryAlarm, OpenAhead }
 
 /// <summary>
 /// The wormhole drive block. It holds the drive's settings and charge, and draws power to fill itself; the server's
@@ -39,6 +41,8 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     public float JumpKm { get; set; } = 500f;
     /// <summary>How long its wormholes stand open, in seconds; 0: as the server's rules have it.</summary>
     public float OpenSeconds { get; set; }
+    /// <summary>How many times as wide as the ship its pilot wants the wormhole; 0: as the rules have it (<see cref="Rules.WormholeConfig.MouthFor"/>).</summary>
+    public float WormholeScale { get; set; }
     /// <summary>Its wormholes start to close as soon as a ship is through.</summary>
     public bool CloseBehind { get; set; }
     /// <summary>The lights of ships near its wormholes flicker and dim as they tear open.</summary>
@@ -47,6 +51,8 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     public Rules.CoolantKind? Coolant { get; set; }
     /// <summary>Whether it turns to the other one when that runs out.</summary>
     public bool BackupCoolant { get; set; } = true;
+    /// <summary>On a station: with no coolant left it shuts its gate and itself down, before its core goes critical.</summary>
+    public bool Failsafe { get; set; } = true;
     public float GateMetres { get; set; } = 25f;
     public string GateId { get; private set; } = "";
     public string PartnerId { get; set; } = "";
@@ -61,6 +67,9 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     public System.Collections.Concurrent.ConcurrentQueue<(string Rule, bool On)> Switched { get; } = new();
     /// <summary>The player wants to see where the gate would stand. The server shows it and sets this back.</summary>
     public bool ShowGate { get; set; }
+    /// <summary>How often the players near are told so, and how often its buttons are answered: ten times a second each, as often as the requests by name (<see cref="Rules.RequestLimit"/>).</summary>
+    public Rules.Pace GatePace { get; } = new(0.1);
+    public Rules.Pace OrderPace { get; } = new(0.1);
 
     /// <summary>What the drive was last asked to do from its panel or a hotbar. The server takes it on its next update.</summary>
     public DriveOrder Order { get; set; }
@@ -70,19 +79,45 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
     public string Status { get; set; } = "";
     public string[] Destinations { get; set; } = [];
 
-    // The ids of our blocks' definitions (tools/content/block_defs.py prints them).
-    private static readonly Guid SmallBlock = new("f108d06b-7190-585c-b475-33f41c1d53b9"), StationBlock = new("8ba92829-7cc3-5733-a75e-ef09be0d8435"), LargeBlock = new("c669c459-2221-5805-8a6e-1c88c00051d0");
+    /// <summary>
+    /// The IDs of our blocks' definitions (tools/content/block_defs.py prints them) and what size each is. A size may stand here twice: the older look of
+    /// a generator that stays in the content for the worlds it stands in is of the same size as the present one (docs/DEVELOPING.md).
+    /// </summary>
+    public static readonly IReadOnlyList<(Rules.DriveSize Size, Guid Block)> Blocks =
+    [
+        (Rules.DriveSize.Large, new("c669c459-2221-5805-8a6e-1c88c00051d0")), (Rules.DriveSize.Small, new("f108d06b-7190-585c-b475-33f41c1d53b9")),
+        (Rules.DriveSize.Station, new("8ba92829-7cc3-5733-a75e-ef09be0d8435")), (Rules.DriveSize.Performance, new("49f5f641-f303-5286-8034-8a0a2451903f")),
+        (Rules.DriveSize.Industrial, new("fd34c178-cd22-5962-b370-a7785504a5d8")), (Rules.DriveSize.Military, new("b974a323-838b-5060-a5ba-2109d213a8da")),
+        (Rules.DriveSize.PrototechPerformance, new("5d086a02-97d8-5e13-90e7-40f3ce03391e")), (Rules.DriveSize.PrototechIndustrial, new("29c38b30-5e5e-57df-86b3-f85dfe254c58")),
+        (Rules.DriveSize.PrototechMilitary, new("97efdf15-b14d-56ff-bc0a-0f61d38a217d")), (Rules.DriveSize.StationCage, new("99096d42-36ec-5b7c-8543-e2ca52176460")),
+        (Rules.DriveSize.StationVessel, new("c90e7182-8b7c-5327-afbc-9cf63ffa2959")), (Rules.DriveSize.StationWall, new("1d897d5e-73ea-51c4-9024-a828eba75f91")),
+    ];
+    private static readonly Dictionary<Guid, Rules.DriveSize> Sizes = Blocks.ToDictionary(b => b.Block, b => b.Size);
 
-    public static Guid BlockOf(Rules.DriveSize size) => size switch { Rules.DriveSize.Small => SmallBlock, Rules.DriveSize.Station => StationBlock, _ => LargeBlock };
+    /// <summary>None for a block that is not ours.</summary>
+    public static Rules.DriveSize? SizeOf(Guid block) => Sizes.TryGetValue(block, out Rules.DriveSize size) ? size : null;
 
-    public Rules.DriveSize Size => _block.Definition.Guid == SmallBlock ? Rules.DriveSize.Small : _block.Definition.Guid == StationBlock ? Rules.DriveSize.Station : Rules.DriveSize.Large;
+    public Rules.DriveSize Size => SizeOf(_block.Definition.Guid) ?? Rules.DriveSize.Large;
+
+    /// <summary>What is seen of it, if its model is one of our own with lights.</summary>
+    public Rules.DriveLook? Look => Rules.DriveLook.Of(Size);
+
+    /// <summary>Where it is in the grid it is built into: the same in every game.</summary>
+    public Vector3D InGrid
+    {
+        get
+        {
+            WorldTransform grid = Grid.Entity.Data.GetWorldTransform();
+            return Vector3D.Transform(Entity.Data.GetWorldTransform().Position - grid.Position, Quaternion.Inverse(grid.Orientation));
+        }
+    }
 
     public bool IsServerCopy => _server.IsServer;
     public Session World => Session;
     public PowerableBlockComponent Block => _block;
     public CubeGridComponent Grid => _block.Grid;
     public bool Working => _block.Working;
-    public string Name => string.IsNullOrEmpty(_block.DisplayName.RawText) ? _block.Definition.LocalizableBlockTypeDisplayName.EvaluateText() : _block.DisplayName.EvaluateText();
+    public string Name => Rules.OneLine.Of(string.IsNullOrEmpty(_block.DisplayName.RawText) ? _block.Definition.LocalizableBlockTypeDisplayName.EvaluateText() : _block.DisplayName.EvaluateText());
     /// <summary>It holds more than it has room for, and asks for nothing until that is used up.</summary>
     public bool Brimful { get; set; }
     /// <summary>Something it goes by was changed in its panel, or its charge all at once: what the panel says is worked out again at once.</summary>
@@ -105,8 +140,8 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
         CooldownLeft = ob.CooldownLeft;
         GatePlace = new Rules.GatePlace(ob.GateRight, ob.GateUp, ob.GateAhead, ob.GateTurn).Sane();
         Heat = new Rules.HeatState(ob.Heat, ob.HeatClimb, ob.HeatTripped, ob.HeatLoad > 0 ? ob.HeatLoad : 1);
-        (OpenSeconds, CloseBehind, LightFlicker) = (ob.OpenSeconds, ob.CloseBehind, !ob.NoLightFlicker);
-        (Coolant, BackupCoolant) = (Rules.CoolantPlan.Named(ob.Coolant), !ob.NoBackupCoolant);
+        (OpenSeconds, WormholeScale, CloseBehind, LightFlicker) = (ob.OpenSeconds, ob.WormholeScale, ob.CloseBehind, !ob.NoLightFlicker);
+        (Coolant, BackupCoolant, Failsafe) = (Rules.CoolantPlan.Named(ob.Coolant), !ob.NoBackupCoolant, !ob.NoFailsafe);
         Alarm = Rules.AlarmSounds.Find(ob.Alarm).Name;
     }
 
@@ -123,8 +158,8 @@ public partial class WormholeDriveComponent : GameComponent, IInSceneListener
         (ob.GateRight, ob.GateUp, ob.GateAhead, ob.GateTurn) = (GatePlace.Right, GatePlace.Up, GatePlace.Ahead, GatePlace.Turn);
         ob.Alarm = Alarm;
         (ob.Heat, ob.HeatClimb, ob.HeatTripped, ob.HeatLoad) = (Heat.Degrees, Heat.Climb, Heat.Tripped, Heat.Hot ? Heat.Load : 1);
-        (ob.OpenSeconds, ob.CloseBehind, ob.NoLightFlicker) = (OpenSeconds, CloseBehind, !LightFlicker);
-        (ob.Coolant, ob.NoBackupCoolant) = (Coolant is { } kind ? Rules.CoolantPlan.Name(kind) : "", !BackupCoolant);
+        (ob.OpenSeconds, ob.WormholeScale, ob.CloseBehind, ob.NoLightFlicker) = (OpenSeconds, WormholeScale, CloseBehind, !LightFlicker);
+        (ob.Coolant, ob.NoBackupCoolant, ob.NoFailsafe) = (Coolant is { } kind ? Rules.CoolantPlan.Name(kind) : "", !BackupCoolant, !Failsafe);
     }
 
     /// <summary>A copied or pasted drive keeps the name of the original: give it its own.</summary>

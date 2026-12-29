@@ -24,6 +24,14 @@ public class UpdateKeepsSettingsTests
             "Station": { "Needed": { "Ultra-Resistant Plate": 50, "Gravity Core": 12 }, "Finishing": { "Ultra-Resistant Plate": 30 } } } }
         """;
 
+    /// <summary>The gates between NPC stations stand as the mod comes. A file that has them off keeps them off.</summary>
+    [Theory]
+    [InlineData("{}", true)]
+    [InlineData("""{ "FileVersion": 19, "StationGateNetwork": false }""", false)]
+    [InlineData("""{ "FileVersion": 19, "StationGateNetwork": true }""", true)]
+    public void Gates_between_NPC_stations_stand_unless_the_file_says_not(string file, bool stand) =>
+        Assert.Equal(stand, WormholeConfig.Parse(WormholeConfig.Parse(file).ToJson()).StationGateNetwork);
+
     [Fact]
     public void Nothing_in_an_older_file_is_changed_whichever_version_wrote_it()
     {
@@ -38,7 +46,10 @@ public class UpdateKeepsSettingsTests
             JsonObject after = Object(WormholeConfig.Parse(before.ToJsonString(), out bool updated).ToJson());
             Assert.True(updated);
             foreach ((string name, JsonNode? value) in before)
-                if (name != "FileVersion")
+                if (name == "Recipes") // (drives that came later are added there)
+                    foreach ((string drive, JsonNode? cost) in value!.AsObject())
+                        Assert.True(JsonNode.DeepEquals(cost, after[name]![drive]), $"version {version}, {drive}: {cost?.ToJsonString()} became {after[name]![drive]?.ToJsonString()}");
+                else if (name != "FileVersion" && !MovedSettings.Gone.Contains(name)) // (those: MovedSettingsTests)
                     Assert.True(JsonNode.DeepEquals(value, after[name]), $"version {version}, {name}: {value?.ToJsonString()} became {after[name]?.ToJsonString()}");
             Assert.Equal(newest, (int)after["FileVersion"]!);
         }
@@ -79,6 +90,22 @@ public class UpdateKeepsSettingsTests
     }
 
     [Fact]
+    public void Comments_of_an_older_version_are_written_anew_once_and_the_values_stay()
+    {
+        var format = new JsonSerializerOptions { WriteIndented = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
+        string now = new EffectSettings { TunnelWeb = 5, Dust = 0.5f }.ToJson(format);
+        string old = now.Replace("How bright and blue the tunnel is", "How bright the Citizen tunnel is", StringComparison.Ordinal);
+        Assert.NotEqual(now, old);
+        Assert.True(NewSettings.OldNotesIn(old, now));
+        string after = JsonSerializer.Deserialize<EffectSettings>(old, format)!.ToJson(format);
+        Assert.Equal(now, after); // (5 and 0.5 as they had them)
+        Assert.False(NewSettings.OldNotesIn(after, now));
+        Assert.False(NewSettings.OldNotesIn(after.Replace("\n", "\r\n", StringComparison.Ordinal), now));
+        string bare = string.Join('\n', old.Split('\n').Where(l => !l.TrimStart().StartsWith("//", StringComparison.Ordinal)));
+        Assert.False(NewSettings.OldNotesIn(bare, now)); // whoever took them out keeps it so
+    }
+
+    [Fact]
     public void What_is_new_is_added_and_a_second_start_changes_nothing()
     {
         string once = WormholeConfig.Parse(From0725).ToJson();
@@ -92,11 +119,11 @@ public class UpdateKeepsSettingsTests
     [Fact]
     public void Values_the_mod_holds_in_range_are_still_written_as_typed()
     {
-        const string file = """{ "FileVersion": 18, "CruiseSpeed": 250, "ShipMaxKm": 500000, "Cooling": "water", "DarkDamageLeast": 0.7, "DarkDamageMost": 0.2 }""";
+        const string file = """{ "FileVersion": 18, "CruiseSpeed": 250, "StationMaxKm": 500000, "Cooling": "water", "DarkDamageLeast": 0.7, "DarkDamageMost": 0.2 }""";
         WormholeConfig asWritten = WormholeConfig.AsWritten(file, out bool updated, out _);
         Assert.True(updated);
         JsonObject after = Object(asWritten.ToJson());
-        Assert.Equal((250.0, 500000.0, "water", 0.7, 0.2), ((double)after["CruiseSpeed"]!, (double)after["ShipMaxKm"]!, (string)after["Cooling"]!, (double)after["DarkDamageLeast"]!, (double)after["DarkDamageMost"]!));
+        Assert.Equal((250.0, 500000.0, "water", 0.7, 0.2), ((double)after["CruiseSpeed"]!, (double)after["StationMaxKm"]!, (string)after["Cooling"]!, (double)after["DarkDamageLeast"]!, (double)after["DarkDamageMost"]!));
         Assert.Equal(new WormholeConfig().FileVersion, (int)after["FileVersion"]!);
         WormholeConfig inUse = asWritten.Sane(); // (in use they are held in range)
         Assert.True(inUse.DarkDamageLeast <= inUse.DarkDamageMost);

@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Keen.VRage.Library.Mathematics;
 
 namespace WormholeDrive.Rules;
@@ -13,6 +14,50 @@ public sealed record TripNote(double Entered, double Seconds, double Cruise, dou
     /// <summary>It was held steady in its lane (the ShipsSway setting off): it neither swayed nor leant, so how it is turned has no lean
     /// in it to take off. A note written before 0.8.23 doesn't say so: then it swayed.</summary>
     public bool Still { get; init; }
+    /// <summary>The bends of its way round planets. Left out for a straight one, as it was before 0.9.2.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Bend[]? Round { get; init; }
+    /// <summary>The way its entrance leads, along which its lane lies: not the way its exit leads, which may be another. Null in a note
+    /// written before 0.9.0.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Spot? Way { get; init; }
+    /// <summary>The names (GateId) of the one or two drives whose tunnel it is in, so that it is still theirs after the world was loaded
+    /// again. Null in one without a drive, and in a note written before 0.9.0.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? Owners { get; init; }
+    /// <summary>Its tunnel is a gate's between two stations, or lies behind one.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool OwnersGate { get; init; }
+    /// <summary>The kind of drive that opened its tunnel. Null in an older note: see <see cref="Drive"/>. (How long the trip itself
+    /// takes is written down: <see cref="Seconds"/>.)</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DriveSize? Kind { get; init; }
+    /// <summary>The same, and for an older note what it most likely was: a station's behind a gate or where no drive is named, else a large one.</summary>
+    [JsonIgnore]
+    public DriveSize Drive => Kind ?? (OwnersGate || Owners is not { Length: > 0 } ? DriveSize.Station : DriveSize.Large);
+    /// <summary>The place its wormhole was opened to. Null: straight ahead, and in a note written before 0.9.2.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GoalNote? Goal { get; init; }
+    /// <summary>Where across the entrance (X) and up (Y) from its middle it went in, to come out there (<see cref="PlaceAcross"/>). Null: it comes out
+    /// through the middle, as one with a note written before 0.9.6 does.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Spot? Aside { get; init; }
+    /// <summary>Where on the way that all in its tunnel fly its trip began, and which way that was (<see cref="SharedWay"/>): it flies on along the same one.
+    /// Null in a note written before 0.13.6: then it has a way of its own.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? Begins { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Route { get; init; }
+    /// <summary>Its tunnel was ended with it inside, and this is where it comes out: written down in the moment that was decided, so that a
+    /// save made before it is out brings it out there too, and not at the exit. Null: it is on its way as planned.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Spot? DropAt { get; init; }
+    /// <summary>The way it faces there.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Spot? DropAxis { get; init; }
+    /// <summary>What ended it: a word of <see cref="Rules.DropWhy"/>.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DropWhy { get; init; }
     public Course Course => new(Home, Behind, Seconds, Wide, Size, Seed) { SpeedIn = SpeedIn, SpeedOut = SpeedOut };
     /// <summary>Where it is along its lane so long after the tunnel was dug.</summary>
     public double Along(double since) => Cruise * since + Course.Along(since - Entered, free: false);

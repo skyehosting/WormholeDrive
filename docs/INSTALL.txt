@@ -1,4 +1,4 @@
-WORMHOLEDRIVE - wormhole jump drives for Space Engineers 2
+WORMHOLEDRIVE - wormhole generators (jump drives) for Space Engineers 2
 ==========================================================
 Website and full install guide: https://skyehosting.github.io/WormholeDrive/
 Wiki, with every setting explained: https://skyehosting.github.io/WormholeDrive/wiki.html
@@ -22,9 +22,13 @@ PLAYERS
 -----------------------------------------------------------------------------
   1. Close the game.
   2. Extract so that  C:\SE2Plugins\WormholeDrive\WormholeDrive.dll  exists.
-  3. SE2 Plugin Loader -> Add Plugin -> pick that WormholeDrive.dll
+  3. SE2 Plugin Loader: ONLY ONE WormholeDrive may be in the list. If you have
+     the catalog's ("Immersive Wormholes"), remove that one first: it is the
+     same mod, and with two of them the game doesn't start.
+     Then Add Plugin -> pick that WormholeDrive.dll
      (for multiplayer, keep SE2 Online enabled too).
-  4. Start the game. G menu -> search "wormhole" -> Wormhole Jump Drive.
+  4. Start the game. G menu -> search "wormhole", or a class: "performance",
+     "industrial", "military", "prototech".
   On a server, every rule comes from the server; you set nothing locally.
 
 -----------------------------------------------------------------------------
@@ -46,7 +50,8 @@ WormholeDrive.dll (no spaces in the path).
   Game panels (Pterodactyl and similar) - in front of the startup command:
       env DOTNET_STARTUP_HOOKS=/home/container/WormholeDrive/WormholeDrive.dll ./Y51_SE2Online.DedicatedServer start
 
-  Windows: see the website's install section.
+  Windows needs a different way. The steps are on GitHub:
+      https://github.com/skyehosting/WormholeDrive#windows-dedicated-servers
 
   Check the server log: "[WormholeDrive] ... loaded", the blocks added, and
   "Wormholes running in this world." A wrong path stops the server at once with
@@ -57,11 +62,45 @@ WormholeDrive.dll (no spaces in the path).
 -----------------------------------------------------------------------------
 UPDATES
 -----------------------------------------------------------------------------
+COMING FROM 0.8.32, OR ANYTHING BEFORE 0.13.0: COPY YOUR WORLD FIRST, its whole
+folder, and config.json. Once this version has saved a world with a wormhole
+generator in it, an old one or a new one, those versions can't open it any more.
+Going back takes the copy of the world, the old config.json and the old
+WormholeDrive folder together.
+
+To update, close the game (or stop the server) and replace the whole
+WormholeDrive folder. Worlds keep their generators through updates: when one gets
+a new look, those you have built show it. Should an update put a new block in the
+place of an old one, your worlds, ships and blueprints change over as they are
+loaded, with the place, the settings, the paint and the owner they had.
+
 A server writes to its console and log, and players get an in-game notice, when a
 newer release is out (checked on GitHub every 12 hours; nothing but the request is
-sent). Turn it off with "CheckForUpdates": false in config.json (server) or
+sent). Update the server first, then every player: all need the same version.
+Turn the notice off with "CheckForUpdates": false in config.json (server) or
 effects.json (player).
 
-Trouble? Send the newest log:
+-----------------------------------------------------------------------------
+TROUBLE
+-----------------------------------------------------------------------------
+The game doesn't start: look at the game's own log. Ours may not exist.
+      %APPDATA%\SpaceEngineers2\Temp\Logs\  the newest SpaceEngineers2_*.log
+  - "Plugin NOT loaded": WormholeDrive is in the list twice, or its path is
+    wrong. (The game says "Invalid arguments" then, in a box that can lie
+    behind the start picture: press Alt+Tab.)
+  - "0Harmony": another plugin brought an older version of that file, which all
+    plugins share. Put WormholeDrive at the top of the list, and update both.
+
+The game starts, but no generator does anything: our log says "There are no
+wormholes in this game", and what to do. Your generators are kept meanwhile.
+Don't save under a new name until then, and don't go on from an autosave made
+then: such a save doesn't hold who was in a tunnel, nor the lists of places.
+
+Asking for help? Send the newest log. Copy it right away, the game keeps only a
+few of its own.
   player:  %APPDATA%\SpaceEngineers2\WormholeDrive\
+           and, if the game didn't start, the game's own (above)
   server:  <server>/profile/WormholeDrive/
+
+WormholeDrive is free software under the GNU GPL v3 (see LICENSE).
+Source code: https://github.com/skyehosting/WormholeDrive

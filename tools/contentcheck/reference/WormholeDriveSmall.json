@@ -1,0 +1,1408 @@
+{
+  "Block": "WormholeDriveSmall",
+  "Box": [
+    -4,
+    -4,
+    -4,
+    5,
+    5,
+    5
+  ],
+  "Cells": [
+    [
+      -4,
+      -4,
+      -4,
+      5,
+      5,
+      5
+    ]
+  ],
+  "Mass": 1902.3666,
+  "MaxHealth": 1521.8933,
+  "Price": [
+    "Vanilla\\Components\\Hi-Tech\\UltraResistantPlate\\Ultra-resistantPlateItem Base_Client_FloatingObjectItem.def x8",
+    "Vanilla\\Components\\Complex\\GravityCore\\GravityCoreItem Base_Client_FloatingObjectItem.def x1",
+    "Vanilla\\Components\\Hi-Tech\\Mainframe\\MainframeItem Base_Client_FloatingObjectItem.def x2",
+    "Vanilla\\Components\\Hi-Tech\\IonAccelerator\\IonAcceleratorItem Base_Client_FloatingObjectItem.def x1",
+    "Vanilla\\Components\\Hi-Tech\\AdvancedCompressor\\AdvancedCompressorItem Base_Client_FloatingObjectItem.def x1",
+    "Vanilla\\Components\\Complex\\Laser\\LaserItem Base_Client_FloatingObjectItem.def x2",
+    "Vanilla\\Components\\Refined\\Superconductor\\SuperconductorItem Base_Client_FloatingObjectItem.def x4",
+    "Vanilla\\Components\\Hi-Tech\\UltraResistantPlate\\Ultra-resistantPlateItem Base_Client_FloatingObjectItem.def x4"
+  ],
+  "Pcu": 100,
+  "WorksFrom": 0.826087,
+  "Faces": {
+    "Backward": [
+      {
+        "Box": [
+          -3,
+          4,
+          5,
+          -2,
+          4,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -3,
+          5,
+          5,
+          -3,
+          5,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -4,
+          -3,
+          5,
+          -4,
+          5,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -1,
+          4,
+          5,
+          4,
+          5,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          -2,
+          5,
+          5,
+          -2,
+          5,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          5,
+          5,
+          -3,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          5,
+          -2,
+          5,
+          5,
+          5,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          -3,
+          -3,
+          5,
+          0,
+          -3,
+          5
+        ],
+        "Piece": "Fracture06"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          5,
+          0,
+          -4,
+          5
+        ],
+        "Piece": "Fracture06"
+      }
+    ],
+    "Down": [
+      {
+        "Box": [
+          3,
+          -4,
+          -4,
+          5,
+          -4,
+          -3
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -3,
+          -4,
+          -4,
+          -3
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -4,
+          -3,
+          -4,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -2,
+          -4,
+          -4,
+          2,
+          -4,
+          -4
+        ],
+        "Piece": "Fracture03"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          5,
+          5,
+          -4,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          -3,
+          -4,
+          5,
+          0,
+          -4,
+          5
+        ],
+        "Piece": "Fracture06"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          4,
+          -4,
+          -4,
+          5
+        ],
+        "Piece": "Fracture06"
+      },
+      {
+        "Box": [
+          -1,
+          -4,
+          0,
+          2,
+          -4,
+          0
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          -2,
+          -4,
+          -1,
+          2,
+          -4,
+          -1
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          -3,
+          -4,
+          -3,
+          2,
+          -4,
+          -2
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          0,
+          -4,
+          1,
+          2,
+          -4,
+          1
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          2,
+          2,
+          -4,
+          3
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          2,
+          -4,
+          4,
+          2,
+          -4,
+          4
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          3,
+          -4,
+          -2,
+          3,
+          -4,
+          4
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          4,
+          -4,
+          -1,
+          5,
+          -4,
+          4
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          -1,
+          -4,
+          1,
+          -1,
+          -4,
+          4
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          -2,
+          -4,
+          0,
+          -2,
+          -4,
+          4
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          -3,
+          -4,
+          -1,
+          -3,
+          -4,
+          4
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -2,
+          -4,
+          -4,
+          3
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          0,
+          -4,
+          2,
+          0,
+          -4,
+          4
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          4,
+          1,
+          -4,
+          4
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          4,
+          -4,
+          -2,
+          5,
+          -4,
+          -2
+        ],
+        "Piece": "Fracture12"
+      }
+    ],
+    "Forward": [
+      {
+        "Box": [
+          1,
+          4,
+          -4,
+          4,
+          4,
+          -4
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          2,
+          -3,
+          -4,
+          2,
+          -3,
+          -4
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          2,
+          5,
+          -4,
+          4,
+          5,
+          -4
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          3,
+          -4,
+          -4,
+          5,
+          -3,
+          -4
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          5,
+          -2,
+          -4,
+          5,
+          5,
+          -4
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          -2,
+          -3,
+          -4,
+          -2,
+          -3,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -3,
+          4,
+          -4,
+          0,
+          5,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          -2,
+          -4,
+          -4,
+          5,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -4,
+          -3,
+          -3,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          1,
+          5,
+          -4,
+          1,
+          5,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -1,
+          -3,
+          -4,
+          1,
+          -3,
+          -4
+        ],
+        "Piece": "Fracture03"
+      },
+      {
+        "Box": [
+          -2,
+          -4,
+          -4,
+          2,
+          -4,
+          -4
+        ],
+        "Piece": "Fracture03"
+      }
+    ],
+    "Left": [
+      {
+        "Box": [
+          -4,
+          -1,
+          -4,
+          -4,
+          5,
+          -4
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          -2,
+          -2,
+          -4,
+          -1,
+          -2
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -4,
+          -4,
+          -2,
+          -3
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          2,
+          -2,
+          -4,
+          2,
+          -2
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          3,
+          -3,
+          -4,
+          5,
+          -2
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -4,
+          -1,
+          5,
+          -4,
+          2,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -4,
+          -3,
+          4,
+          -4,
+          -2,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -4,
+          3,
+          4,
+          -4,
+          5,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          4,
+          -4,
+          -4,
+          5
+        ],
+        "Piece": "Fracture06"
+      },
+      {
+        "Box": [
+          -4,
+          4,
+          3,
+          -4,
+          4,
+          3
+        ],
+        "Piece": "Fracture08"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          -1,
+          -4,
+          5,
+          3
+        ],
+        "Piece": "Fracture08"
+      },
+      {
+        "Box": [
+          -4,
+          -3,
+          3,
+          -4,
+          -3,
+          3
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -1,
+          -4,
+          -4,
+          3
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -2,
+          -4,
+          -3,
+          -2
+        ],
+        "Piece": "Fracture10"
+      },
+      {
+        "Box": [
+          -4,
+          -1,
+          2,
+          -4,
+          -1,
+          3
+        ],
+        "Piece": "Fracture13"
+      },
+      {
+        "Box": [
+          -4,
+          -2,
+          3,
+          -4,
+          -2,
+          3
+        ],
+        "Piece": "Fracture13"
+      },
+      {
+        "Box": [
+          -4,
+          2,
+          2,
+          -4,
+          2,
+          3
+        ],
+        "Piece": "Fracture13"
+      },
+      {
+        "Box": [
+          -4,
+          3,
+          0,
+          -4,
+          3,
+          3
+        ],
+        "Piece": "Fracture13"
+      },
+      {
+        "Box": [
+          -4,
+          -2,
+          -1,
+          -4,
+          -1,
+          -1
+        ],
+        "Piece": "Fracture14"
+      },
+      {
+        "Box": [
+          -4,
+          -2,
+          0,
+          -4,
+          -2,
+          2
+        ],
+        "Piece": "Fracture14"
+      },
+      {
+        "Box": [
+          -4,
+          2,
+          -1,
+          -4,
+          3,
+          -1
+        ],
+        "Piece": "Fracture14"
+      }
+    ],
+    "Right": [
+      {
+        "Box": [
+          5,
+          -1,
+          -4,
+          5,
+          5,
+          -4
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          -4,
+          5,
+          -2,
+          -3
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          5,
+          3,
+          -3,
+          5,
+          5,
+          -3
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          5,
+          5,
+          2,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          5,
+          3,
+          4,
+          5,
+          4,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          5,
+          5,
+          3,
+          5,
+          5,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          5,
+          5,
+          -1,
+          5,
+          5,
+          2
+        ],
+        "Piece": "Fracture07"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          -1,
+          5,
+          -4,
+          4
+        ],
+        "Piece": "Fracture09"
+      },
+      {
+        "Box": [
+          5,
+          -1,
+          2,
+          5,
+          -1,
+          3
+        ],
+        "Piece": "Fracture11"
+      },
+      {
+        "Box": [
+          5,
+          -2,
+          1,
+          5,
+          -2,
+          4
+        ],
+        "Piece": "Fracture11"
+      },
+      {
+        "Box": [
+          5,
+          -3,
+          3,
+          5,
+          -3,
+          4
+        ],
+        "Piece": "Fracture11"
+      },
+      {
+        "Box": [
+          5,
+          -2,
+          -1,
+          5,
+          -1,
+          -1
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          -2,
+          0,
+          5,
+          -2,
+          0
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          -2,
+          5,
+          -1,
+          -2
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          2,
+          -2,
+          5,
+          3,
+          -1
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          2,
+          2,
+          5,
+          2,
+          3
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          3,
+          0,
+          5,
+          3,
+          3
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          4,
+          -2,
+          5,
+          5,
+          -2
+        ],
+        "Piece": "Fracture12"
+      },
+      {
+        "Box": [
+          5,
+          4,
+          3,
+          5,
+          4,
+          3
+        ],
+        "Piece": "Fracture12"
+      }
+    ],
+    "Up": [
+      {
+        "Box": [
+          2,
+          5,
+          -4,
+          5,
+          5,
+          -3
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          3,
+          5,
+          -2,
+          4,
+          5,
+          -2
+        ],
+        "Piece": "Fracture01"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          -4,
+          1,
+          5,
+          -2
+        ],
+        "Piece": "Fracture02"
+      },
+      {
+        "Box": [
+          -2,
+          5,
+          4,
+          -2,
+          5,
+          4
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          4,
+          -3,
+          5,
+          5
+        ],
+        "Piece": "Fracture04"
+      },
+      {
+        "Box": [
+          -1,
+          5,
+          3,
+          5,
+          5,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          -2,
+          5,
+          5,
+          -2,
+          5,
+          5
+        ],
+        "Piece": "Fracture05"
+      },
+      {
+        "Box": [
+          0,
+          5,
+          1,
+          0,
+          5,
+          2
+        ],
+        "Piece": "Fracture07"
+      },
+      {
+        "Box": [
+          1,
+          5,
+          0,
+          1,
+          5,
+          2
+        ],
+        "Piece": "Fracture07"
+      },
+      {
+        "Box": [
+          2,
+          5,
+          -2,
+          2,
+          5,
+          2
+        ],
+        "Piece": "Fracture07"
+      },
+      {
+        "Box": [
+          3,
+          5,
+          -1,
+          5,
+          5,
+          2
+        ],
+        "Piece": "Fracture07"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          -1,
+          -1,
+          5,
+          2
+        ],
+        "Piece": "Fracture08"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          3,
+          -2,
+          5,
+          3
+        ],
+        "Piece": "Fracture08"
+      },
+      {
+        "Box": [
+          0,
+          5,
+          -1,
+          1,
+          5,
+          -1
+        ],
+        "Piece": "Fracture08"
+      },
+      {
+        "Box": [
+          0,
+          5,
+          0,
+          0,
+          5,
+          0
+        ],
+        "Piece": "Fracture08"
+      },
+      {
+        "Box": [
+          5,
+          5,
+          -2,
+          5,
+          5,
+          -2
+        ],
+        "Piece": "Fracture12"
+      }
+    ]
+  },
+  "Pieces": [
+    {
+      "Name": "Fracture01",
+      "Critical": false,
+      "Health": 114.93,
+      "Middle": [
+        0.603,
+        0.125,
+        -0.867
+      ]
+    },
+    {
+      "Name": "Fracture02",
+      "Critical": false,
+      "Health": 160.36,
+      "Middle": [
+        -0.17,
+        0.125,
+        -0.788
+      ]
+    },
+    {
+      "Name": "Fracture03",
+      "Critical": false,
+      "Health": 55.25,
+      "Middle": [
+        0.092,
+        -0.484,
+        -0.873
+      ]
+    },
+    {
+      "Name": "Fracture04",
+      "Critical": false,
+      "Health": 105.44,
+      "Middle": [
+        -0.514,
+        0.289,
+        1.044
+      ]
+    },
+    {
+      "Name": "Fracture05",
+      "Critical": false,
+      "Health": 179.02,
+      "Middle": [
+        0.489,
+        0.125,
+        1.06
+      ]
+    },
+    {
+      "Name": "Fracture06",
+      "Critical": false,
+      "Health": 78.10327,
+      "Middle": [
+        -0.267,
+        -0.339,
+        1.093
+      ]
+    },
+    {
+      "Name": "Fracture07",
+      "Critical": false,
+      "Health": 55.2,
+      "Middle": [
+        0.59,
+        1.16,
+        0.076
+      ]
+    },
+    {
+      "Name": "Fracture08",
+      "Critical": false,
+      "Health": 64.37,
+      "Middle": [
+        -0.132,
+        1.164,
+        0.072
+      ]
+    },
+    {
+      "Name": "Fracture09",
+      "Critical": false,
+      "Health": 77.96,
+      "Middle": [
+        0.33,
+        -0.906,
+        0.071
+      ]
+    },
+    {
+      "Name": "Fracture10",
+      "Critical": false,
+      "Health": 58.85,
+      "Middle": [
+        -0.266,
+        -0.908,
+        0.144
+      ]
+    },
+    {
+      "Name": "Fracture11",
+      "Critical": true,
+      "Health": 74.69,
+      "Middle": [
+        1.166,
+        0.047,
+        0.318
+      ]
+    },
+    {
+      "Name": "Fracture12",
+      "Critical": true,
+      "Health": 128.64,
+      "Middle": [
+        1.163,
+        0.105,
+        0.013
+      ]
+    },
+    {
+      "Name": "Fracture13",
+      "Critical": true,
+      "Health": 43.29,
+      "Middle": [
+        -0.93,
+        0.181,
+        0.361
+      ]
+    },
+    {
+      "Name": "Fracture14",
+      "Critical": true,
+      "Health": 122.09,
+      "Middle": [
+        -0.92,
+        0.105,
+        0.114
+      ]
+    },
+    {
+      "Name": "Fracture15",
+      "Critical": true,
+      "Health": 203.7,
+      "Middle": [
+        0.124,
+        0.126,
+        0.119
+      ]
+    }
+  ],
+  "PieceLinks": [
+    "Fracture01 - Fracture02",
+    "Fracture01 - Fracture03",
+    "Fracture01 - Fracture07",
+    "Fracture01 - Fracture08",
+    "Fracture01 - Fracture09",
+    "Fracture01 - Fracture12",
+    "Fracture02 - Fracture03",
+    "Fracture02 - Fracture07",
+    "Fracture02 - Fracture08",
+    "Fracture02 - Fracture09",
+    "Fracture02 - Fracture10",
+    "Fracture02 - Fracture14",
+    "Fracture03 - Fracture09",
+    "Fracture03 - Fracture10",
+    "Fracture03 - Fracture12",
+    "Fracture04 - Fracture05",
+    "Fracture04 - Fracture06",
+    "Fracture04 - Fracture07",
+    "Fracture04 - Fracture08",
+    "Fracture04 - Fracture10",
+    "Fracture04 - Fracture13",
+    "Fracture04 - Fracture14",
+    "Fracture05 - Fracture06",
+    "Fracture05 - Fracture07",
+    "Fracture05 - Fracture08",
+    "Fracture05 - Fracture09",
+    "Fracture05 - Fracture10",
+    "Fracture05 - Fracture11",
+    "Fracture05 - Fracture12",
+    "Fracture05 - Fracture15",
+    "Fracture06 - Fracture09",
+    "Fracture06 - Fracture10",
+    "Fracture06 - Fracture13",
+    "Fracture06 - Fracture14",
+    "Fracture06 - Fracture15",
+    "Fracture07 - Fracture08",
+    "Fracture07 - Fracture11",
+    "Fracture07 - Fracture12",
+    "Fracture08 - Fracture13",
+    "Fracture08 - Fracture14",
+    "Fracture08 - Fracture15",
+    "Fracture09 - Fracture10",
+    "Fracture09 - Fracture11",
+    "Fracture09 - Fracture12",
+    "Fracture09 - Fracture14",
+    "Fracture09 - Fracture15",
+    "Fracture10 - Fracture13",
+    "Fracture10 - Fracture14",
+    "Fracture11 - Fracture12",
+    "Fracture11 - Fracture15",
+    "Fracture12 - Fracture15",
+    "Fracture13 - Fracture14",
+    "Fracture13 - Fracture15",
+    "Fracture14 - Fracture15"
+  ],
+  "Places": [
+    {
+      "Name": "Particles",
+      "Type": "Vanilla\\System\\DummyTypes\\ParticleEffects.def",
+      "At": [
+        0,
+        0,
+        0
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "RotatingSubpart",
+      "Type": "Vanilla\\Blocks\\Gyroscopes\\Gyroscopes\\250\\SubpartMarker.def",
+      "At": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "TerminalFront01",
+      "Type": "Vanilla\\System\\DummyTypes\\UseTerminal.def",
+      "At": [
+        -0.875,
+        0.136,
+        -1.041
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": "Fracture02"
+    }
+  ],
+  "MovingParts": [
+    "Vanilla\\Blocks\\Gyroscopes\\Gyroscopes\\250\\SubpartMarker.def = Vanilla\\Blocks\\Gyroscopes\\Gyroscopes\\250\\Subparts\\Gyroscope250_Subparts.def"
+  ],
+  "BuildStages": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.5333,
+    0.7667,
+    1
+  ]
+}

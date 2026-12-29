@@ -1,0 +1,156 @@
+# Our blocks as a world names them. Without its "block" a generator is gone from every ship; without a "part" what that part had saved is lost;
+# the name a player reads is saved as the key of a text and the ID of the definition; a hotbar slot is saved with the "icon" it shows, and is empty without it.
+# Written by: WORMHOLE_SAVED=new bash tools/contentcheck/run.sh (it only adds). No release goes out while something in here is gone or is
+# something else (SavedProbe.cs). If that is really wanted, take its line out by hand and say why in the commit.
+# since  whose  what  is
+0.8.32   WormholeDrive                      block                                             f47ea0d5-6480-5aca-aff9-95a20c443aa4
+0.8.32   WormholeDrive                      definition                                        c669c459-2221-5805-8a6e-1c88c00051d0
+0.8.32   WormholeDrive                      text                                              WormholeDrive
+0.8.32   WormholeDrive                      part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.8.32   WormholeDrive                      part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.8.32   WormholeDrive                      part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.8.32   WormholeDrive                      part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.8.32   WormholeDrive                      part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.8.32   WormholeDrive                      part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.8.32   WormholeDrive                      part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.8.32   WormholeDrive                      part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.8.32   WormholeDrive                      icon                                              16613c85-ff2f-5902-9fea-b1f0e0acc9b9
+0.8.32   WormholeDriveSmall                 block                                             970daa1e-16dc-5ea6-ae6e-68d5f8c7d277
+0.8.32   WormholeDriveSmall                 definition                                        f108d06b-7190-585c-b475-33f41c1d53b9
+0.8.32   WormholeDriveSmall                 text                                              WormholeDriveSmall
+0.8.32   WormholeDriveSmall                 part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.8.32   WormholeDriveSmall                 part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.8.32   WormholeDriveSmall                 part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.8.32   WormholeDriveSmall                 part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.8.32   WormholeDriveSmall                 part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.8.32   WormholeDriveSmall                 part FunctionalBlockAnimationControllerComponent  53b4b38e-fc40-4e82-930e-f0b5b1319812
+0.8.32   WormholeDriveSmall                 part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.8.32   WormholeDriveSmall                 icon                                              0070a3f2-e80e-4492-99c9-06bfbd684159
+0.8.32   WormholeDriveStation               block                                             aa7254d0-2235-53b4-bd19-6e0fd2163605
+0.8.32   WormholeDriveStation               definition                                        8ba92829-7cc3-5733-a75e-ef09be0d8435
+0.8.32   WormholeDriveStation               text                                              WormholeDriveStation
+0.8.32   WormholeDriveStation               part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.8.32   WormholeDriveStation               part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.8.32   WormholeDriveStation               part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.8.32   WormholeDriveStation               part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.8.32   WormholeDriveStation               part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.8.32   WormholeDriveStation               part FunctionalBlockAnimationControllerComponent  f9d5f740-9d27-4816-83eb-d3384d078d5f
+0.8.32   WormholeDriveStation               part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.8.32   WormholeDriveStation               icon                                              2c798262-2d5f-444a-981f-09578acc4717
+0.13.12  WormholeDriveIndustrial            block                                             2a8596d5-9211-5d1d-81fa-e2581c4971e2
+0.13.12  WormholeDriveIndustrial            definition                                        fd34c178-cd22-5962-b370-a7785504a5d8
+0.13.12  WormholeDriveIndustrial            text                                              WormholeDriveIndustrial
+0.13.12  WormholeDriveIndustrial            part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDriveIndustrial            part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDriveIndustrial            part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDriveIndustrial            part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDriveIndustrial            part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDriveIndustrial            part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDriveIndustrial            part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDriveIndustrial            part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDriveIndustrial            part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDriveIndustrial            icon                                              d9157985-3e4e-5c57-9308-4d127c915394
+0.13.12  WormholeDriveMilitary              block                                             9c79b902-8fe5-5b9a-b1f8-748bedb4ccf4
+0.13.12  WormholeDriveMilitary              definition                                        b974a323-838b-5060-a5ba-2109d213a8da
+0.13.12  WormholeDriveMilitary              text                                              WormholeDriveMilitary
+0.13.12  WormholeDriveMilitary              part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDriveMilitary              part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDriveMilitary              part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDriveMilitary              part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDriveMilitary              part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDriveMilitary              part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDriveMilitary              part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDriveMilitary              part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDriveMilitary              part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDriveMilitary              icon                                              b27027cc-15e0-50d2-b4ef-0b61e66fee51
+0.13.12  WormholeDrivePerformance           block                                             2446a43a-3fae-526a-b8fb-2fbaf9781343
+0.13.12  WormholeDrivePerformance           definition                                        49f5f641-f303-5286-8034-8a0a2451903f
+0.13.12  WormholeDrivePerformance           text                                              WormholeDrivePerformance
+0.13.12  WormholeDrivePerformance           part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDrivePerformance           part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDrivePerformance           part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDrivePerformance           part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDrivePerformance           part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDrivePerformance           part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDrivePerformance           part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDrivePerformance           part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDrivePerformance           part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDrivePerformance           icon                                              3462e047-6d92-529a-bb82-b02d64e2520d
+0.13.12  WormholeDrivePrototechIndustrial   block                                             787d0e28-0e45-54b2-a4cc-bd474f5cbe42
+0.13.12  WormholeDrivePrototechIndustrial   definition                                        29c38b30-5e5e-57df-86b3-f85dfe254c58
+0.13.12  WormholeDrivePrototechIndustrial   text                                              WormholeDrivePrototechIndustrial
+0.13.12  WormholeDrivePrototechIndustrial   part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDrivePrototechIndustrial   part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDrivePrototechIndustrial   part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDrivePrototechIndustrial   part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDrivePrototechIndustrial   part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDrivePrototechIndustrial   part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDrivePrototechIndustrial   part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDrivePrototechIndustrial   part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDrivePrototechIndustrial   part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDrivePrototechIndustrial   icon                                              743108d5-f016-5482-ad82-edaf40fa3dfc
+0.13.12  WormholeDrivePrototechMilitary     block                                             43613aec-0cbb-5252-8b78-569aac9369e9
+0.13.12  WormholeDrivePrototechMilitary     definition                                        97efdf15-b14d-56ff-bc0a-0f61d38a217d
+0.13.12  WormholeDrivePrototechMilitary     text                                              WormholeDrivePrototechMilitary
+0.13.12  WormholeDrivePrototechMilitary     part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDrivePrototechMilitary     part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDrivePrototechMilitary     part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDrivePrototechMilitary     part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDrivePrototechMilitary     part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDrivePrototechMilitary     part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDrivePrototechMilitary     part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDrivePrototechMilitary     part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDrivePrototechMilitary     part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDrivePrototechMilitary     icon                                              720cd955-8e87-5763-a218-3362fb4c946a
+0.13.12  WormholeDrivePrototechPerformance  block                                             fe65a0e7-8082-54f8-85c4-11dab8b18725
+0.13.12  WormholeDrivePrototechPerformance  definition                                        5d086a02-97d8-5e13-90e7-40f3ce03391e
+0.13.12  WormholeDrivePrototechPerformance  text                                              WormholeDrivePrototechPerformance
+0.13.12  WormholeDrivePrototechPerformance  part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDrivePrototechPerformance  part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDrivePrototechPerformance  part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDrivePrototechPerformance  part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDrivePrototechPerformance  part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDrivePrototechPerformance  part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDrivePrototechPerformance  part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDrivePrototechPerformance  part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDrivePrototechPerformance  part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDrivePrototechPerformance  icon                                              2eaf2b6e-e403-5d2b-91e2-31431ffa3e91
+0.13.12  WormholeDriveStationCage           block                                             e0ba71a4-0a4a-5c3e-b21b-cf1bfdf5e131
+0.13.12  WormholeDriveStationCage           definition                                        99096d42-36ec-5b7c-8543-e2ca52176460
+0.13.12  WormholeDriveStationCage           text                                              WormholeDriveStationCage
+0.13.12  WormholeDriveStationCage           part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDriveStationCage           part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDriveStationCage           part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDriveStationCage           part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDriveStationCage           part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDriveStationCage           part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDriveStationCage           part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDriveStationCage           part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDriveStationCage           part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDriveStationCage           icon                                              a7d7a222-1593-5abe-abdd-28d8ffec3444
+0.13.12  WormholeDriveStationVessel         block                                             edcd4d44-54e2-58f9-b28d-c2ded9942ce9
+0.13.12  WormholeDriveStationVessel         definition                                        c90e7182-8b7c-5327-afbc-9cf63ffa2959
+0.13.12  WormholeDriveStationVessel         text                                              WormholeDriveStationVessel
+0.13.12  WormholeDriveStationVessel         part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDriveStationVessel         part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDriveStationVessel         part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDriveStationVessel         part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDriveStationVessel         part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDriveStationVessel         part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDriveStationVessel         part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDriveStationVessel         part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDriveStationVessel         part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDriveStationVessel         icon                                              fe18b8ca-d973-5881-a81d-57d06cdf6488
+0.13.12  WormholeDriveStationWall           block                                             69020ccb-c14b-51d1-8c5b-197a3de6a6a4
+0.13.12  WormholeDriveStationWall           definition                                        1d897d5e-73ea-51c4-9024-a828eba75f91
+0.13.12  WormholeDriveStationWall           text                                              WormholeDriveStationWall
+0.13.12  WormholeDriveStationWall           part ChildTransformComponent                      b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3
+0.13.12  WormholeDriveStationWall           part HierarchyComponent                           e58b8f69-45da-40d4-82b0-f1a82564a53a
+0.13.12  WormholeDriveStationWall           part BlockModelComponent                          d358358e-30b3-484a-b8b8-2e5568c7298b
+0.13.12  WormholeDriveStationWall           part PowerableBlockComponent                      4f2bc5f9-6a6d-4347-a1eb-5937cbce6727
+0.13.12  WormholeDriveStationWall           part BreakableBlockComponent                      bc5652a0-1296-4040-adc3-a2b9c35d5afc
+0.13.12  WormholeDriveStationWall           part BlockPermissionsComponent                    2acd87e7-c7b2-5cea-8339-d85511cbfa7f
+0.13.12  WormholeDriveStationWall           part FunctionalBlockAnimationControllerComponent  a5288d31-ac12-5471-b5e9-15681372ecab
+0.13.12  WormholeDriveStationWall           part ConveyorComponent                            e671b5c7-679c-5159-b6b0-c87cf4e6a4a6
+0.13.12  WormholeDriveStationWall           part WormholeDriveComponent                       ed483e13-8131-5b2c-8ad4-4389ebbea464
+0.13.12  WormholeDriveStationWall           icon                                              0bde4037-33ad-5147-a55f-abf83f45b501

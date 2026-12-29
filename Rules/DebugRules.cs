@@ -15,8 +15,7 @@ public static class DebugRules
         [nameof(WormholeConfig.WaitsForShips)] = (c => c.WaitsForShips, (c, on) => c with { WaitsForShips = on }),
         [nameof(WormholeConfig.DarkPassage)] = (c => c.DarkPassage, (c, on) => c with { DarkPassage = on }),
         [nameof(WormholeConfig.OneDrivePerShip)] = (c => c.OneDrivePerShip, (c, on) => c with { OneDrivePerShip = on }),
-        // A debug toggle between a fast 12 s and a normal 120 s per 1000 km, apart from whatever the config default is.
-        ["QuickTrips"] = (c => c.SecondsPer1000Km < 60, (c, on) => c with { SecondsPer1000Km = on ? 12 : 120 }),
+        [nameof(WormholeConfig.QuickTrips)] = (c => c.QuickTrips, (c, on) => c with { QuickTrips = on }),
     };
 
     public static IEnumerable<string> Names => All.Keys;

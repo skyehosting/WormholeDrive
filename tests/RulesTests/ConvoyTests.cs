@@ -270,6 +270,13 @@ public class ConvoyTests
         }
     }
 
+    /// <summary>Afloat away from a ship that is all but out: they stay for the next one. But not in a tunnel that is shut, where every ship comes out at a place of its own.</summary>
+    [Theory]
+    [InlineData(2, 0, 60, false, true), InlineData(6, 8, 60, false, true), InlineData(20, 8, 60, false, false), InlineData(2, 0, 10, false, false)]
+    [InlineData(2, 0, 60, true, false), InlineData(6, 8, 60, true, false)]
+    public void Whoever_floats_far_from_a_leaving_ship_waits_for_the_next_but_not_in_a_shut_tunnel(double remaining, double running, double far, bool shut, bool left) =>
+        Assert.Equal(left, Drift.LeftBehind(remaining, running, far, shut));
+
     [Fact]
     public void No_opening_stands_in_another()
     {

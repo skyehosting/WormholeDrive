@@ -83,6 +83,30 @@ public class TornEdgeTests
             Assert.False(Ring.Meets(s, s + 0.03, 1.2, 60, 1.5));
     }
 
+    /// <summary>A ship of ten blocks in a row, two of them in the way of the closing edge.</summary>
+    private static readonly double[] Row = [-4, -3, -2, -1, -0.1, 0.1, 1, 2, 3, 4];
+
+    private static List<double> SeamOf(IEnumerable<double> ship, Func<double, bool> spared) =>
+        TornEdge.Seam(ship.ToList(), depth => (depth, Math.Abs(depth) - 0.125), spared);
+
+    [Fact]
+    public void A_ship_half_way_through_is_cut_where_the_edge_shuts() => Assert.Equal([-0.1, 0.1], SeamOf(Row, _ => false));
+
+    [Fact]
+    public void One_that_stands_in_a_safe_zone_there_is_left_whole()
+    {
+        Assert.Empty(SeamOf(Row, _ => true));
+        Assert.Empty(SeamOf(Row, depth => depth > 0));     // half a cut would only leave it hanging
+        Assert.Equal(2, SeamOf(Row, depth => depth > 1).Count); // (the zone begins further on: the game lets that part be damaged)
+    }
+
+    [Fact]
+    public void One_beside_the_opening_or_only_just_touching_it_is_not_cut()
+    {
+        Assert.Empty(SeamOf(Row.Where(d => d > 0.5), _ => false));
+        Assert.Empty(SeamOf(Row.Where(d => d > -0.5), _ => false));
+    }
+
     [Fact]
     public void Sectors_go_all_the_way_round()
     {

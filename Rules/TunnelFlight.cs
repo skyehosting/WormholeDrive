@@ -21,11 +21,13 @@ public sealed class TunnelFlight
 
     private readonly Flight _flight;
     private readonly double _radiusIn, _radiusOut, _room;
-    private readonly int _route, _cells;
+    private readonly int _route, _first, _end;
+    private readonly double _begins;
     private readonly double _wide, _long; // half the ship's width and length, in radii
 
     /// <param name="halfWidth">Half the ship's width, and half its length, in metres: how far it has to keep from things.</param>
-    public TunnelFlight(Flight flight, double radiusIn, double radiusOut, int route, double halfWidth = 0, double halfLength = 0)
+    /// <param name="begins">Where on the tunnel's way its trip begins, in radii (<see cref="SharedWay"/>).</param>
+    public TunnelFlight(Flight flight, double radiusIn, double radiusOut, int route, double halfWidth = 0, double halfLength = 0, double begins = 0)
     {
         _flight = flight;
         _radiusIn = Math.Max(1, radiusIn);
@@ -33,7 +35,8 @@ public sealed class TunnelFlight
         _route = route & 15;
         double narrow = Math.Min(_radiusIn, _radiusOut);
         (_wide, _long) = (Math.Max(0, halfWidth) / narrow, Math.Max(0, halfLength) / narrow);
-        _cells = Stretches(flight.Seconds, narrow, halfWidth);
+        _begins = begins;
+        (_first, _end) = (TunnelRoute.First(begins), TunnelRoute.End(begins, Stretches(flight.Seconds, narrow, halfWidth, begins)));
         _room = Room(narrow, halfWidth);
     }
 
@@ -44,8 +47,8 @@ public sealed class TunnelFlight
     public static bool TooWide(double radius, double halfWidth) => halfWidth > 0.5 * Math.Max(1, radius);
 
     /// <summary>How many stretches of a trip may hold something for this ship. (1: none does, the first is always empty.)</summary>
-    public static int Stretches(double seconds, double radius, double halfWidth) =>
-        TooWide(radius, halfWidth) ? Math.Min(1, TunnelRoute.Stretches(seconds)) : TunnelRoute.Stretches(seconds);
+    public static int Stretches(double seconds, double radius, double halfWidth, double begins = 0) =>
+        Math.Min(TooWide(radius, halfWidth) ? 1 : int.MaxValue, TunnelRoute.Stretches(seconds, begins));
 
     /// <summary>The ship may stray this far from the middle and keep inside a tunnel of this radius, as a share of what it does at most.</summary>
     public static double Room(double radius, double halfWidth) =>
@@ -62,7 +65,7 @@ public sealed class TunnelFlight
     public double Bend(double t)
     {
         double r = Radius(t), near = Math.Min(-_flight.Entrance(t), _flight.Exit(t)) / r;
-        return Smooth(16, 90, near) * Lasting(t * TunnelRoute.Speed);
+        return Smooth(16, 90, near) * Lasting(_begins + t * TunnelRoute.Speed);
     }
 
     /// <summary>
@@ -71,16 +74,17 @@ public sealed class TunnelFlight
     /// </summary>
     public (double Across, double Up, Quaternion Turn) At(double t)
     {
-        double bend = Bend(t), r = Radius(t), path = t * TunnelRoute.Speed;
-        (Vec2 drift, double held) = Aside(path, _route, _cells, _wide, _long);
-        (Vec2 soon, double heldSoon) = Aside(path + LookAhead, _route, _cells, _wide, _long);
+        double bend = Bend(t), r = Radius(t), path = _begins + t * TunnelRoute.Speed;
+        double on = path / TunnelRoute.Speed; // (the way's own clock: whoever comes by here makes the same turns)
+        (Vec2 drift, double held) = Aside(path, _route, _first, _end, _wide, _long);
+        (Vec2 soon, double heldSoon) = Aside(path + LookAhead, _route, _first, _end, _wide, _long);
         // (It wanders only where there is nothing to run into.)
-        Vec2 wander = Wander(t, _route) * (bend * _room * (1 - held)), wanderSoon = Wander(t + LookAhead / TunnelRoute.Speed, _route) * (bend * _room * (1 - heldSoon));
+        Vec2 wander = Wander(on, _route) * (bend * _room * (1 - held)), wanderSoon = Wander(on + LookAhead / TunnelRoute.Speed, _route) * (bend * _room * (1 - heldSoon));
         // Back on the lane's line as it goes in and comes out, whatever bridge it passed last.
         double ends = Smooth(0, 1.5, t) * Smooth(0.3, 2.8, _flight.Seconds - t);
         drift *= ends;
         soon *= ends;
-        (double lean, double yaw, double pitch) = Steer(t, path, bend, drift + wander, soon + wanderSoon);
+        (double lean, double yaw, double pitch) = Steer(on, bend, drift + wander, soon + wanderSoon);
         Vec2 off = (drift + wander) * r;
         return (off.X, off.Y, Turned(lean, yaw, pitch));
     }
@@ -112,9 +116,10 @@ public sealed class TunnelFlight
     /// aside before its bow is there and until its stern is past, as far as its own size asks for. (The shader's own route.drift,
     /// for ships that don't fly themselves, only looks the part.)
     /// </summary>
+    /// <param name="first">The first stretch that may hold one, and the first that may not any more.</param>
     /// <param name="wide">Half the ship's width, and half its length, in radii.</param>
     /// <returns>Held: 1 while it must keep to that, 0 where there is nothing near.</returns>
-    public static (Vec2 By, double Held) Aside(double path, int route, int cells, double wide, double length)
+    public static (Vec2 By, double Held) Aside(double path, int route, int first, int end, double wide, double length)
     {
         // The bar bows 0.32 away and is some 0.12 thick; the wall is at 1.
         double far = Math.Min(Math.Max(0.44, wide + 0.06), 0.93 - Math.Min(wide, 0.5));
@@ -123,7 +128,7 @@ public sealed class TunnelFlight
         int here = (int)Math.Floor(path / TunnelRoute.Stretch);
         for (int i = here - 1; i <= here + 1; i++)
         {
-            if (i >= cells || TunnelRoute.WhatLies(i, route) is not (Landmark.Bridge or Landmark.Crossed))
+            if (i < first || i >= end || TunnelRoute.WhatLies(i, route) is not (Landmark.Bridge or Landmark.Crossed))
                 continue;
             bool crossed = TunnelRoute.WhatLies(i, route) == Landmark.Crossed;
             // Where two cross, the second stands 4.2 radii on and is turned by 0.52: between the two, for both at once.
@@ -138,7 +143,7 @@ public sealed class TunnelFlight
     }
 
     /// <summary>The shader's Steer: it looks to where the way leads a moment ahead, brings its nose round to it and leans into the turn.</summary>
-    public static (double Lean, double Yaw, double Pitch) Steer(double t, double path, double bend, Vec2 drift, Vec2 soon)
+    public static (double Lean, double Yaw, double Pitch) Steer(double t, double bend, Vec2 drift, Vec2 soon)
     {
         Vec2 way = Axis(LookAhead, t, bend) * 0.95 + (soon - drift) * 2.4;
         double yaw = way.X / LookAhead + bend * 0.010 * (Math.Sin(t * 0.83) + 0.6 * Math.Sin(t * 1.37 + 1.0));

@@ -27,7 +27,7 @@ internal sealed class NegativeExits(Session session, Random chance)
         double radius = back.Cycle.Radius, clear = rules.PlanetMarginKm * 1000 + 4 * radius;
         bool fromGate = back.Hole.IsGate;
         // A station gate's back may lead anywhere on the map; a ship's stays within the reach of the drive that opened it.
-        double reachKm = fromGate ? rules.DarkMaxKm : back.Hole.Drive is { } drive ? rules.For(drive.Size).ShipMaxKm : rules.ShipMaxKm;
+        double reachKm = fromGate ? rules.DarkMaxKm : rules.For(back.Hole.Kind).Drive.MaxKm;
         foreach (NegativePlace place in NegativeRoute.Order(fromGate, chance.NextDouble()))
         {
             NegativeExit? there = place switch

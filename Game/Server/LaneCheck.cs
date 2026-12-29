@@ -18,7 +18,7 @@ namespace WormholeDrive.Game.Server;
 /// travelling; if none of the next ones is clear, those in it pass through whatever is there (<see cref="TransitLanes.PassageOf"/>). And what a game
 /// saved before 0.8.18 left in the old lanes, 50 million km out, is brought to the same lane in the new block.
 /// </summary>
-internal sealed class LaneCheck(Session session)
+internal sealed class LaneCheck(Session session, TeleportMarks marks)
 {
     private const double RockRoomFallback = 50_000; // m round a rock whose size the game doesn't say
 
@@ -54,7 +54,7 @@ internal sealed class LaneCheck(Session session)
 
     /// <summary>Brings whatever stands in an old lane to the same place in the same lane of the new block. Says how many were moved.</summary>
     /// <param name="known">Whether the journal says where a lane comes out: what stands in any other is left where it is (the game spawned it there, round a ship that passed).</param>
-    public int MoveFromOldLanes(Func<int, bool> known)
+    public int MoveFromOldLanes(Func<int, bool> known, double now)
     {
         int moved = 0;
         foreach (Entity e in session.GetEntitiesOfType<CubeGridComponent>().Concat(session.GetEntitiesOfType<CharacterComponent>()).ToList())
@@ -69,6 +69,8 @@ internal sealed class LaneCheck(Session session)
             e.Data.Teleport(new WorldTransform(TransitLanes.FromOldLane(at.Position, lane), at.Orientation));
             if (moving)
                 e.Data.TryWrite(speed);
+            if (e.TryGet<CubeGridComponent>() != null)
+                marks.Keep([e], now);
             moved++;
         }
         if (moved > 0)

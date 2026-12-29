@@ -35,7 +35,10 @@ internal sealed class MouthWatch(Session session)
     private const double TouchEvery = 0.4; // s: what else of the same ship touches meanwhile is one with it (and the players' games show two at a time)
     private double _saidAt = double.NegativeInfinity;
     private readonly Dictionary<long, double> _touchedAt = new();
-    /// <summary>The grids of every ship that sent a ripple over a mouth, until it has run out: the rest of that ship sends none (#88).</summary>
+    /// <summary>
+    /// The grids of every ship that sent a ripple over an opening, until it has run out: the rest of that ship sends none (#88). By the opening, not by
+    /// its side: as a ship's middle goes in at the front, its nose is still short of the back one's surface, so it would touch that as well.
+    /// </summary>
     private readonly Dictionary<(long Mouth, DEntity Grid), double> _rippled = new();
     private readonly HashSet<(long, DEntity)> _through = new();
 
@@ -146,11 +149,13 @@ internal sealed class MouthWatch(Session session)
         // (its stern, a rover on its deck, what is docked to it would each have sent a ripple of their own, cutting off its first).
         foreach (var gone in _rippled.Where(r => r.Value <= now).Select(r => r.Key).ToList())
             _rippled.Remove(gone);
-        if (_rippled.ContainsKey((mouth.Key, entity.DEntity)) || _touchedAt.TryGetValue(mouth.Key, out double last) && now - last < TouchEvery)
+        if (_rippled.ContainsKey((mouth.Id, entity.DEntity)) || _touchedAt.TryGetValue(mouth.Id, out double last) && now - last < TouchEvery)
             return;
-        _touchedAt[mouth.Key] = now;
+        foreach (long over in _touchedAt.Where(t => now - t.Value >= TouchEvery).Select(t => t.Key).ToList())
+            _touchedAt.Remove(over);
+        _touchedAt[mouth.Id] = now;
         foreach (Entity grid in Ship(entity))
-            _rippled[(mouth.Key, grid.DEntity)] = now + Wake.Seconds;
+            _rippled[(mouth.Id, grid.DEntity)] = now + Wake.Seconds;
         Touched?.Invoke(mouth, middle);
     }
 

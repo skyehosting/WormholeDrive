@@ -1,0 +1,39 @@
+# What a saved word or number stands for: an alarm, a coolant, a choice of our own code. Under another name or number, what is saved would mean something else. New ones go to the end.
+# Written by: WORMHOLE_SAVED=new bash tools/contentcheck/run.sh (it only adds). No release goes out while something in here is gone or is
+# something else (SavedProbe.cs). If that is really wanted, take its line out by hand and say why in the commit.
+# since  whose  what  is
+0.8.32   Alarm         Klaxon                name
+0.8.32   Alarm         Siren                 name
+0.8.32   Alarm         Red alert             name
+0.8.32   Alarm         Fast beeps            name
+0.8.32   Alarm         Buzzer                name
+0.8.32   Alarm         Evacuation            name
+0.8.32   Alarm         Core warning          name
+0.8.32   Alarm         Sound block: alert 1  name
+0.8.32   Alarm         Sound block: alert 2  name
+0.8.32   Alarm         Sound block: alert 3  name
+0.8.32   Alarm         Sound block: alert 4  name
+0.8.32   Alarm         Sound block: alert 5  name
+0.8.32   Alarm         Sound block: warning  name
+0.8.32   Coolant       Ice                   name
+0.8.32   Coolant       Hydrogen              name
+0.13.12  DriveSize     Large                 0
+0.13.12  DriveSize     Small                 1
+0.13.12  DriveSize     Station               2
+0.13.12  DriveSize     Performance           3
+0.13.12  DriveSize     Industrial            4
+0.13.12  DriveSize     Military              5
+0.13.12  DriveSize     PrototechPerformance  6
+0.13.12  DriveSize     PrototechIndustrial   7
+0.13.12  DriveSize     PrototechMilitary     8
+0.13.12  DriveSize     StationCage           9
+0.13.12  DriveSize     StationVessel         10
+0.13.12  DriveSize     StationWall           11
+0.13.12  GoalKind      Station               0
+0.13.12  GoalKind      Point                 1
+0.13.12  GoalKind      Leg                   2
+0.13.12  SignatureEnd  In                    0
+0.13.12  SignatureEnd  Out                   1
+0.13.12  SignatureEnd  Gate                  2
+0.13.12  SignatureEnd  Help                  3
+0.13.12  SignatureEnd  Drop                  4

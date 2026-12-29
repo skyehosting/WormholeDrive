@@ -1,0 +1,109 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "WormholeDrive": "1.0.0.0"
+  },
+  "$Type": "VRage:Keen.VRage.Core.Game.Definitions.PrefabDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "e7fb6114-ec20-5209-87e9-62bb68f564cc",
+    "_entity": {
+      "Definition": "2446a43a-3fae-526a-b8fb-2fbaf9781343",
+      "ObjectBuilders": [
+        {
+          "Key": "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3",
+          "Value": {
+            "$Type": "VRage:Keen.VRage.Core.Game.Components.ChildTransformComponentObjectBuilder",
+            "TransformWithEulerHint": {
+              "Transform": {
+                "Position": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                },
+                "Orientation": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0,
+                  "W": 1
+                }
+              },
+              "EulerHint": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0
+              }
+            }
+          }
+        },
+        {
+          "Key": "e58b8f69-45da-40d4-82b0-f1a82564a53a",
+          "Value": {
+            "$Type": "VRage:Keen.VRage.Core.Game.Components.HierarchyComponentObjectBuilder",
+            "Children": []
+          }
+        },
+        {
+          "Key": "d358358e-30b3-484a-b8b8-2e5568c7298b",
+          "Value": null
+        },
+        {
+          "Key": "bc5652a0-1296-4040-adc3-a2b9c35d5afc",
+          "Value": {
+            "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.BreakableBlockObjectBuilder",
+            "DamagedFractures": null
+          }
+        },
+        {
+          "Key": "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727",
+          "Value": {
+            "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.PowerableBlockObjectBuilder",
+            "Color": null,
+            "BuildProgress": 1,
+            "HealthIntegrity": 1,
+            "Generated": false,
+            "EphemeralFirstItem": false,
+            "PrepaidItems": null,
+            "DisplayName": {
+              "RawText": ""
+            },
+            "ShowOnHud": false,
+            "Enabled": true,
+            "WasSupplied": false
+          }
+        },
+        {
+          "Key": "2acd87e7-c7b2-5cea-8339-d85511cbfa7f",
+          "Value": {
+            "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.BlockPermissionsObjectBuilder",
+            "AccessType": null,
+            "AccessGroup": null
+          }
+        },
+        {
+          "Key": "a5288d31-ac12-5471-b5e9-15681372ecab",
+          "Value": null
+        },
+        {
+          "Key": "e671b5c7-679c-5159-b6b0-c87cf4e6a4a6",
+          "Value": null
+        },
+        {
+          "Key": "ed483e13-8131-5b2c-8ad4-4389ebbea464",
+          "Value": {
+            "$Type": "WormholeDrive:WormholeDrive.Game.Drive.WormholeDriveObjectBuilder",
+            "JumpKm": 500,
+            "GateMetres": 25,
+            "GateId": "",
+            "PartnerId": "",
+            "GateOpen": false,
+            "StoredKj": 0,
+            "CooldownLeft": 0
+          }
+        }
+      ],
+      "DebugName": "Root Entity"
+    }
+  }
+}

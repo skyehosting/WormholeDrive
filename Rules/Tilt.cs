@@ -31,7 +31,8 @@ public readonly record struct Tilt(Vector3D Shift, Quaternion Turn)
     /// <summary>A direction round the swaying ship, round the steady one.</summary>
     public Vector3D StillWay(Vector3D way) => Vector3D.Transform(way, Quaternion.Inverse(Turn));
 
-    public bool IsNone => Shift.LengthSquared() < 1e-12 && Math.Abs(Turn.W) > 1 - 1e-9;
+    /// <summary>(Told by the turn's axis, not by its W: that is 1 to the last bit up to a 40th of a degree, and what is eased in or out would begin with a jump of so much.)</summary>
+    public bool IsNone => Shift.LengthSquared() < 1e-12 && (double)Turn.X * Turn.X + (double)Turn.Y * Turn.Y + (double)Turn.Z * Turn.Z < 1e-12;
 
     /// <summary>From one to the other: <paramref name="k"/> 0 is <paramref name="from"/>, 1 is <paramref name="to"/>.</summary>
     public static Tilt Between(Tilt from, Tilt to, double k) =>

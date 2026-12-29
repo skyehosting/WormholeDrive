@@ -1,5 +1,5 @@
 {
-  "_": "What each drive is built from: first what it needs to work, then what completes it. Names as in the game; amounts are exact as long as the items weigh more than about two thirds of the block.",
+  "_": "What each drive is built from: first what it needs to work, then what completes it. Names as in the game; amounts are exact as long as the items weigh more than about two thirds of the block. tenths: how many tenths of a second each part takes to weld on with a tool of strength 1.",
   "items": {
     "Ultra-Resistant Plate": "62bca1f8-0804-4b60-bc36-86b7ee574162",
     "Gravity Core": "9acbe3d1-5f4f-498c-a9d2-b6dad770eae1",
@@ -13,8 +13,39 @@
     "Enriched Uranium": "677cc316-b5d8-4967-ad1e-712cf56295a6",
     "Reactor Core": "34ccd0d7-e9be-4154-ac93-5c6a0fa63733"
   },
+  "Industrial": {
+    "tenths": 3.0,
+    "critical": {
+      "Ultra-Resistant Plate": 14,
+      "Gravity Core": 3,
+      "Mainframe": 4,
+      "Ion Accelerator": 2,
+      "Advanced Compressor": 3,
+      "Laser": 4,
+      "Superconductor": 12,
+      "Titanium Blades": 2
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 18
+    }
+  },
+  "Performance": {
+    "tenths": 3.0,
+    "critical": {
+      "Ultra-Resistant Plate": 3,
+      "Gravity Core": 1,
+      "Mainframe": 2,
+      "Ion Accelerator": 1,
+      "Advanced Compressor": 1,
+      "Laser": 2,
+      "Superconductor": 4
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 6
+    }
+  },
   "Small": {
-    "seconds": 3.0,
+    "tenths": 3.0,
     "critical": {
       "Ultra-Resistant Plate": 8,
       "Gravity Core": 1,
@@ -29,7 +60,7 @@
     }
   },
   "Large": {
-    "seconds": 3.0,
+    "tenths": 3.0,
     "critical": {
       "Ultra-Resistant Plate": 36,
       "Gravity Core": 7,
@@ -47,7 +78,7 @@
     }
   },
   "Station": {
-    "seconds": 3.0,
+    "tenths": 3.0,
     "critical": {
       "Ultra-Resistant Plate": 36,
       "Gravity Core": 12,
@@ -63,6 +94,102 @@
     },
     "optional": {
       "Ultra-Resistant Plate": 20
+    }
+  },
+  "StationMachine": {
+    "tenths": 3.0,
+    "critical": {
+      "Ultra-Resistant Plate": 8,
+      "Gravity Core": 12,
+      "Mainframe": 10,
+      "Ion Accelerator": 6,
+      "Advanced Compressor": 8,
+      "Laser": 10,
+      "Superconductor": 32,
+      "Titanium Blades": 6,
+      "Radiation Shielding": 10,
+      "Enriched Uranium": 12,
+      "Reactor Core": 4
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 48
+    }
+  },
+  "Military": {
+    "tenths": 3.0,
+    "critical": {
+      "Ultra-Resistant Plate": 12,
+      "Gravity Core": 12,
+      "Mainframe": 9,
+      "Ion Accelerator": 6,
+      "Advanced Compressor": 5,
+      "Laser": 8,
+      "Superconductor": 30,
+      "Titanium Blades": 8,
+      "Radiation Shielding": 12,
+      "Enriched Uranium": 12,
+      "Reactor Core": 2
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 48
+    }
+  },
+  "PrototechPerformance": {
+    "tenths": 3.0,
+    "critical": {
+      "Ultra-Resistant Plate": 8,
+      "Gravity Core": 13,
+      "Mainframe": 9,
+      "Ion Accelerator": 6,
+      "Advanced Compressor": 3,
+      "Laser": 8,
+      "Superconductor": 4,
+      "Enriched Uranium": 11,
+      "Reactor Core": 4
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 4,
+      "Superconductor": 24
+    }
+  },
+  "PrototechIndustrial": {
+    "tenths": 2.0,
+    "critical": {
+      "Ultra-Resistant Plate": 24,
+      "Gravity Core": 32,
+      "Mainframe": 26,
+      "Ion Accelerator": 24,
+      "Advanced Compressor": 12,
+      "Laser": 24,
+      "Superconductor": 15,
+      "Titanium Blades": 6,
+      "Radiation Shielding": 10,
+      "Enriched Uranium": 36,
+      "Reactor Core": 16
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 12,
+      "Superconductor": 75
+    }
+  },
+  "PrototechMilitary": {
+    "tenths": 1.5,
+    "critical": {
+      "Ultra-Resistant Plate": 50,
+      "Gravity Core": 56,
+      "Mainframe": 44,
+      "Ion Accelerator": 40,
+      "Advanced Compressor": 22,
+      "Laser": 40,
+      "Superconductor": 10,
+      "Titanium Blades": 14,
+      "Radiation Shielding": 30,
+      "Enriched Uranium": 80,
+      "Reactor Core": 36
+    },
+    "optional": {
+      "Ultra-Resistant Plate": 25,
+      "Superconductor": 150
     }
   }
 }

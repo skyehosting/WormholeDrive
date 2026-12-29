@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Keen.Game2.Client.GameSystems.CameraSystems;
 using Keen.Game2.Client.GameSystems.PlayerControl;
+using Keen.Game2.Client.WorldObjects.CubeBlocks.Cockpit;
 using Keen.Game2.Client.UI.InGame;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids;
 using Keen.Game2.Simulation.WorldObjects.Movement;
@@ -13,6 +14,7 @@ using Keen.VRage.Core.Game.GameSystems.GameTimes;
 using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Mathematics;
+using Keen.VRage.Render.EngineComponents;
 using Keen.VRage.Physics.Data;
 using SE2Core;
 using WormholeDrive.Game.Effects;
@@ -54,7 +56,7 @@ internal sealed class WormholeClient : IDisposable
 
     private readonly Session _session;
     private readonly EffectsFile _effects = new();
-    private float _webMade = float.NaN;
+    private float _toldMade = float.NaN;
     private bool? _citizenMade;
     private readonly SoundBoard _sounds = new(PluginPaths.Sounds);
     private readonly ScreenEffects _screen = new();
@@ -66,12 +68,20 @@ internal sealed class WormholeClient : IDisposable
     private Bolts? _bolts;
     private Streamers? _streamers;
     private readonly Alarms _alarms;
+    private readonly DriveLights _driveLights;
+    private readonly WayMarks _ways;
+    private readonly SignatureMarks _signatures;
     private readonly WhoPasses _who;
-    private readonly PassingEffects _passingEffects = new();
+    private readonly PassingEffects _passingEffects;
+    private readonly PassingGlass _passingGlass = new();
+    private readonly PassingHull _passingHull;
+    private readonly PassingLights _passingLights;
     private readonly RockProbe _probe;
     private readonly Rocks _rocks;
     private readonly Solids _solids;
     private readonly Unseen _unseen = new();
+    private readonly DrawnPlaces _places = new();
+    private readonly ShipsFlyOn _fliesOn;
     private readonly FarSide _farSide;
     private readonly Backdrop _backdrop = new();
     /// <summary>The mouth whose tunnel the player's eyes are in this frame, out in the world; null while they aren't.</summary>
@@ -80,20 +90,29 @@ internal sealed class WormholeClient : IDisposable
     private readonly LaneSight _laneSight;
     private readonly ShipLights _shipLights;
     private readonly List<(Vector3D Centre, double Radius, double Tear)> _tearing = new();
+    private readonly DockWatch _dockWatch = new(); // (pull request 3: whether what was docked still sits where it sat, for the log)
     private readonly BodyWatch _bodyWatch = new(); // (#86: how the player's body is drawn after a trip, for the log)
     private readonly OwnPlace _ownPlace;
+    private readonly BackWarning _backWarning;
     private FieldMaterial? _darkMaterial;
     private MouthMaterials? _mouthMaterials;
     private FieldMaterial? _tunnelMaterial;
     private TunnelLight? _tunnelLight;
     private ScreenTone? _tone;
     /// <summary>Never shown: it has the game compile the shader as the world loads.</summary>
-    private TunnelView? _warm;
+    private WarmTunnels? _warm;
+    private WarmMouth? _warmMouth;
+    private readonly DetailChoice _detail = new();
+    /// <summary>Followed all the time, so that it is settled when a ride begins.</summary>
+    private readonly PictureClock _picture = new();
+    private double _pictureTime = double.NaN;
     /// <summary>The exit's surroundings, loading in this player's game while they are still on the way.</summary>
     private (Landing Place, double Until)? _ahead;
     private RideView? _ride;
     private double _now;
-    private bool _greeted, _disposed, _answered, _versionTold;
+    private bool _greeted, _disposed, _answered, _versionTold, _serverChecked;
+    /// <summary>What the player is to read about the server's version, and when.</summary>
+    private (Notice Note, double At)? _olderServer;
     private double _soundsAt = double.NaN;
     private int _still;
     private double _askedAt = double.NegativeInfinity;
@@ -104,15 +123,23 @@ internal sealed class WormholeClient : IDisposable
         FirstRun.Prepare("WormholeDrive.Rules", "WormholeDrive.Game.Client", "WormholeDrive.Game.Effects");
         _session = session;
         _alarms = new Alarms(session, _sounds);
+        _driveLights = new DriveLights(session, _sounds, () => _effects.Current);
+        _ways = new WayMarks(session);
+        _signatures = new SignatureMarks(session);
         _solids = new Solids(session);
-        _who = new WhoPasses(session, _solids, _unseen);
+        _fliesOn = new ShipsFlyOn(session, _solids, _places);
+        _who = new WhoPasses(session, _solids, _unseen, _places);
         _probe = new RockProbe(session, _solids);
         _rocks = new Rocks(_solids, _unseen);
         _farSide = new FarSide(_solids, _unseen);
         _ownPassage = new OwnPassage(session);
-        _laneSight = new LaneSight(session, _unseen);
+        _laneSight = new LaneSight(session, _unseen, _places);
         _shipLights = new ShipLights(session);
+        _passingEffects = new PassingEffects(_places);
+        _passingHull = new PassingHull(_places);
+        _passingLights = new PassingLights(_shipLights, _places);
         _ownPlace = new OwnPlace(session);
+        _backWarning = new BackWarning(session);
     }
 
     /// <summary>Once a frame, after the camera moved and before the frame is drawn. The session is the camera's own.</summary>
@@ -320,6 +347,7 @@ internal sealed class WormholeClient : IDisposable
             Running.Remove(session);
             GateOutline.Clear();
             ServerRules.Forget();
+            ServerLine.World = null;
             if (VisualChoices.File == leaving._effects)
                 VisualChoices.File = null;
             leaving.Dispose();
@@ -329,6 +357,7 @@ internal sealed class WormholeClient : IDisposable
     private double _failedAt = double.NegativeInfinity;
     private bool _jolt;
     private long _ownExit = -1;
+    private bool _ownOut; // the player is out of it, and only somebody's picture is still on its way (ShipsFlyOn.HoldsExit)
     private double _fillsUntil = double.NegativeInfinity;
 
     private long _updateTold;
@@ -345,18 +374,18 @@ internal sealed class WormholeClient : IDisposable
         _effects.WriteChanges(); // (what was changed in the drive panel's Visuals)
         bool changed = _effects.Refresh(now); // first of all: what is made below is made with these settings
         VisualChoices.File = _effects; // (what the drive panel's Visuals show and change)
-        // How much of the web the tunnel shows: the player's own, or as the server sets it (which it may say at any time). Only the
-        // tunnel is made again for it: the mouths and their hums stay as they are.
-        float web = FieldMaterial.WebNow(_effects.Current);
+        // How much of the web the tunnel shows: the player's own, or as the server sets it (which it may say at any time); and whether the
+        // ship sways of itself in there. Only the tunnel is made again for it: the mouths and their hums stay as they are.
+        float toldNow = FieldMaterial.ToldNow(_effects.Current);
         bool citizen = FieldMaterial.CitizenNow(_effects.Current);
         if (_citizenMade is { } before && before != citizen)
             changed = true; // (the openings too: they show the tunnel through them)
         _citizenMade = citizen;
-        if (web != _webMade)
+        if (toldNow != _toldMade)
         {
-            if (!float.IsNaN(_webMade) && !changed)
+            if (!float.IsNaN(_toldMade) && !changed)
                 RemakeTunnel();
-            _webMade = web;
+            _toldMade = toldNow;
         }
         if (_effects.Problem is { } problem && _session.Get<InGameUI>() is { } screen)
         {
@@ -367,7 +396,7 @@ internal sealed class WormholeClient : IDisposable
         {
             _updateShown = true; // once a game: the server's console keeps reminding its admin
             ui.DisplayNotification(new NotificationViewModel("WormholeDrive update",
-                $"{tag} is out (you have {UpdateChecker.Shared.Running?.ToString(3)}). Update in SE2 Plugin Loader or from GitHub; your server needs it too.", TimeSpan.FromSeconds(12)));
+                $"{tag} is out (you have {UpdateChecker.Shared.Running?.ToString(3)}). Update in SE2 Plugin Loader or from GitHub; update your server first.", TimeSpan.FromSeconds(12)));
             Log.Write($"Update available: WormholeDrive {tag}. {UpdateChecker.ReleasePage}");
         }
         if (!_shaderTold && _mouths.Count > 0 && FieldMaterial.Plain(_effects.Current) && _session.Get<InGameUI>() is { } told)
@@ -381,14 +410,17 @@ internal sealed class WormholeClient : IDisposable
         if (!_greeted)
         {
             _greeted = true;
-            // Made now, not at the first wormhole: the game compiles the shader, which can take a while the first time, once
-            // something is made of the material, seen or not.
             _mouthMaterials ??= MouthMaterials.Create(_effects.Current);
             _tunnelMaterial ??= FieldMaterial.Tunnel(_effects.Current);
-            _warm ??= new TunnelView(_tunnelMaterial);
+            Warm();
+            _driveLights.Prepare(!FieldMaterial.Plain(_effects.Current));
             // And what is drawn behind solid things (lightning, the sparks) has a state of its own, which has to be ready when lightning strikes.
+            // So has the glass of those who go through, and that has to be ready before they do.
             if (!FieldMaterial.Plain(_effects.Current))
+            {
                 _bolts ??= new Bolts(_effects.Current);
+                _passingGlass.Prepare();
+            }
         }
         if (!_answered && _asked < 12 && now - _askedAt > 5)
         {
@@ -398,6 +430,11 @@ internal sealed class WormholeClient : IDisposable
             if (_asked == 12)
                 Log.Write("The server hasn't answered: it has no WormholeDrive, or another version. Wormholes won't be seen here.");
         }
+        if (_olderServer is { } older && now >= older.At && _session.Get<InGameUI>() is { } shown)
+        {
+            _olderServer = null;
+            shown.DisplayNotification(new NotificationViewModel(older.Note.Title, older.Note.Text, TimeSpan.FromSeconds(15)));
+        }
         if (changed)
         {
             Rebuild();
@@ -406,11 +443,18 @@ internal sealed class WormholeClient : IDisposable
         }
         while (ClientInbox.TryTake(out var item))
             if (ReferenceEquals(item.Session, _session))
-                Receive(item.News);
+                Hear(item.News);
         Measure(camera);
+        _pictureTime = _picture.At(now, RenderEngineComponent.Instance.RenderFrameTime?.AnimationFrameTime.TotalSeconds ?? double.NaN);
+        TunnelView.LeftOut = _detail.LeftOut(now, _effects.Current, _ride is { InTunnel: true }, _benchmark != null);
+        HalfShading.Tick(_effects.Current, _ride is { InTunnel: true }, _detail.Halved);
         Ride(now, camera.Entity.Data.GetWorldTransform().Position);
         Strikes(camera, now);
         _alarms.Tick(now, _effects.Current.Volume);
+        _driveLights.Tick(now, _effects.Current.Volume, camera.Entity.Data.GetWorldTransform(),
+            _mouths.Values.Where(m => m.View is { Kind: MouthKind.Gate, Passing: true }).Select(m => m.View.Stands).ToList());
+        _ways.Tick(camera.Entity.Data.GetWorldTransform().Position, now);
+        _signatures.Tick(camera.Entity.Data.GetWorldTransform().Position, _effects.Current.SignatureMarks, now);
         if (_jolt)
         {
             _jolt = false;
@@ -421,7 +465,7 @@ internal sealed class WormholeClient : IDisposable
         IReadOnlyList<Solid> solids = TransitLanes.LaneAt(eye) < 0 && _mouths.Count > 0 && _effects.Current.HideOutside ? _solids.All(now) : [];
         _tearing.Clear();
         float hush = 1f;
-        foreach ((long id, ShownMouth mouth) in _mouths.ToList())
+        EachMouth((id, mouth) =>
         {
             double age = now - mouth.OpenedAt;
             mouth.View.Shielded = shields.Count > 0 && ShieldCover.InFront(eye, mouth.View.Centre, mouth.View.Radius, shields);
@@ -460,24 +504,24 @@ internal sealed class WormholeClient : IDisposable
             if (mouth.Cycle.Gone(age))
             {
                 mouth.Hum?.FadeOut(0.3f);
-                mouth.View.Dispose();
                 _mouths.Remove(id);
                 _known.Remove(id);
                 _passing.Remove(id);
+                mouth.View.Dispose();
             }
             else
             {
                 double away = (eye - mouth.View.Centre).Length() / Math.Max(1, mouth.View.Radius);
                 bool knock = (_effects.Current.ShockHit <= 0 || away > ShockWave.Furthest) && Crossed(age, seconds, mouth.Cycle.EndsAt - 0.1);
                 if (!mouth.Lingering && (Crossed(age, seconds, mouth.Cycle.TearsAt) || Crossed(age, seconds, mouth.Cycle.OpeningSeconds) || knock))
-                    _screen.Shake(camera, mouth.View.Centre, mouth.View.Radius);
+                    _screen.Shake(camera, mouth.View.Centre, mouth.View.Radius, _effects.Current);
                 // As it collapses, its wave runs out over everyone round it: it shakes the view as its front goes by.
                 double stage = mouth.Cycle.Stage(age);
                 if (!mouth.Lingering && _effects.Current.ShockHit > 0 && ShockWave.Hits(mouth.LastStage, stage, away) is { } strength)
                     _screen.Hit(camera, strength, _effects.Current);
                 mouth.LastStage = stage;
             }
-        }
+        });
         _backdrop.Settle(id => _mouths.TryGetValue(id, out ShownMouth? m) && OutsideView(id, m, eye));
         _rushing = _ride?.Rush ?? 0;
         _shipLights.Tick(Hooks.Flicker?.On == true ? _tearing : [], now);
@@ -493,6 +537,25 @@ internal sealed class WormholeClient : IDisposable
         if (now != _soundsAt)
             _still = 0;
         _soundsAt = now;
+    }
+
+    /// <summary>Each opening on its own: one that fails stands as it last was, and neither the others nor the ride stop for it.</summary>
+    private void EachMouth(Action<long, ShownMouth> does) => (_eachMouth ??= new EachInTurn<long, ShownMouth>(Failed)).Do(_mouths.ToList(), _now, does);
+
+    private EachInTurn<long, ShownMouth>? _eachMouth;
+
+    private void Failed(long id, ShownMouth mouth, Exception ex, bool says)
+    {
+        if (says)
+            Log.Write($"Wormhole {id} couldn't be shown this frame, the others go on: {ex}");
+        if (!mouth.Cycle.Gone(_now - mouth.OpenedAt))
+            return;
+        // (Its time is over, and nothing else would take it away any more.)
+        mouth.Hum?.FadeOut(0.3f);
+        _mouths.Remove(id);
+        _known.Remove(id);
+        _passing.Remove(id);
+        Release("a mouth that failed", mouth.View);
     }
 
     /// <summary>
@@ -544,6 +607,24 @@ internal sealed class WormholeClient : IDisposable
         _benchmark.Tick(place);
     }
 
+    /// <summary>One piece of news that can't be followed keeps neither the next one nor the rest of the frame from being shown.</summary>
+    private void Hear(string json)
+    {
+        try
+        {
+            Receive(json);
+        }
+        catch (Exception ex)
+        {
+            if (_now - _unheardAt < 60 && _now >= _unheardAt)
+                return;
+            _unheardAt = _now;
+            Log.Write($"Something the server said couldn't be followed: {ex}");
+        }
+    }
+
+    private double _unheardAt = double.NegativeInfinity;
+
     private void Receive(string json)
     {
         News? news;
@@ -561,12 +642,16 @@ internal sealed class WormholeClient : IDisposable
         if (news.V != News.Version && !_versionTold && (_versionTold = true))
             Log.Write($"The server runs another version of WormholeDrive (news {news.V}, this game {News.Version}): wormholes may look wrong.");
         if (news.Mouth is { } mouth)
-            Show(mouth);
+            Show(mouth.AsItIs());
         if (news.Closing is { } closing && _mouths.TryGetValue(closing.Id, out ShownMouth? shown))
         {
-            shown.Cycle.ClosesNowAt(closing.ClosesAt);
+            double closesAt = closing.ClosesAt;
             if (_known.TryGetValue(closing.Id, out var known))
-                _known[closing.Id] = (known.News with { ClosesAt = closing.ClosesAt }, known.OpenedAt);
+            {
+                closesAt -= MouthNews.Ahead(known.News.Opening);
+                _known[closing.Id] = (known.News with { ClosesAt = closesAt }, known.OpenedAt);
+            }
+            shown.Cycle.ClosesNowAt(closesAt);
         }
         if (news.Touched is { } touched && _mouths.TryGetValue(touched.Id, out ShownMouth? rippling))
         {
@@ -583,7 +668,7 @@ internal sealed class WormholeClient : IDisposable
         if (news.Passing is { } passing)
         {
             if (passing.On)
-                _passing[passing.Id] = (_now + 90, passing.Dark, passing.Out);
+                _passing[passing.Id] = (_now + MouthPassing.Lasts, passing.Dark, passing.Out);
             else
                 _passing[passing.Id] = (_now + 0.7, passing.Dark || _passing.TryGetValue(passing.Id, out var from) && from.Dark, passing.Out || _passing.TryGetValue(passing.Id, out var last) && last.Out); // (the ship itself may still be seen there a moment longer)
         }
@@ -591,36 +676,94 @@ internal sealed class WormholeClient : IDisposable
             GateOutline.Show(gate);
         if (news.Alarm is { } alarm)
             _alarms.Hear(alarm, _now);
+        if (news.Light is { } light)
+            _driveLights.Hear(light, _now);
         if (news.Strike is { } strike)
             _strikes.Add(strike);
-        if (news.Boarding is { } boarding && (boarding.On || _ride != null))
-            Riding().Board(boarding);
+        Entity? PilotedGrid() => _session.Get<ClientPlayersSessionComponent>()?.LocalPlayerController
+            ?.GetTopControllable<CockpitControllableComponent>()?.Entity.GetRoot() ?? _followed;
+        if (news.Boarding is { } boarding)
+        {
+            if (boarding.On || _ride != null)
+                Riding().Board(boarding);
+            if (_effects.Current.DockedShipRepair)
+            try { DockedReplica.Board(_session, boarding, boarding.On ? PilotedGrid() : null); }
+            catch (Exception ex) { Log.Write($"Dock approach unavailable: {ex.Message}"); }
+        }
         if (news.Ride is { } ride)
         {
+            ServerRules.ShipSways = ride is { Still: null, Alone: false }; // (the tunnel is made again with it: Tick)
             Riding().Begin(ride);
+            if (_effects.Current.DockedShipRepair)
+            try
+            {
+                DockedReplica.Start(_session, ride, PilotedGrid());
+            }
+            catch (Exception ex) { Log.Write($"Dock replica tracking unavailable: {ex.Message}"); }
             (_leading, _alone) = (null, ride.Alone); // (it may be another ship than before)
             LoadAhead(ride);
         }
         if (news.Rules is { } rules)
         {
-            (ServerRules.ReplaceFastTravel, ServerRules.Untouched) = (rules.ReplaceFastTravel, rules.Untouched);
+            (ServerRules.ReplaceFastTravel, ServerRules.Gated, ServerRules.Untouched) = (rules.ReplaceFastTravel, rules.Gated, rules.Untouched);
             ServerRules.Web = rules.Web; // (the tunnel is made again with it: Tick)
             if (rules.Style != null)
                 ServerRules.Style = rules.Style;
+            if (rules.Backs is { } backs)
+                ServerRules.Backs = backs;
             if (rules.Recipes is { } recipes)
                 BlockCosts.Apply(recipes.Sane());
             if (!_answered)
                 Log.Write("The server has answered: its wormholes are shown in this game.");
             _answered = true;
+            Listen(rules);
         }
+        if (news.Places is { } places)
+            PlacesKnown.Take(places);
+        if (news.PlaceChanges is { } changes)
+            PlacesKnown.Take(changes);
+        if (news.Way is { } way)
+            _ways.Take(way, _now);
+        if (news.Signature is { } signature)
+            _signatures.Take(signature, _now);
+        if (news.Hint is { } hint)
+            Say(hint);
         if (news.Notice is { } notice)
         {
             _session.Get<InGameUI>()?.DisplayNotification(new NotificationViewModel(notice.Title, notice.Text, TimeSpan.FromSeconds(6)));
             if (notice.Tone == Tone.Refused)
                 _sounds.Play("refuse", null, 0.7f * _effects.Current.Volume);
+            else if (notice.Sound is { } sound && sound.StartsWith("event:/UI/", StringComparison.Ordinal))
+                _sounds.Play(sound, null, _effects.Current.Volume);
         }
     }
 
+    /// <summary>A notice the player's own settings have a say in.</summary>
+    private void Say(Hint hint)
+    {
+        if (hint.Kind == Hint.Entry && !_effects.Current.EntryNotes || hint.Kind == Hint.Crew && _effects.Current.SwitchNotesSeen >= Hint.CrewTimes)
+            return;
+        if (hint.Kind == Hint.Crew)
+            _effects.Change(s => s.SwitchNotesSeen++);
+        _session.Get<InGameUI>()?.DisplayNotification(new NotificationViewModel(hint.Title, hint.Text, TimeSpan.FromSeconds(8)));
+    }
+
+    /// <summary>What the server can be asked for from now on. The first time it says so, this game says which version it is.</summary>
+    private void Listen(RulesNews rules)
+    {
+        ServerRules.Knows = rules.Knows ?? [];
+        if (!_serverChecked && (_serverChecked = true) && VersionNotes.Lacks(rules.Plugin))
+        {
+            _olderServer = (VersionNotes.OfServer(rules.Plugin), _now + 10); // (by then the loading screen is gone)
+            Log.Write($"This server's WormholeDrive is older than {VersionNotes.Blocks}: the new ship drives don't work here.");
+        }
+        if (rules.Knows == null || ServerLine.World == _session)
+            return;
+        ServerLine.World = _session;
+        ServerLine.Say(new Request(Request.Hello) { Name = PluginVersion.Text });
+    }
+
+    /// <param name="news">With its own ages (<see cref="MouthNews.AsItIs"/>).</param>
     private void Show(MouthNews news, double? openedAtAlready = null)
     {
         // Told again of one that stands already (the server has greeted us twice): nothing starts over.
@@ -641,7 +784,7 @@ internal sealed class WormholeClient : IDisposable
         _known[news.Id] = (news, openedAt);
         _mouthMaterials ??= MouthMaterials.Create(_effects.Current);
         bool flash = news.ClosesAt < 2; // where a ship steered out: a burst, not a doorway
-        var cycle = flash ? new MouthCycle(news.Radius, 0.15, news.ClosesAt, 1.2) : MouthCycle.Standard(news.Radius, news.ClosesAt, news.Seed);
+        var cycle = flash ? new MouthCycle(news.Radius, 0.15, news.ClosesAt, 1.2) : new MouthCycle(news.Radius, news.Opening ?? MouthCycle.ShipOpeningSeconds, news.ClosesAt, MouthCycle.ShipClosingSeconds, news.Seed);
         var view = new MouthView(news.Centre, news.Axis, news.Kind, cycle, _mouthMaterials, _effects.Current, news.Dark);
         float reach = Reach(news.Radius);
         float volume = _effects.Current.Volume;
@@ -856,6 +999,9 @@ internal sealed class WormholeClient : IDisposable
             .Contains(Vector3D.Transform(spot - at.Position, Quaternion.Inverse(at.Orientation)));
     }
 
+    /// <summary>Whether the player's own ship itself is on its way through this mouth. (All of what is in there is shown as theirs for longer, while somebody's picture is on its way out.)</summary>
+    private bool GoesThrough(long id, double now) => _ride?.Uses(id) == true || id == _ownExit && !_ownOut && _passing.TryGetValue(id, out var still) && now < still.Until;
+
     /// <summary>Moves the player's trip on, and shows the mouths the way it has them.</summary>
     private void Ride(double now, Vector3D eye)
     {
@@ -866,14 +1012,17 @@ internal sealed class WormholeClient : IDisposable
         {
             CameraMode.Hold();
             _ride.Paused = _benchmark?.Hiding == true;
+            _ride.PictureTime = _pictureTime;
             _ride.Indoors = _session.GetEntitiesOfType<CubeGridComponent>().Any(g => !g.Gone() && (g.Data.GetWorldTransform().Position - eye).LengthSquared() < 1e6 && Within(g, eye, 0));
             _ride.Masked = TransitLanes.LaneAt(eye) < 0;
             _ride.OutsideOnly = _farSide.AllClear;
+            _ride.Spared = _fliesOn.Spared;
+            _ride.Waits = _fliesOn.Squeezes;
             _ride.Emerging = _ride.ExitMouth is { } way && _passing.TryGetValue(way, out var until1) && now < until1.Until;
             if (_ride.ExitMouth is { } mine)
-                _ownExit = mine;
+                (_ownExit, _ownOut) = (mine, false);
         }
-        else if (_ownExit >= 0 && !(_passing.TryGetValue(_ownExit, out var still) && now < still.Until))
+        else if (_ownExit >= 0 && !GoesThrough(_ownExit, now) && !(_ownOut = _fliesOn.HoldsExit))
             _ownExit = -1; // the ride is over and the ship out of it: whoever comes out of it next (a station gate is used again and again) is someone else
         RideFrame frame = default;
         bool riding = _ride != null && _ride.Tick(now, eye, id => _mouths.GetValueOrDefault(id)?.View, out frame, LeadingShip(eye), _ownPlace.Find());
@@ -910,12 +1059,17 @@ internal sealed class WormholeClient : IDisposable
             loaded.Place.Dispose();
             _ahead = null;
         }
+        // (Before anything asks where somebody is seen. Out of a tunnel that was shut each came by an opening of their own: nobody is to be waited for at this one.)
+        _fliesOn.Tick(now, eye, _followed, _ride, _mouths.Select(m => (m.Key, m.Value.View)), _effects.Current.ShipsFlyOn && _benchmark?.Hiding != true && _ride?.OutAlone != true);
+        // (Not of the opening it comes out of or goes through, nor in a tunnel: there is nothing to turn back from.)
+        _backWarning.Tick(now, _effects.Current.BackWarning && _benchmark?.Hiding != true && _ride == null && TransitLanes.LaneAt(eye) < 0 ? _followed : null,
+            _mouths.Where(m => !m.Value.Lingering && !m.Value.View.Dark && !GoesThrough(m.Key, now)).Select(m => (m.Value.View, m.Value.Cycle, now - m.Value.OpenedAt)));
         _who.Own = Own();
-        foreach ((long id, ShownMouth mouth) in _mouths)
+        EachMouth((id, mouth) =>
         {
             mouth.View.Shown = frame.Hidden != id && _benchmark?.Hiding != true;
             // (The ship may still be coming out when the ride is over for the eyes.)
-            mouth.View.Aboard = _ride?.Uses(id) == true || id == _ownExit && _passing.TryGetValue(id, out var still) && now < still.Until;
+            mouth.View.Aboard = GoesThrough(id, now) || id == _ownExit && _fliesOn.HoldsExit;
             mouth.View.Passing = mouth.View.Aboard || _passing.TryGetValue(id, out var until) && now < until.Until;
             // Out of a station gate it comes the way others go in, and is hidden before the opening, not behind it.
             bool comesOut = mouth.View.Kind == MouthKind.Gate && (_passing.TryGetValue(id, out var how) && now < how.Until ? how.Out : id == _ride?.ExitMouth);
@@ -933,7 +1087,7 @@ internal sealed class WormholeClient : IDisposable
                 Log.Write(side == null ? $"View: the player's ship is done with wormhole {id}." : $"View: the player's ship goes through wormhole {id}, hidden {(side.Value ? "before" : "behind")} it.");
             }
             Vector3D way = mouth.View.Backwards ? -mouth.View.Inwards : mouth.View.Inwards;
-            (double deep, double wide) = mouth.View.Passing ? _who.Room(id, mouth.View.Stands, way, mouth.View.Radius,
+            (double deep, double wide, double theirs) = mouth.View.Passing ? _who.Room(id, mouth.View.Stands, way, mouth.View.Radius,
                 !comesOut && (mouth.View.Kind != MouthKind.Exit || mouth.View.Backwards), eye, mouth.View.Aboard, now) : default;
             // Rock behind it isn't in there either: the opening shows its tunnel from where the rock begins, and the sky is drawn over a ship
             // only as far as that. For those aboard it is gone altogether once the opening is all they see.
@@ -950,23 +1104,21 @@ internal sealed class WormholeClient : IDisposable
                 if (frame.Hidden == id && _ride is { InTunnel: true } && _benchmark?.Hiding != true && !FieldMaterial.Plain(_effects.Current))
                 {
                     Vector3D tunnelSide = Vector3D.Dot(eye - mouth.View.Stands, way) >= 0 ? way : -way;
-                    _farSide.Hide(id, mouth.View.Stands, tunnelSide, Math.Max(mouth.View.Radius, _ride.Wide), eye, s => _who.GoesThrough(id, s) || _own.Contains(s.Entity) || _own.Contains(s.Top), now);
+                    _farSide.Hide(id, mouth.View.Stands, tunnelSide, Math.Max(mouth.View.Radius, _ride.Wide), eye, s => _places.Moves(s.Entity) || _who.GoesThrough(id, s) || _own.Contains(s.Entity) || _own.Contains(s.Top), now);
                 }
             }
             else if (mouth.View.Passing && (mouth.View.Backwards ? back : ahead).Closed is { } closed)
                 deep = Math.Min(deep, closed);
             mouth.View.Room = (deep, wide);
-            // And what burns on the ship (flames, fire, smoke), which the game draws as see-through things the shroud can't cover, goes
-            // in with it, wherever the shroud is drawn.
-            if (mouth.View.Passing && frame.Hidden != id && _benchmark?.Hiding != true && !FieldMaterial.Plain(_effects.Current))
-                _passingEffects.Passes(mouth.View.Stands, way, mouth.View.Radius, mouth.View.Room, eye, mouth.View.Aboard, _who.Passers(id));
+            if (mouth.View.Passing && _benchmark?.Hiding != true && !FieldMaterial.Plain(_effects.Current))
+                GoesWithShip(id, mouth, way, theirs, eye, frame.Hidden == id, now);
             Trace(now, id, mouth, eye);
             mouth.View.Move(frame.Moved is { } moved && moved.Id == id ? (moved.Centre, moved.Scale) : null);
             // While the player rides, the trip's mouths hum from where their ends are drawn in the lane (RideView.HeardAt), and every hum is
             // placed against the view as drawn: so none stops dead or starts from nothing on the frames the ship is moved.
             if (mouth.Hum != null)
                 mouth.Hum.Place = _ride == null ? mouth.View.Centre : _sounds.AgainstView(_ride.HeardAt(id) ?? mouth.View.Centre, eye);
-        }
+        });
         _who.Settle(id => _mouths.TryGetValue(id, out ShownMouth? m) && m.View.Passing);
         _probe.Settle(_mouths.ContainsKey);
         _laneSight.Tick(eye, now);
@@ -974,23 +1126,54 @@ internal sealed class WormholeClient : IDisposable
         _unseen.Settle();
         _farSide.Settle();
         _passingEffects.Settle(_unseen.Out);
+        _passingGlass.Settle(eye, now);
+        _passingLights.Settle(now);
+        _passingHull.Settle(now);
         _ride?.Remask(_farSide.AllClear);
         _inside = TransitLanes.LaneAt(eye) < 0 && frame.Hidden is { } inside && _mouths.ContainsKey(inside) ? inside : null;
         if (TransitLanes.LaneAt(eye) is >= 0 and var viewLane)
             // (Already from a moment before they come out: not for a single frame may they stand in rock out there as something solid.
             // And in a lane rock reaches into, all the way: the server lets the ship through it, LaneCheck.)
             _ownPassage.Tick(ServerRules.Untouched && _ride is { Emerging: true } ? _ride.ExitMouth : _laneSight.RockInLane ? TransitLanes.PassageOf(viewLane) : null, 0, _followed, now);
-        else if (ServerRules.Untouched && _mouths.FirstOrDefault(m => m.Value.View.Aboard) is { Value.View: { } through } own)
+        else if (ServerRules.Untouched && _mouths.FirstOrDefault(m => GoesThrough(m.Key, now)) is { Value.View: { } through } own) // (not for those who are only drawn behind it still)
             _ownPassage.Tick(own.Key, Vector3D.Dot(eye - through.Stands, through.Backwards ? -through.Inwards : through.Inwards), _followed, now);
         else
             _ownPassage.Tick(null, 0, _followed, now);
+        DockedReplica.View(_session, _ride == null && _ownExit < 0 && frame.Hidden == null && !_ownPassage.Active);
         _bodyWatch.Tick(_followed, now);
+        _dockWatch.Tick(_followed, _ride != null, now);
         if (frame.Crossed || frame.Cut)
         {
             _sounds.Play("pass", null, 0.9f * _effects.Current.Volume);
             _screen.Cross(frame.Cut);
             _jolt = !frame.Cut;
         }
+    }
+
+    /// <summary>
+    /// What the shroud can't cover goes in with the ship as well: what burns on it (flames, fire, smoke), which the game draws as
+    /// see-through things, its lamps with their glare, and its windows and the visors of those aboard. And the parts of it that have gone
+    /// in whole aren't drawn at all, so that the shroud has only the rest to cover.
+    /// </summary>
+    /// <param name="way">From the opening to where the ship is hidden.</param>
+    /// <param name="theirs">How far in there all there is belongs to those who go through, in radii (<see cref="WhoPasses.Room"/>).</param>
+    /// <param name="inside">The player's eyes are in its tunnel, where nothing of the ship is hidden.</param>
+    private void GoesWithShip(long id, ShownMouth mouth, Vector3D way, double theirs, Vector3D eye, bool inside, double now)
+    {
+        MouthView view = mouth.View;
+        if (!inside) // (wherever the shroud is drawn)
+        {
+            (double Deep, double Wide) room = view.Room.Deep > 0 ? (theirs, view.Room.Wide) : default;
+            _passingEffects.Passes(view.Stands, way, view.Radius, room, eye, _who.Passers(id)); // (flames reach in before the ship does)
+            if (Hooks.Flicker?.On == true) // (what sends them their light)
+                _passingLights.Passes(view.Stands, way, view.Radius, room, eye, _who.Within(id), now);
+            if (Hooks.HullGoesIn?.On == true)
+                _passingHull.Passes(view.Stands, way, view.Radius, eye, _who.Within(id), now);
+        }
+        // The glass is told of the opening all the while, and whose eyes look at it: then nothing is told anew on the very frame the
+        // player's own view passes the opening, when any hitch would be felt.
+        bool before = Vector3D.Dot(eye - view.Stands, way) <= 0;
+        _passingGlass.Passes(GlassCut.Of(view.Stands, way, view.Radius, mouth.Cycle.Stage(now - mouth.OpenedAt), mouth.Cycle.Seed, theirs, inside || view.Aboard && before), _who.Passers(id), now);
     }
 
     private bool _markersAway;
@@ -1007,6 +1190,27 @@ internal sealed class WormholeClient : IDisposable
             : !_effects.Current.HideMarkers ? "Markers: back, HideMarkers is off."
             : _ride == null || !viewIn ? "Markers: fading back in, the view is out of the wormhole."
             : "Markers: fading back in, the player's own place is through the exit ahead of the view.");
+    }
+
+    /// <summary>
+    /// Makes one of everything now, not at the first wormhole: the game compiles a shader, which can take a while the first time, once
+    /// something is made of its material, seen or not. The opening first: it is what is seen first.
+    /// </summary>
+    private void Warm()
+    {
+        (WarmMouth? mouth, WarmTunnels? tunnels) = (_warmMouth, _warm);
+        (_warmMouth, _warm) = (null, null);
+        try
+        {
+            _warmMouth = new WarmMouth(_effects.Current);
+            _warm = new WarmTunnels(_effects.Current);
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"The wormhole graphics couldn't be made ready ahead of time (the first wormhole may show late): {ex}");
+        }
+        mouth?.Dispose(); // (only now: the game lets go of what nothing is made of any more)
+        tunnels?.Dispose();
     }
 
     /// <summary>Settings changed: everything drawn is made again with them.</summary>
@@ -1029,8 +1233,7 @@ internal sealed class WormholeClient : IDisposable
         _streamers?.Dispose();
         _streamers = null;
         _bolts = null;
-        _warm?.Dispose();
-        _warm = null;
+        Warm();
         foreach ((MouthNews news, double openedAt) in mouths)
             Show(news, openedAt);
         if (_ride != null)
@@ -1078,7 +1281,10 @@ internal sealed class WormholeClient : IDisposable
         Back(() => _tone?.Tick(show: false, hold: false));     // the eye: no longer held, nor darkened
         Back(() => _tunnelLight?.Hide());                      // the sun and sky as they were
         Back(() => Markers.Tell(false));                       // the markers back
+        Back(_places.LetGo);                                   // everybody drawn where they are
         Back(() => { _unseen.Settle(); _passingEffects.Settle(_unseen.Out); }); // nothing left out of the picture
+        Back(() => _passingHull.Settle(_now));                 // nor any part of a ship
+        Back(() => _passingGlass.Settle(default, _now));       // nor any of its glass
         Back(_screen.Dispose);                                 // the field of view, if it is still ours
     }
 
@@ -1178,16 +1384,27 @@ internal sealed class WormholeClient : IDisposable
         if (_disposed)
             return;
         _disposed = true;
+        DockedReplica.Stop(_session);
         // First what the rest of the game would go on living with: its sun, its exposure, the player's view. And each on its own:
         // one that fails as the world comes down must not keep the others from being let go.
         Release("the sun", _tunnelLight);
         Release("the exposure", _tone);
         Release("the view", _screen);
         Release("the ship lights", _shipLights);
+        Release("the lights of the drives", _driveLights);
+        Release("the ways shown", _ways);
+        Release("the signatures shown", _signatures);
+        Release("the warning of a back", _backWarning);
         Release("the flames and smoke of those who pass", _passingEffects);
+        Release("the glass of those who pass", _passingGlass);
+        Release("the hulls of those who pass", _passingHull);
+        Release("the ships that fly on", _fliesOn);
         Release("what was out of the picture", _unseen);
         Release("the benchmark", _benchmark);
+        Release("the tunnel's detail", _detail);
+        HalfShading.Wanted = false;
         Release("the ride", _ride);
+        Release("the opening kept ready", _warmMouth);
         Release("the tunnel kept ready", _warm);
         Release("the far end", _ahead?.Place);
         foreach (ShownMouth mouth in _mouths.Values)
@@ -1210,7 +1427,7 @@ internal sealed class WormholeClient : IDisposable
         }
         catch (Exception ex)
         {
-            Log.Write($"As the world closed, {what} couldn't be put away: {ex.Message}");
+            Log.Write($"{char.ToUpperInvariant(what[0])}{what[1..]} couldn't be put away: {ex.Message}");
         }
     }
 }

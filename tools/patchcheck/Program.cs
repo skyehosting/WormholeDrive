@@ -1,6 +1,10 @@
 // Offline check, no game started: loads the game's DLLs and WormholeDrive, checks every hook and every game member the
 // plugin's code uses against this game build, then applies the hooks for real in this process.
 //   dotnet run -c Release --project tools\patchcheck -- "<Game2 folder>" "<full path>\bin\Release\WormholeDrive.dll"
+// It also says whether Keen changed what is inside the game's methods we use, since the version we last looked at (Inside\, known\).
+// With one of these behind it, it only does that:
+//   --show "<older Game2 folder>" [name]    what changed, side by side
+//   --write                                 this version is written down as looked at
 using System.Reflection;
 using System.Runtime.Loader;
 using HarmonyLib;
@@ -15,7 +19,7 @@ AssemblyLoadContext.Default.Resolving += (ctx, name) =>
     }
     return null;
 };
-return Check.Run(game, plugin);
+return Check.Run(game, plugin, args[2..]);
 
 static class Check
 {
@@ -84,13 +88,17 @@ static class Check
         }
     }
 
-    public static int Run(string game, string plugin)
+    public static int Run(string game, string plugin, string[] ask)
     {
         Assembly asm = AssemblyLoadContext.Default.LoadFromAssemblyPath(plugin);
+        var used = new UsedMethods(asm);
+        used.Listen();
         foreach (string name in new[] { "SpaceEngineers2", "Game2.Simulation", "Game2.Client", "Game2.Game" })
             Assembly.LoadFrom(Path.Combine(game, name + ".dll"));
         Type compat = asm.GetType("SE2Core.Compat", true)!;
         string report = (string)compat.GetMethod("RunOffline", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+        if (ask.Length > 0)
+            return Ask(game, used, ask);
         Console.Write(report);
         int bad = report.Split('\n').Count(l => l.StartsWith("OFF|") || l.StartsWith("WARN|") || l.StartsWith("NOFEATURES"));
 
@@ -119,9 +127,60 @@ static class Check
             Console.WriteLine($"PATCHED|{patched.DeclaringType?.FullName}.{patched.Name}");
         int count = harmony.GetPatchedMethods().Count();
         if (count < 6) { Console.WriteLine($"FAIL|only {count} of 6 hooks applied"); bad++; }
-        bad += HotbarLookup(game, asm) + CallerSensitive(harmony) + LateShader(asm) + AheadOfTime(asm);
+        bad += HotbarLookup(game, asm) + HalfShading.Check(asm, harmony) + CallerSensitive(harmony) + LateShader(asm) + AheadOfTime(asm) + GpsStore.Check(game, plugin);
+        Insides(game, used);
         Console.WriteLine(bad == 0 ? "ALL CHECKS PASSED" : $"{bad} PROBLEM(S)");
         return bad;
+    }
+
+    /// <summary>What Keen changed inside the methods we use: a warning at most, so nothing that goes wrong here counts either.</summary>
+    private static void Insides(string game, UsedMethods used)
+    {
+        try
+        {
+            using var inside = new InsideCheck(game, KnownFolder(), used.Find());
+            foreach (string missed in used.Missed)
+                Console.WriteLine($"INSIDE|{missed}");
+            inside.Compare(line => Console.WriteLine($"INSIDE|{line}"));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"INSIDE|What is inside the game's methods couldn't be looked at: {ex.Message}");
+        }
+    }
+
+    private static int Ask(string game, UsedMethods used, string[] ask)
+    {
+        using var inside = new InsideCheck(game, KnownFolder(), used.Find());
+        try
+        {
+            switch (ask)
+            {
+                case ["--write"]:
+                    inside.Write(Console.WriteLine);
+                    return 0;
+                case ["--show", _] or ["--show", _, _]:
+                    inside.Show(ask[1], ask.ElementAtOrDefault(2), Console.Out);
+                    return 0;
+                default:
+                    Console.WriteLine("only --show \"<older Game2 folder>\" [part of a method's name], or --write");
+                    return 2;
+            }
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or BadImageFormatException) // (a folder that isn't the game's, a damaged file)
+        {
+            Console.WriteLine(ex.Message);
+            return 2;
+        }
+    }
+
+    /// <summary>known\ next to this program's source, whichever folder it was started from.</summary>
+    private static string KnownFolder()
+    {
+        for (DirectoryInfo at = new(AppContext.BaseDirectory); at != null; at = at.Parent)
+            if (File.Exists(Path.Combine(at.FullName, "patchcheck.csproj")))
+                return Path.Combine(at.FullName, "known");
+        throw new DirectoryNotFoundException($"the source of this check isn't above {AppContext.BaseDirectory}");
     }
 
     /// <summary>With our hooks in place the game must still find the panel of every block, its own and ours, by name.</summary>

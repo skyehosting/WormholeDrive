@@ -19,7 +19,7 @@ public static class MouthBits
 
     /// <param name="stage">Where in its life it is (<see cref="MouthCycle.ShownStage"/>).</param>
     /// <param name="fadeLevel">How much of its mask is drawn while it fades: 0 a quarter, 3 all of it (<see cref="MaskFade.Level"/>).</param>
-    /// <param name="passingDeep">How deep the ship passing through reaches, in radii; null while none does, or nobody knows.</param>
+    /// <param name="passingDeep">How deep the ship passing through reaches, in radii, 0 while it is only coming; null while none does, or nobody knows.</param>
     public static uint Pack(double stage, int fadeLevel = 3, double? passingDeep = null)
     {
         uint low;

@@ -1,0 +1,190 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "1a50f3c7-5dbc-54aa-bcf6-3183d3c9cc5a",
+    "SubParts": {
+      "94cb33fb-eaa8-5728-885f-f0d025dccc65": "4e60084e-88c4-5e60-97e8-574a1c5a4276",
+      "7b7644f6-cdbc-50a4-ad76-8790b59b99f3": "5f3ff4a5-31d5-550f-bb37-702fa980caa0",
+      "a7d74714-b0d2-5fe7-8b85-95cadd9bf890": "5a58557d-b9d5-5666-b5f5-64a3f33855a2",
+      "997f5294-3db1-5cfe-b20c-b7f78d60ff7d": "12a386d7-5f9e-5cfe-b2d5-29431d44b9af",
+      "e9de5421-f4c9-5914-8e28-47f6cd449af7": "cba7d3ed-731d-5cb9-aa11-9165b5870cbd",
+      "16252644-ea0a-5273-ab70-8755434add09": "f7696eee-a1f4-5f51-9064-11c8f46e3cb7",
+      "88b6cece-daca-5aa8-96b3-e59132d5ed4a": "ff59f5e1-e7db-59dd-af42-bfbe9c10a21b",
+      "38f694cd-e9e3-5864-8e62-9b369fea3c44": "0c259027-a629-5ca3-a929-e87f85cae3a5",
+      "fe4a9f90-29e5-500a-b5a6-b3b51cdf3887": "997b2f72-4436-5ed5-8aad-71efcd993ba3",
+      "e6464a04-abab-526b-b4ec-04410083dba4": "a91a8565-c9c3-5a62-bf59-51fec9bbbe87",
+      "ac1f2bd3-bfba-5ccc-aeb6-64b848e468d7": "60583a74-29d2-599f-8c38-fc5cae471bfe",
+      "b4c907f3-99d4-5c50-9a1b-46f998eb9b96": "4db82b23-046e-544d-bb93-f28984fba583",
+      "3209039e-d550-5773-81bd-25eaa9e15005": "e302e032-3994-5eff-82c3-0861958bc42a",
+      "48856ccc-be56-5ce2-86a5-b6f7f0fe818e": "8d4441ab-5363-5c2d-98a7-d3854e74056e",
+      "6962a1e3-7f56-5fba-a8c5-03344d5802b3": "d977b175-9423-5a1c-a6c3-de60813cf3ab"
+    },
+    "MeshPartsToHideWhenActive": [
+      {
+        "Key": "c6664366-e809-5981-a9f8-f9a8885328f9",
+        "Value": "Fracture_01_Lies-Chrome"
+      },
+      {
+        "Key": "e1aebf47-7b6e-50dd-95de-a39b692726f7",
+        "Value": "Fracture_01_Lies-MetalDull"
+      },
+      {
+        "Key": "2b1f0f5b-5e72-5616-970b-4224e647a6b1",
+        "Value": "Fracture_01_Lies-VesperLight"
+      },
+      {
+        "Key": "eea00c27-ba7a-540b-8576-5100c0262ed2",
+        "Value": "Fracture_01_Lies-VesperProtoFrame"
+      },
+      {
+        "Key": "be899d16-6e86-52c1-8eb9-e89ff08cc613",
+        "Value": "Fracture_01_Lies-VesperProtoMarks"
+      },
+      {
+        "Key": "5ba83d9f-2cc9-5054-8624-6e4dac71d16f",
+        "Value": "Fracture_01_Lies-VesperProtoPlateShip"
+      },
+      {
+        "Key": "b7bc2302-045b-5dbe-b318-e6923df24960",
+        "Value": "Fracture_01_Lies-VesperProtoRim"
+      },
+      {
+        "Key": "c2885722-0f31-5f6c-a659-487b5748b31e",
+        "Value": "Fracture_03_Lies-Chrome"
+      },
+      {
+        "Key": "42cb04a1-e942-54fb-b307-acf187c540a7",
+        "Value": "Fracture_03_Lies-VesperProtoFrame"
+      },
+      {
+        "Key": "ff008bc0-363f-588c-aaee-99b692c0daa2",
+        "Value": "Fracture_03_Lies-VesperProtoMarks"
+      },
+      {
+        "Key": "7d34b9f4-8e9e-57aa-8092-5a0f09e65366",
+        "Value": "Fracture_03_Lies-VesperProtoPlateShip"
+      },
+      {
+        "Key": "be1b7a08-1cea-5b5f-ad7c-ebeea3b9145b",
+        "Value": "Fracture_03_Lies-VesperProtoRim"
+      },
+      {
+        "Key": "0837056e-0186-595b-b334-0cb9735dfce9",
+        "Value": "Fracture_04_Lies-Chrome"
+      },
+      {
+        "Key": "81532dac-1ab1-500e-9909-0103099ed1d5",
+        "Value": "Fracture_04_Lies-MetalDull"
+      },
+      {
+        "Key": "eebe0ced-e4c1-5264-b2ca-77ef6ca84b76",
+        "Value": "Fracture_04_Lies-VesperLight"
+      },
+      {
+        "Key": "4e13b7b3-f0df-548e-98c2-00154e08d830",
+        "Value": "Fracture_04_Lies-VesperProtoFrame"
+      },
+      {
+        "Key": "d83a44bc-96fb-5e31-bc0a-1e3e77f44535",
+        "Value": "Fracture_04_Lies-VesperProtoMarks"
+      },
+      {
+        "Key": "74f0452c-4473-54eb-a897-e099333f4c5b",
+        "Value": "Fracture_04_Lies-VesperProtoPlateShip"
+      },
+      {
+        "Key": "fb30beb8-7b45-53b4-a935-8f5a6f555abd",
+        "Value": "Fracture_04_Lies-VesperProtoRim"
+      },
+      {
+        "Key": "2a4073c2-99dc-5faa-a959-ed0e2638d59e",
+        "Value": "Fracture_06_Lies-Chrome"
+      },
+      {
+        "Key": "1055b984-e614-5313-8792-2246b608b039",
+        "Value": "Fracture_06_Lies-VesperProtoFrame"
+      },
+      {
+        "Key": "65e86007-fab3-533d-b7fd-514b4d0a780c",
+        "Value": "Fracture_06_Lies-VesperProtoMarks"
+      },
+      {
+        "Key": "d7d6dad6-52ca-5f93-a7f0-b7541f91bbcf",
+        "Value": "Fracture_06_Lies-VesperProtoPlateShip"
+      },
+      {
+        "Key": "bb1016c7-9499-5c18-9719-dbdcab4cb136",
+        "Value": "Fracture_06_Lies-VesperProtoRim"
+      },
+      {
+        "Key": "f7d26f1d-7eaf-564e-b31d-0f98be002ca6",
+        "Value": "Fracture_09-MetalDull"
+      },
+      {
+        "Key": "1c1755b8-14e7-5653-9601-2e81f221852f",
+        "Value": "Fracture_09-VesperLight"
+      },
+      {
+        "Key": "9add88ea-24d9-5128-9b82-750f938c4379",
+        "Value": "Fracture_09-VesperProtoFrame"
+      },
+      {
+        "Key": "3d6d8960-6ceb-5b13-9ddc-31c8df7016bd",
+        "Value": "Fracture_10-MetalDull"
+      },
+      {
+        "Key": "79ccd96a-9417-5153-af66-a3e7cdfd7ad4",
+        "Value": "Fracture_10-VesperLight"
+      },
+      {
+        "Key": "8fa9980c-bef4-50ef-9c97-46b57c0d6598",
+        "Value": "Fracture_10-VesperProtoFrame"
+      },
+      {
+        "Key": "e7839d28-de91-5c9e-8c83-ac50b07b464a",
+        "Value": "Moving-MetalDull"
+      },
+      {
+        "Key": "a788491a-fac2-531f-a3c8-e62da86b5a4d",
+        "Value": "Moving-VesperLight"
+      },
+      {
+        "Key": "348093bc-d5a8-5e7b-b857-24aa00a7f720",
+        "Value": "Moving-VesperProtoFrame"
+      },
+      {
+        "Key": "cf0f492a-6c90-53b9-84ac-f9cca5d58de2",
+        "Value": "Moving_Lies-Chrome"
+      },
+      {
+        "Key": "e412e999-a9ba-5375-9aa5-adb3a386ebf6",
+        "Value": "Moving_Lies-MetalDull"
+      },
+      {
+        "Key": "d3082439-f28d-53c1-aeb5-910928379d38",
+        "Value": "Moving_Lies-VesperLight"
+      },
+      {
+        "Key": "80bb550c-b20e-52a5-a059-05baacee2f61",
+        "Value": "Moving_Lies-VesperProtoFrame"
+      },
+      {
+        "Key": "b12555bf-bd43-558a-8c6b-7a7ea180e461",
+        "Value": "Moving_Lies-VesperProtoMarks"
+      },
+      {
+        "Key": "a567a11b-2577-5df4-bab7-1c239e877489",
+        "Value": "Moving_Lies-VesperProtoPlateShip"
+      },
+      {
+        "Key": "e9e65f4c-8b17-55a8-bc5f-8c7031a538b6",
+        "Value": "Moving_Lies-VesperProtoRim"
+      }
+    ]
+  }
+}

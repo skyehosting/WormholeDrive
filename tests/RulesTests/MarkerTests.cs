@@ -9,8 +9,10 @@ namespace WormholeDrive.Tests;
 /// <summary>
 /// The markers on the player's screen: they fade out as the player passes through the entrance's horizon (their seat, or the view
 /// if that is through first), stay away all through the trip, and fade back in as the first of the two is through the exit's.
-/// Whole trips are flown through the plugin's own ride code, frame by frame, as in RideTests.
+/// Whole trips are flown through the plugin's own ride code, frame by frame, as in RideTests (and in one collection with them:
+/// a ride made here would be the last one made while they read theirs).
 /// </summary>
+[Collection("Ride")]
 public class MarkerTests
 {
     private const double Dt = 1 / 60.0;

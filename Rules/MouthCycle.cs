@@ -196,6 +196,15 @@ public sealed class MouthCycle
     /// </summary>
     public static double Dark(double stage) => stage < 1 ? 1 - Smooth(Math.Clamp((stage - 0.43) / 0.29, 0, 1)) : 0;
 
+    /// <summary>
+    /// How brightly it shines on what is round it at a stage: half as much while it is dark, up to five times as much as it flares. Once it
+    /// has shut, its light dies away within about a second, as the flash it leaves does (WormholeField.hlsli, MouthCore), and not only
+    /// when its last ripple is over.
+    /// </summary>
+    /// <param name="bolt">What a lightning bolt adds to its flare just now.</param>
+    public static double Shine(double stage, double bolt = 0) =>
+        (1 + 3 * (Flare(stage) + bolt)) * (1 - 0.5 * Dark(stage)) * Math.Pow(1 - Math.Clamp((stage - 2) / ShockWave.Span * 3, 0, 1), 3);
+
     private static double Bump(double x, double at, double width, double height) => height * Math.Max(0, 1 - Math.Abs(x - at) / width);
 
     private static double Smooth(double t) => t * t * (3 - 2 * t);

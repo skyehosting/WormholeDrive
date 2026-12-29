@@ -1,0 +1,40 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "399d614d-09ae-55cb-8226-1f10106d0c48",
+    "SubParts": {
+      "96a8c379-e6f0-581f-8de0-35552f029e11": "10a2c7a3-90ba-5ff1-8bc2-a96401702529"
+    },
+    "MeshPartsToHideWhenActive": [
+      {
+        "Key": "ac16561b-d346-58f4-93f6-54b8e044306b",
+        "Value": "Fracture_09-Copper"
+      },
+      {
+        "Key": "f7d26f1d-7eaf-564e-b31d-0f98be002ca6",
+        "Value": "Fracture_09-MetalDull"
+      },
+      {
+        "Key": "139adb9c-6edf-5b96-86cd-c11a1fcb5168",
+        "Value": "Fracture_09-VesperIron"
+      },
+      {
+        "Key": "ea23c98d-c25c-5059-9280-3b9171ab9f07",
+        "Value": "Moving-Copper"
+      },
+      {
+        "Key": "e7839d28-de91-5c9e-8c83-ac50b07b464a",
+        "Value": "Moving-MetalDull"
+      },
+      {
+        "Key": "632982c1-2ce3-5e9d-befd-217ed0718406",
+        "Value": "Moving-VesperIron"
+      }
+    ]
+  }
+}

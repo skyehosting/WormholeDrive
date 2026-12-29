@@ -9,7 +9,7 @@ namespace WormholeDrive.Game.Effects;
 
 /// <summary>
 /// Lightning that strikes a ship in the dark passage: a few bolts at most, each flickering for a third of a second between the
-/// clouds and where it hit, moving with the ship.
+/// clouds and where it hit, moving with the ship. And the small one that jumps on a station machine (LiveCore).
 /// </summary>
 internal sealed class Bolts : IDisposable
 {
@@ -31,15 +31,19 @@ internal sealed class Bolts : IDisposable
     private readonly IRuntimeMeshData _mesh;
     private readonly RuntimeModel _model;
     private readonly Bolt[] _bolts;
+    private readonly ColorLinear _bright;
     private int _next;
 
-    public Bolts(EffectSettings settings)
+    /// <param name="most">So many at once.</param>
+    /// <param name="bright">The light of one that has just struck; null: of one that strikes a ship.</param>
+    public Bolts(EffectSettings settings, int most = 5, ColorLinear? bright = null)
     {
+        _bright = bright ?? new ColorLinear(0.75f, 0.70f, 1f, 1f) * 6000f;
         _material = FieldMaterial.Bolt(settings);
         RenderContracts render = RenderEngineComponent.Instance.RenderContracts;
         _mesh = FieldMesh.Bolt(_material.Definition);
         _model = render.CreateRuntimeModel(_mesh, RenderRuntimeDataType.Unknown);
-        _bolts = Enumerable.Range(0, 5).Select(_ =>
+        _bolts = Enumerable.Range(0, most).Select(_ =>
         {
             RootEntity root = render.CreateRootEntity("WormholeBolt", WorldTransform.Identity);
             return new Bolt(root, render.CreateModelEntity("WormholeBolt", _model, RelativeTransform.Identity, root, Flags),
@@ -63,12 +67,12 @@ internal sealed class Bolts : IDisposable
             if (show && ship is { } s)
             {
                 Vector3D at = s.Position + Vector3D.Transform(b.At, s.Orientation), from = s.Position + Vector3D.Transform(b.From, s.Orientation), way = from - at;
-                double length = Math.Max(0.5, way.Length());
+                double length = Math.Max(0.1, way.Length());
                 var place = new WorldTransform(at, TunnelView.Facing(way / length));
                 b.Root.UpdateTransform(in place);
                 b.Model.SetEntityCustomData<SafeZoneMeshData>(new SafeZoneMeshData((float)length, new ColorSRGB { PackedValue = (uint)(life * 255) | b.Seed << 8 }));
                 float strong = (float)(Math.Exp(-life * 4) * (0.6 + 0.4 * Math.Cos(life * 40)));
-                b.Light.SetParameters(new ColorLinear(0.75f, 0.70f, 1f, 1f) * (6000f * strong), null);
+                b.Light.SetParameters(_bright * strong, null);
             }
             if (show == b.Shown)
                 continue;

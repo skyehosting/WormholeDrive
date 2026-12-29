@@ -1,7 +1,7 @@
 using Keen.VRage.Core.EngineComponents; using Keen.VRage.Library.Definitions; using Keen.VRage.Library.Utils; using Keen.VRage.Library.Filesystem; using Keen.VRage.Library.Localization;
-using Keen.VRage.DCS.ObjectBuilders; using Keen.Game2.Simulation.StreamedUI.Categories; using Keen.Game2.Simulation.GameSystems.Progression;
+using Keen.VRage.DCS.ObjectBuilders; using Keen.Game2.Simulation.StreamedUI.Categories; using Keen.Game2.Simulation.GameSystems.Progression; using Keen.Game2.Client.UI.TerminalScreen.GScreen; using Keen.Game2.Client.UI.TerminalScreen.GScreen.CentralPanel;
 static class Probe {
-  static readonly Guid Kind = new("7c8287e9-245d-528a-a52e-08caaf6c47f5"), Icon = new("16613c85-ff2f-5902-9fea-b1f0e0acc9b9"), Power = new("c669c459-2221-5805-8a6e-1c88c00051d0"), ServerPrefab = new("79b66adb-326f-5271-8891-5c82d8894afb"), ClientPrefab = new("c0e949ea-d2ab-5c3d-bc64-085889734dec"), Unlock = new("c7b8e669-e76b-4edb-aa18-8067d0340b96"), Group = new("4d56007b-e484-45a4-bf78-8e0226d535aa");
+  static readonly Guid Kind = new("7c8287e9-245d-528a-a52e-08caaf6c47f5"), Icon = new("16613c85-ff2f-5902-9fea-b1f0e0acc9b9"), Power = new("c669c459-2221-5805-8a6e-1c88c00051d0"), ServerPrefab = new("79b66adb-326f-5271-8891-5c82d8894afb"), ClientPrefab = new("c0e949ea-d2ab-5c3d-bc64-085889734dec"), Unlock = new("c7b8e669-e76b-4edb-aa18-8067d0340b96"), Group = new("4d56007b-e484-45a4-bf78-8e0226d535aa"), Ours = new("66328f18-49d0-5cce-8151-df9fec7b4a77"), Prototechs = new("abf40f95-d07d-5f9c-8634-0d05e9ae7d12"), Stations = new("7c780a16-85f1-585b-ba19-fbb5ebf23085");
   public static void Merged(DefinitionSetManagerEngineComponent m) {
     foreach (var s in m.AvailableDefinitionSets) {
       var t = m.GetDefinitionLocator(s).GetDefinitionsAsync(); var d = t.GetAwaiter().GetResult();
@@ -27,15 +27,33 @@ static class Probe {
     Console.WriteLine("  unlocked at start in survival=" + dm.GetPostProcessor<ProgressionInitialUnlockPostProcessor>().AllBlocks.Contains(sp.Composition));
     dm.TryGetDefinition(Group, out BlockGroupDefinition g); Console.WriteLine("  subcategories: " + string.Join(", ", g.Subcategories.Select(x => x.Name + " tiles=" + x.Tiles.Length)));
   }
-  /// What the G menu does (GScreen BlockGroupTileModel, TilesPanelViewModel): a tile per group, searched by the group's name and the block names of its first kind.
+  /// What players type to find our generators ("drive" and "jump" are what they were called before, and what the game calls its own), and which tile each has to bring: the three classes', their Prototechs', the station's.
+  static readonly (string Search, bool Classes, bool Prototech, bool Station)[] Words = [("wormhole", true, true, true), ("generator", true, true, true), ("wormhole generator", true, true, true), ("drive", true, true, true), ("jump", true, true, true), ("jump drive", true, true, true), ("wormhole drive", true, true, true),
+    ("performance", true, true, false), ("industrial", true, true, false), ("military", true, true, false), ("prototech", false, true, false), ("prototech military", false, true, false), ("station", false, false, true), ("cage", false, false, true), ("vessel", false, false, true), ("gravity", false, false, false)];
+  /// Whether the game's own search box, with this typed into it, shows a tile that goes by these names.
+  static bool Finds(string typed, string names) {
+    object Bare(Type t) => System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(t); const System.Reflection.BindingFlags Own = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+    var box = (CentralPanelControlsViewModel)Bare(typeof(CentralPanelControlsViewModel)); typeof(CentralPanelControlsViewModel).GetField("_searchQuery", Own).SetValue(box, typed);
+    var tile = (TileModel)Bare(typeof(BlockGroupTileModel)); typeof(TileModel).GetProperty("SearchNames").SetValue(tile, names); return box.SearchFunc(tile);
+  }
+  /// What the G menu does (GScreen BlockGroupTileModel): a tile per group, searched by the group's name and the block names of its first kind.
   public static bool Menu() {
     var dm = Singleton<DefinitionManager>.Instance; var tm = Singleton<TextManager>.Instance; bool good = true;
     string NamesOf(BlockGroupDefinition t) => tm.GetText(t.Name) + " " + string.Join(" ", t.BlockKinds[0].Blocks.Select(b => b.Definition<Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockComponent, Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockDefinition>().UIData.Name.ToString()));
-    var tiles = dm.GetDefinitionsOfTypeAndDescendants<CategoryDefinition>().SelectMany(c => c.Subcategories.SelectMany(s => s.Tiles.OfType<BlockGroupDefinition>().Where(t => t.BlockKinds.Length > 0).Select(t => (Where: tm.GetText(c.Name) + " > " + tm.GetText(s.Name), Tile: t)))).ToList();
-    foreach (string search in new[] { "wormhole", "jump", "jump drive", "gravity" }) {
-      var hits = tiles.Where(t => NamesOf(t.Tile).Contains(search, StringComparison.InvariantCultureIgnoreCase)).ToList();
-      Console.WriteLine($"  search '{search}': " + string.Join("; ", hits.Select(h => h.Where + " > " + tm.GetText(h.Tile.Name))));
-      good &= hits.Any(h => (h.Tile.BlockKinds[0].Guid == Kind) == (search != "gravity"));
+    var tiles = dm.GetDefinitionsOfTypeAndDescendants<CategoryDefinition>().SelectMany(c => c.Subcategories.SelectMany(s => s.Tiles.OfType<BlockGroupDefinition>().Where(t => t.BlockKinds.Length > 0 && t.BlockKinds[0].Blocks.Length > 0).Select(t => (Where: tm.GetText(c.Name) + " > " + tm.GetText(s.Name), Tile: t)))).ToList();
+    foreach (var (search, classes, prototech, station) in Words) {
+      var hits = tiles.Where(t => Finds(search, NamesOf(t.Tile))).ToList(); bool Hit(Guid tile) => hits.Any(h => h.Tile.Guid == tile);
+      Console.WriteLine($"  search '{search}': " + string.Join("; ", hits.Select(h => h.Where + " > " + tm.GetText(h.Tile.Name).Replace("\n", " | "))));
+      if ((Hit(Ours), Hit(Prototechs), Hit(Stations)) != (classes, prototech, station)) { Console.WriteLine($"FAIL|'{search}' in the G menu finds the wrong tiles"); good = false; }
+    }
+    foreach (OurDrive drive in OurDrive.All) {
+      if (!drive.Load(out var server, out _)) { good = false; continue; }
+      var kind = server.Composition.TryGetDefinition<Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockComponent, Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockDefinition>()?.BlockKind;
+      bool there = tiles.Any(t => t.Tile.BlockKinds.Contains(kind)), open = dm.GetPostProcessor<ProgressionInitialUnlockPostProcessor>().AllBlocks.Contains(server.Composition);
+      Console.WriteLine($"  {drive.Name}: {(there ? "in the menu" : "not in the menu")}, {(open ? "can be built from the start" : drive.Standby ? "on standby" : "LOCKED in survival")}"); good &= open != drive.Standby && there == drive.InMenu;
+      string own = tm.GetText(kind.Description), terminal = kind.BlockGroups.FirstOrDefault()?.BlockKinds.FirstOrDefault()?.Description is { } text ? tm.GetText(text) : ""; // (as the game's own terminal looks it up: ControlPanelViewModel)
+      if (terminal != own || own.Length < 60 || own.Contains("Description")) { Console.WriteLine($"FAIL|the terminal says of {drive.Name}: '{terminal}'"); good = false; }
+      else Console.WriteLine($"    in a terminal: {terminal}");
     }
     dm.TryGetDefinition(Group, out BlockGroupDefinition g); good &= g.BlockKinds.Length == 1; // the gravity generator's tile is its own again
     Console.WriteLine(good ? "G MENU OK" : "FAIL|the block can't be found in the G menu"); return good;
@@ -77,29 +95,20 @@ static class EscortProbe {
     }
   }
 }
-/// The three drives as the game sees them: size, cost (exactly the recipe), tile, and the plugin's part on both sides.
+/// Our drives as the game sees them: size, cost (exactly the recipe), tile, and the plugin's part on both sides.
 static class DriveProbe {
   public static void Run() {
     var dm = Singleton<DefinitionManager>.Instance; var tm = Singleton<TextManager>.Instance;
     using var wanted = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory.Split("tools")[0], "tools", "content", "recipes.json")));
-    foreach (var (name, key, server, client) in new[] { ("large", "Large", "79b66adb-326f-5271-8891-5c82d8894afb", (string)null), ("small", "Small", "6d3463ab-a799-51eb-af2d-65174a75a7ae", null), ("station", "Station", "7be2c7b1-8340-5658-99bd-9d287bc7e67f", null) }) {
-      if (!dm.TryGetDefinition(new Guid(server), out Keen.VRage.Core.Game.Definitions.PrefabDefinition sp)) { Console.WriteLine($"FAIL|{name} drive: its prefab is missing"); continue; }
+    foreach (var drive in OurDrive.All) {
+      string name = drive.Size.ToLowerInvariant(), key = drive.Recipe;
+      if (!drive.Load(out var sp, out _)) { Console.WriteLine($"FAIL|{name} drive: a prefab is missing"); continue; }
       var cube = sp.Composition.TryGetDefinition<Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockComponent, Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockDefinition>();
       var r = wanted.RootElement.GetProperty(key); double recipe = r.GetProperty("critical").EnumerateObject().Concat(r.GetProperty("optional").EnumerateObject()).Sum(p => p.Value.GetDouble()), cost = cube.Items.Sum(i => double.Parse(i.Amount.ToString()));
       bool ours = sp.Composition.Types.Any(t => t.FullName == "WormholeDrive.Game.Drive.WormholeDriveComponent"), old = sp.Composition.Types.Any(t => t.Name is "GyroscopeComponent" or "GravityGeneratorComponent");
-      bool good = ours && !old && Math.Abs(recipe - cost) < 0.5;
-      Console.WriteLine($"{(good ? "DRIVE OK" : "FAIL|drive")} {name}: '{tm.GetText(cube.UIData.Name)}' {cube.DisplaySize} m, {cost} parts (recipe {recipe}), tile {tm.GetText(cube.BlockKind.Name)}, plugin part={ours}, old function={old}");
+      // (The game's dearest blocks work once 0.70 or 0.71 of their parts are in. A block that needs nearly all of them fails at the first hits: it works while that share of it is whole.)
+      bool good = ours && !old && Math.Abs(recipe - cost) < 0.5, stands = !(drive.Mirror || drive.Core) || cube.MinFunctionalBuildProgress is >= 0.68f and <= 0.75f;
+      Console.WriteLine($"{(good && stands ? "DRIVE OK" : "FAIL|drive")} {name}: '{tm.GetText(cube.UIData.Name)}' {cube.DisplaySize} m, {cost} parts (recipe {recipe}), works at {cube.MinFunctionalBuildProgress:0.000}, tile {tm.GetText(cube.BlockKind.Name)}, plugin part={ours}, old function={old}");
     }
-    // What a server's config asks for is what the block costs from then on.
-    var plugin = AppDomain.CurrentDomain.GetAssemblies().Select(x => x.GetType("WormholeDrive.Game.BlockCosts")).FirstOrDefault(t => t != null);
-    if (plugin == null) { Console.WriteLine("FAIL|costs: the plugin isn't loaded"); return; }
-    var config = plugin.Assembly.GetType("WormholeDrive.Rules.WormholeConfig");
-    var parse = config.GetMethods().Single(m => m.Name == "Parse" && m.GetParameters().Length == 1);
-    void Use(string json) => plugin.GetMethod("Apply").Invoke(null, new[] { config.GetProperty("Recipes").GetValue(parse.Invoke(null, new object[] { json })) });
-    Use("{ \"Recipes\": { \"Small\": { \"Needed\": { \"Steel Plate\": 30, \"Motor\": 10 }, \"Finishing\": { \"Glass\": 10 } } } }");
-    dm.TryGetDefinition(new Guid("6d3463ab-a799-51eb-af2d-65174a75a7ae"), out Keen.VRage.Core.Game.Definitions.PrefabDefinition small);
-    var now = small.Composition.TryGetDefinition<Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockComponent, Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockDefinition>();
-    Console.WriteLine($"{(now.Items.Length == 3 && now.TotalItemAmount == 50 && now.OptionalItemAmount == 10 && now.MinFunctionalBuildProgress is > 0.79f and < 0.81f ? "DRIVE OK" : "FAIL|drive")} cost from the config: {now.Items.Length} kinds, {now.TotalItemAmount} parts, works at {now.MinFunctionalBuildProgress:0.000}");
-    Use("{}");
   }
 }

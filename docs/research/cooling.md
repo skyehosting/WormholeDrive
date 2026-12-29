@@ -1,6 +1,6 @@
 # Cooling research: hydrogen, ice, alarm, large warhead (game 4.1.1.97)
 
-DEC = C:/Users/Raven/AppData/Local/Temp/claude/s/743084186760/scratchpad/dec (decompiled), CONTENT = Steam SpaceEngineers2/GameData/Vanilla/Content.
+DEC = the game's assemblies, decompiled, CONTENT = Steam SpaceEngineers2/GameData/Vanilla/Content.
 Namespaces: R = Keen.Game2.Simulation.WorldObjects.CubeBlocks.ResourceDistribution.Resources, G = Keen.Game2.Simulation.WorldObjects.CubeGrids.ResourceDistribution.Resources.
 
 Correction to the brief: our block is NOT cloned from the gravity generator. tools/content/block_defs.py:50-64 builds it from

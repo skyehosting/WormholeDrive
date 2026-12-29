@@ -7,7 +7,7 @@
   "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
   "$Value": {
     "Guid": "7c780a16-85f1-585b-ba19-fbb5ebf23085",
-    "Name": "WormholeStation",
+    "Name": "WormholeStationTile",
     "Order": 0,
     "Subcategories": [
       {

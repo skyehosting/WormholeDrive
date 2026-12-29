@@ -79,5 +79,8 @@ public readonly record struct TunnelShape(TunnelAnchor Anchor, double Along, dou
     /// the tunnel by, its bridges too. That is where the mesh stands only while it goes with the ship; on an end it is
     /// <see cref="Held"/> away from it.
     /// </summary>
-    public double Origin(double radius) => Anchor is TunnelAnchor.Entrance or TunnelAnchor.Exit ? Along - Held * radius : Along;
+    public double Origin(double radius) => OnEnd ? Along - Held * radius : Along;
+
+    /// <summary>The mesh stands on the end itself; else it goes with the ship.</summary>
+    public bool OnEnd => Anchor is TunnelAnchor.Entrance or TunnelAnchor.Exit;
 }

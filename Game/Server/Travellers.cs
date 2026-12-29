@@ -155,8 +155,13 @@ internal sealed class Travellers
         return true;
     }
 
+    /// <summary>Whether a ship hangs on something that can't move, by a connector or a landing gear.</summary>
+    public static bool IsHeld(Session session, Entity ship) => ship.InWorld(session) && session.Get<IFindConnectedEntities>().IsConnectedToStaticEntity(ship);
+
     private static List<Entity> Connected(Session session, Entity root)
     {
+        if (!root.InWorld(session))
+            return [root];
         var found = new List<Entity>();
         using var buffer = Keen.VRage.Library.Memory.Buffer.Inline8<Entity>("Wormhole.Travellers");
         session.Get<IFindConnectedEntities>().FindConnectedEntities(root, buffer, new IFindConnectedEntities.SearchArguments
@@ -314,10 +319,11 @@ internal sealed class Travellers
 
     /// <summary>
     /// Only the throttle. In the tunnel a ship can't turn, so trying to (or moving the mouse) mustn't throw it out. And only
-    /// while someone is at the controls: the game leaves the last throttle standing when a pilot gets up, or leaves the game.
+    /// while someone is at the controls: the game leaves the last throttle standing when a pilot gets up, or leaves the game. It is the leading
+    /// ship's pilot who steers, and where that one has none, whoever flies them all from a ship docked to it.
     /// </summary>
     public bool Thrusting(float threshold) =>
-        !Root.Gone() && Piloted(Root) && Root.Data.TryGet<ControlData>(out ControlData input) && input.Movement.LengthSquared() > threshold * threshold;
+        !Root.Gone() && (Piloted(Root) ? [Root] : Grids.Where(Piloted)).Any(g => g.Data.TryGet<ControlData>(out ControlData input) && input.Movement.LengthSquared() > threshold * threshold);
 
     private readonly Dictionary<Entity, List<ISeat>> _seats = new();
 
@@ -326,10 +332,14 @@ internal sealed class Travellers
     /// game keeps their character in its seat for a while, but whatever key they held as they went stays held, and nobody is there to
     /// let go of it.
     /// </summary>
-    private bool Piloted(Entity grid)
+    private bool Piloted(Entity grid) => grid.TryGet<CubeGridComponent>() is { } ship ? Cockpits(ship).Any(s => s.Pilot is { } pilot && InGame(pilot)) : InGame(grid);
+
+    /// <summary>Whether anyone sits in one of a ship's cockpits, in the game or not.</summary>
+    public bool Seated(Entity grid) => grid.TryGet<CubeGridComponent>() is { } ship && Cockpits(ship).Any(s => s.Pilot != null);
+
+    private List<ISeat> Cockpits(CubeGridComponent ship)
     {
-        if (grid.TryGet<CubeGridComponent>() is not { } ship)
-            return InGame(grid);
+        Entity grid = ship.Entity;
         if (!_seats.TryGetValue(grid, out List<ISeat>? seats))
         {
             seats = [];
@@ -340,7 +350,7 @@ internal sealed class Travellers
             });
             _seats[grid] = seats;
         }
-        return seats.Any(s => s.Pilot is { } pilot && InGame(pilot));
+        return seats;
     }
 
     private static bool _inGameUnknown;
@@ -513,6 +523,15 @@ internal sealed class Travellers
         foreach (Entity e in _members)
             if (!e.Gone() && !e.Data.Has<EntityParentData>() && e.Data.TryGet<RigidBodyData>(out RigidBodyData body))
                 e.Data.TryWrite(new RigidBodyData(body.LinearVelocity + more, body.AngularVelocity));
+    }
+
+    /// <summary>Whoever isn't seated aboard is slowed along with the ship: else a wall would do it.</summary>
+    public void Restrain(Vector3D way, double most)
+    {
+        foreach (Entity person in People)
+            if (!person.Gone() && !person.Data.Has<EntityParentData>() && person.Data.TryGet<RigidBodyData>(out RigidBodyData body)
+                && Vector3D.Dot((Vector3D)body.LinearVelocity, way) - most is > 0 and var more)
+                person.Data.TryWrite(new RigidBodyData(body.LinearVelocity - (Vector3)(way * more), body.AngularVelocity));
     }
 
     public Vector3D Velocity => !Root.Gone() && Root.Data.TryGet<RigidBodyData>(out RigidBodyData body) ? (Vector3D)body.LinearVelocity : Vector3D.Zero;

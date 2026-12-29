@@ -118,15 +118,25 @@ public class MaskTests
     [Fact]
     public void Stations_never_go_through_and_bystanders_only_as_they_really_pass()
     {
-        Assert.Equal(PassRole.Station, Passer.Of(true, true, true, false, 50, true));
-        Assert.Equal(PassRole.Through, Passer.Of(false, true, false, true, 0, false));     // the player's own, wherever it is
-        Assert.Equal(PassRole.Through, Passer.Of(false, false, true, false, 0, false));    // seated in a ship that goes through
-        Assert.Equal(PassRole.Stands, Passer.Of(false, false, false, true, 40, false));    // was behind it already
-        Assert.Equal(PassRole.Stands, Passer.Of(false, false, false, false, 0.1, false));  // parked half through it
-        Assert.Equal(PassRole.Stands, Passer.Of(false, false, false, false, -30, false));  // flying out the wrong way
-        Assert.Equal(PassRole.Through, Passer.Of(false, false, false, false, 30, false));  // another ship flying in
-        Assert.Equal(PassRole.Through, Passer.Of(false, false, false, false, 0, true));    // and staying in once it has
-        Assert.Equal(PassRole.Through, Passer.Of(false, false, false, false, null, false)); // nobody knows: as it always was
+        static PassRole Role(double? through, bool station = false, bool own = false, bool aboard = false, bool carried = false, bool behind = false, bool moved = false) =>
+            Passer.Of(station, own, aboard, carried, behind, through, moved);
+        Assert.Equal(PassRole.Station, Role(50, station: true, own: true, aboard: true, carried: true, moved: true));
+        Assert.Equal(PassRole.Through, Role(0, own: true, aboard: true, behind: true));    // the player's own, on their own trip: wherever it is
+        Assert.Equal(PassRole.Through, Role(0, carried: true));                            // seated in a ship that goes through
+        Assert.Equal(PassRole.Stands, Role(40, behind: true));                             // was behind it already
+        Assert.Equal(PassRole.Stands, Role(0.1));                                          // parked half through it
+        Assert.Equal(PassRole.Stands, Role(-30));                                          // flying out the wrong way
+        Assert.Equal(PassRole.Through, Role(30));                                          // another ship flying in
+        Assert.Equal(PassRole.Through, Role(0, moved: true));                              // and staying in once it has
+        Assert.Equal(PassRole.Through, Role(null));                                        // nobody knows: as it always was
+    }
+
+    [Fact]
+    public void At_somebody_elses_opening_the_players_own_ship_is_one_like_any_other()
+    {
+        Assert.Equal(PassRole.Stands, Passer.Of(false, own: true, aboard: false, false, behindAtFirst: true, 0, false));    // it stood behind it: seen, all of it
+        Assert.Equal(PassRole.Stands, Passer.Of(false, own: true, aboard: false, false, behindAtFirst: false, 0, false));   // or stands beside it
+        Assert.Equal(PassRole.Through, Passer.Of(false, own: true, aboard: false, false, behindAtFirst: false, 30, false)); // steered in from afar, the player not aboard
     }
 
     [Fact]

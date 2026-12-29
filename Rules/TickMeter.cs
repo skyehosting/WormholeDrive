@@ -3,7 +3,8 @@ using System.Globalization;
 namespace WormholeDrive.Rules;
 
 /// <summary>What the mod itself takes of each server tick, told once a minute: while ships are in a wormhole, and while none are.</summary>
-public sealed class TickMeter
+/// <param name="part">What is measured, for the line in the log.</param>
+public sealed class TickMeter(string part = "the mod's own part of each server tick")
 {
     public const double Every = 60;
     private readonly List<double> _calm = new(), _busy = new();
@@ -20,7 +21,7 @@ public sealed class TickMeter
         _mostTrips = Math.Max(_mostTrips, trips);
         if (now - _since < Every)
             return null;
-        string told = "Benchmark, the mod's own part of each server tick: "
+        string told = $"Benchmark, {part}: "
             + string.Join("; ", new[] { Tell("no trip under way", _calm), Tell($"trips under way (up to {_mostTrips})", _busy) }.Where(t => t != null)) + ".";
         _calm.Clear();
         _busy.Clear();

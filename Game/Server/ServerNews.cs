@@ -40,6 +40,9 @@ internal sealed class ServerNews(Session session)
             Send(client, json);
     }
 
+    /// <summary>Where all characters are now.</summary>
+    public IReadOnlyList<Vector3D> Whereabouts() => session.GetEntitiesOfType<CharacterComponent>().Where(p => !p.Gone()).Select(p => p.Data.GetWorldTransform().Position).ToList();
+
     /// <summary>To the players whose characters are within so many metres of a spot.</summary>
     public void ToNear(Vector3D spot, double metres, News news) => ToPeople(session.GetEntitiesOfType<CharacterComponent>()
         .Where(p => !p.Gone() && (p.Data.GetWorldTransform().Position - spot).LengthSquared() < metres * metres).ToList(), news);

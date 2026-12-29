@@ -13,5 +13,6 @@ internal sealed record PanelView(string Status, bool IsStation, float MaxJumpKm,
 
     public static readonly PanelView Waiting = new("Waiting for the world to start...", false, 2000, 200, false, false, new WormholeConfig(), []);
 
-    public static PanelView Of(WormholeDriveComponent drive) => WormholeServer.For(drive.World)?.Panel(drive) ?? Waiting;
+    public static PanelView Of(WormholeDriveComponent drive) =>
+        OurHarmony.Missing ? Waiting with { Status = HarmonyClash.InPanel } : WormholeServer.For(drive.World)?.Panel(drive) ?? Waiting;
 }

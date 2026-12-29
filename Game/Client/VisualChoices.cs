@@ -43,6 +43,13 @@ internal static class VisualChoices
         set => File?.Change(s => s.TunnelStyle = value == AsServerShown ? TunnelRoute.AsServer : TunnelRoute.Style(value));
     }
 
+    /// <summary>How finely the Citizen tunnel is drawn: Auto, High or Low.</summary>
+    public static string Detail
+    {
+        get => File?.Current.TunnelDetail ?? TunnelDetail.Auto;
+        set => File?.Change(s => s.TunnelDetail = TunnelDetail.Named(value));
+    }
+
     /// <summary>How much of it there is, 0 to 5; changing it makes the web theirs (0 is none).</summary>
     public static float Density
     {

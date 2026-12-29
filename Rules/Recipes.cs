@@ -19,13 +19,29 @@ public sealed record DriveRecipe
     public bool Equals(DriveRecipe? other) => other != null && Needed.Count == other.Needed.Count && Finishing.Count == other.Finishing.Count
         && Needed.All(p => other.Needed.GetValueOrDefault(p.Key) == p.Value) && Finishing.All(p => other.Finishing.GetValueOrDefault(p.Key) == p.Value);
 
+    /// <summary>
+    /// The same parts, but it works once about 0.7 of them are in: plates of those it needs finish it instead. The station drives with models of our
+    /// own are built so, whatever a server has set for station drives (the older one stays as it is on players' stations).
+    /// </summary>
+    public DriveRecipe Eased()
+    {
+        const string Plate = "Ultra-Resistant Plate";
+        const double Works = 0.71;
+        int all = Needed.Values.Sum() + Finishing.Values.Sum(), over = (int)Math.Ceiling(Needed.Values.Sum() - Works * all - 0.5);
+        int moved = Math.Clamp(over, 0, Math.Max(0, Needed.GetValueOrDefault(Plate) - 1));
+        if (moved == 0)
+            return this;
+        return new DriveRecipe { Needed = new(Needed) { [Plate] = Needed[Plate] - moved }, Finishing = new(Finishing) { [Plate] = Finishing.GetValueOrDefault(Plate) + moved } };
+    }
+
     public override int GetHashCode() => HashCode.Combine(Needed.Count, Finishing.Count, Needed.Values.Sum(), Finishing.Values.Sum());
 }
 
 /// <summary>What each kind of drive costs to build. The server's counts, on every player's screen too.</summary>
 public sealed record Recipes
 {
-    // The same amounts as in tools/content/recipes.json, which the blocks themselves are made with.
+    // The same amounts as in tools/content/recipes.json, which the blocks themselves are made with. The six ship drives need about 0.7 of their
+    // parts to work, like the game's dearest blocks: so much of a block has to be whole, and one that needs nearly all fails at the first hits.
     public DriveRecipe Small { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 8, ["Gravity Core"] = 1, ["Mainframe"] = 2, ["Ion Accelerator"] = 1, ["Advanced Compressor"] = 1, ["Laser"] = 2, ["Superconductor"] = 4 },
         Finishing = new() { ["Ultra-Resistant Plate"] = 4 } };
     public DriveRecipe Large { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 36, ["Gravity Core"] = 7, ["Mainframe"] = 6, ["Ion Accelerator"] = 3, ["Advanced Compressor"] = 4, ["Laser"] = 6, ["Superconductor"] = 20, ["Titanium Blades"] = 4, ["Radiation Shielding"] = 6, ["Enriched Uranium"] = 6 },
@@ -33,12 +49,34 @@ public sealed record Recipes
     public DriveRecipe Station { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 36, ["Gravity Core"] = 12, ["Mainframe"] = 10, ["Ion Accelerator"] = 6, ["Advanced Compressor"] = 8, ["Laser"] = 10, ["Superconductor"] = 32, ["Titanium Blades"] = 6, ["Radiation Shielding"] = 10, ["Enriched Uranium"] = 12, ["Reactor Core"] = 4 },
         Finishing = new() { ["Ultra-Resistant Plate"] = 20 } };
 
-    public DriveRecipe For(DriveSize size) => size switch { DriveSize.Small => Small, DriveSize.Station => Station, _ => Large };
+    public DriveRecipe Performance { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 3, ["Gravity Core"] = 1, ["Mainframe"] = 2, ["Ion Accelerator"] = 1, ["Advanced Compressor"] = 1, ["Laser"] = 2, ["Superconductor"] = 4 },
+        Finishing = new() { ["Ultra-Resistant Plate"] = 6 } };
+
+    public DriveRecipe Industrial { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 14, ["Gravity Core"] = 3, ["Mainframe"] = 4, ["Ion Accelerator"] = 2, ["Advanced Compressor"] = 3, ["Laser"] = 4, ["Superconductor"] = 12, ["Titanium Blades"] = 2 },
+        Finishing = new() { ["Ultra-Resistant Plate"] = 18 } };
+
+    public DriveRecipe Military { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 12, ["Gravity Core"] = 12, ["Mainframe"] = 9, ["Ion Accelerator"] = 6, ["Advanced Compressor"] = 5, ["Laser"] = 8, ["Superconductor"] = 30, ["Titanium Blades"] = 8, ["Radiation Shielding"] = 12, ["Enriched Uranium"] = 12, ["Reactor Core"] = 2 },
+        Finishing = new() { ["Ultra-Resistant Plate"] = 48 } };
+
+    public DriveRecipe PrototechPerformance { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 8, ["Gravity Core"] = 13, ["Mainframe"] = 9, ["Ion Accelerator"] = 6, ["Advanced Compressor"] = 3, ["Laser"] = 8, ["Superconductor"] = 4, ["Enriched Uranium"] = 11, ["Reactor Core"] = 4 },
+        Finishing = new() { ["Ultra-Resistant Plate"] = 4, ["Superconductor"] = 24 } };
+
+    public DriveRecipe PrototechIndustrial { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 24, ["Gravity Core"] = 32, ["Mainframe"] = 26, ["Ion Accelerator"] = 24, ["Advanced Compressor"] = 12, ["Laser"] = 24, ["Superconductor"] = 15, ["Titanium Blades"] = 6, ["Radiation Shielding"] = 10, ["Enriched Uranium"] = 36, ["Reactor Core"] = 16 },
+        Finishing = new() { ["Ultra-Resistant Plate"] = 12, ["Superconductor"] = 75 } };
+
+    public DriveRecipe PrototechMilitary { get; init; } = new() { Needed = new() { ["Ultra-Resistant Plate"] = 50, ["Gravity Core"] = 56, ["Mainframe"] = 44, ["Ion Accelerator"] = 40, ["Advanced Compressor"] = 22, ["Laser"] = 40, ["Superconductor"] = 10, ["Titanium Blades"] = 14, ["Radiation Shielding"] = 30, ["Enriched Uranium"] = 80, ["Reactor Core"] = 36 },
+        Finishing = new() { ["Ultra-Resistant Plate"] = 25, ["Superconductor"] = 150 } };
+
+    public DriveRecipe For(DriveSize size) => size switch { DriveSize.Small => Small, DriveSize.Performance => Performance,
+        DriveSize.Industrial => Industrial, DriveSize.Military => Military,
+        DriveSize.PrototechPerformance => PrototechPerformance, DriveSize.PrototechIndustrial => PrototechIndustrial, DriveSize.PrototechMilitary => PrototechMilitary, DriveSize.Station => Station, _ when size.IsStation() => Station.Eased(), _ => Large };
 
     public Recipes Sane()
     {
         var d = new Recipes();
-        return new Recipes { Small = Small?.Sane() ?? d.Small, Large = Large?.Sane() ?? d.Large, Station = Station?.Sane() ?? d.Station };
+        return new Recipes { Small = Small?.Sane() ?? d.Small, Large = Large?.Sane() ?? d.Large, Station = Station?.Sane() ?? d.Station, Performance = Performance?.Sane() ?? d.Performance,
+            Industrial = Industrial?.Sane() ?? d.Industrial, Military = Military?.Sane() ?? d.Military,
+            PrototechPerformance = PrototechPerformance?.Sane() ?? d.PrototechPerformance, PrototechIndustrial = PrototechIndustrial?.Sane() ?? d.PrototechIndustrial, PrototechMilitary = PrototechMilitary?.Sane() ?? d.PrototechMilitary };
     }
 
     /// <summary>A part by its name, however it is written. Null if the game has none of that name.</summary>

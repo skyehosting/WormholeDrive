@@ -12,6 +12,16 @@ public sealed record TripEnd(Spot Exit, Spot Axis, double ExitSpeed, string[]? G
 {
     /// <summary>Every trip through this lane since it was dug, so that one can go on from where a save caught it.</summary>
     public TripNote[]? Notes { get; init; }
+
+    /// <summary>
+    /// The way the lane lies, along which its ships stand and fly: the way its entrance leads. Trips noted before 0.9.0 don't say it;
+    /// they are read by the way their exit leads, as they always were (right wherever both ends lead the same way).
+    /// </summary>
+    public Spot LaneAxis() => Notes?.Select(n => n.Way).FirstOrDefault(w => w != null) ?? Axis;
+
+    /// <summary>Where somebody comes out who is found in the lane without a trip of their own: at the exit, or, if everybody in there has
+    /// been dropped out on the way, where the last of them came out. Else they would be alone at an exit nobody else ever reached.</summary>
+    public (Spot At, Spot Axis) WayOut() => Notes is { Length: > 0 } notes && notes.All(n => n.DropAt != null) && notes[^1] is { DropAt: { } at } last ? (at, last.DropAxis ?? Axis) : (Exit, Axis);
 }
 
 /// <summary>
@@ -32,6 +42,9 @@ public sealed class TripJournal
     private static readonly JsonSerializerOptions Options = new() { NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals };
 
     public int NextLane { get; private set; }
+
+    /// <summary>What is still to be told to players who were out of the game as their tunnel ended.</summary>
+    public Untold Untold { get; } = new();
 
     /// <param name="file">The side file: read once by <see cref="LoadLegacyFile"/> for a world saved before the journal lived
     /// in the save, and written on every change only when <paramref name="eager"/>.</param>
@@ -59,7 +72,9 @@ public sealed class TripJournal
     /// <summary>The whole journal as JSON, for the world save to hold.</summary>
     /// <param name="held">Dampeners held off at this moment for ships going in or just out, outside any lane (<see cref="HeldOff"/>).</param>
     public string Dump(IReadOnlyCollection<HeldOff>? held = null) =>
-        JsonSerializer.Serialize(new Stored(NextLane, _ends) { Held = held is { Count: > 0 } ? held.ToList() : null }, Options);
+        JsonSerializer.Serialize(new Stored(NextLane, _ends) { Held = held is { Count: > 0 } ? held.ToList() : null, Untold = Waiting() }, Options);
+
+    private List<Waiting>? Waiting() => Untold.All is { Count: > 0 } all ? all.ToList() : null;
 
     /// <summary>
     /// What the save that was loaded said was held off outside the lanes, once: whoever asks first puts it right, and it is gone from
@@ -84,6 +99,7 @@ public sealed class TripJournal
             foreach ((int lane, TripEnd end) in stored.Ends ?? [])
                 _ends[lane] = end;
             _held = stored.Held?.Where(h => h != null).ToList() ?? new();
+            Untold.Load(stored.Untold);
             return true;
         }
         catch (Exception ex) when (ex is JsonException or NotSupportedException or ArgumentException)
@@ -114,6 +130,25 @@ public sealed class TripJournal
         Save();
     }
 
+    /// <summary>What is noted of one trip changes. Told apart by the note itself: two may read the same.</summary>
+    public void Revise(int lane, TripNote was, TripNote now)
+    {
+        if (_ends.GetValueOrDefault(lane) is not { Notes: { } notes } end)
+            return;
+        _ends[lane] = end with { Notes = notes.Select(n => ReferenceEquals(n, was) ? now : n).ToArray() };
+        Save();
+    }
+
+    /// <summary>A trip came out before its time, while others are still in the lane: its note goes, or whoever reads a save made now would
+    /// look for it among them. The last one stays: it says where the lane comes out.</summary>
+    public void OutEarly(int lane, TripNote note)
+    {
+        if (_ends.GetValueOrDefault(lane) is not { Notes: { Length: > 1 } notes } end)
+            return;
+        _ends[lane] = end with { Notes = notes.Where(n => !ReferenceEquals(n, note)).ToArray() };
+        Save();
+    }
+
     /// <summary>
     /// A lane nobody is in any more: its note goes. Else every lane ever used stays in every save, and something that drifts into an
     /// old lane later would be sent out at that lane's old exit.
@@ -130,7 +165,7 @@ public sealed class TripJournal
             return; // the world save holds the journal now; nothing to write at trip start
         string temp = _file + ".tmp";
         Directory.CreateDirectory(Path.GetDirectoryName(_file)!);
-        File.WriteAllText(temp, JsonSerializer.Serialize(new Stored(NextLane, _ends), Options));
+        File.WriteAllText(temp, JsonSerializer.Serialize(new Stored(NextLane, _ends) { Untold = Waiting() }, Options));
         File.Move(temp, _file, overwrite: true);
     }
 
@@ -139,5 +174,8 @@ public sealed class TripJournal
         /// <summary>Only in a world save, and left out when there is nothing, so the journal reads the same to an older version.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public List<HeldOff>? Held { get; init; }
+        /// <summary>Since 0.9.0, and left out when there is nothing.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<Waiting>? Untold { get; init; }
     }
 }

@@ -1,0 +1,15 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "552ffc1c-e95f-5f2a-8115-8d781b9235b7",
+    "Name": "WormholeDriveIndustrial",
+    "Description": "WormholeDriveIndustrialDescription",
+    "OrderingPriority": 0,
+    "BlockGroups": []
+  }
+}

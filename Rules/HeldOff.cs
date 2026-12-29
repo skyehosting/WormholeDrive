@@ -1,8 +1,11 @@
+using System.Text.Json.Serialization;
+
 namespace WormholeDrive.Rules;
 
 /// <summary>
 /// A grid whose dampeners a wormhole held off at the moment the world was saved: it was being drawn in through an opening, or had
 /// just come out of one and was let coast clear of it. Its trip is in no lane then, so the trip journal can't put it right; this does.
+/// One that was about to be moved into its lane has its gyros held off as well.
 /// </summary>
 /// <param name="Name">The grid's name, as the journal names grids everywhere: the game gives them no name of their own that outlives a save.</param>
 /// <param name="At">Where it was as the world was saved: a world loaded from that save has it exactly there.</param>
@@ -10,6 +13,20 @@ public sealed record HeldOff(string Name, Spot At)
 {
     /// <summary>How far from where it was saved a grid may be found and still be taken for it, in metres: the world may run a frame or two first.</summary>
     public const double Reach = 1000;
+
+    /// <summary>Where the gyros of it are that were off before the wormhole held them all off: every other one comes back on. Null: they weren't held.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? GyrosOff { get; init; }
+
+    /// <summary>Its dampeners were off before, and stay off.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool GyrosOnly { get; init; }
+
+    /// <summary>The notes on a ship that is held for its trip and still stands at the entrance: the game moves it only in its next step.</summary>
+    /// <param name="grids">Each grid of it: its name, where it is, and whether its dampeners were on.</param>
+    /// <param name="gyrosOff">The gyros that were off, on all of them, each by its grid's name and its place there.</param>
+    public static List<HeldOff> GoingIn(IEnumerable<(string Name, Spot At, bool Dampened)> grids, IReadOnlyCollection<string> gyrosOff) =>
+        grids.Select(g => new HeldOff(g.Name, g.At) { GyrosOff = gyrosOff.Where(s => s.StartsWith(g.Name + "|", StringComparison.Ordinal)).ToArray(), GyrosOnly = !g.Dampened }).ToList();
 
     /// <summary>
     /// Which of the grids found after a load each note means: the nearest of its name within <see cref="Reach"/>, and never one grid for

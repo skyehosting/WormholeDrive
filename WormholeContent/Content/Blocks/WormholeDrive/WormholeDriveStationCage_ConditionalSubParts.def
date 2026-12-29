@@ -1,0 +1,132 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Client.WorldObjects.CubeBlocks.Effects.ConditionalSubPartsDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "dfc3626c-e66f-5610-9092-94775dab50ba",
+    "SubParts": {
+      "dfa39807-3a0c-59ca-b087-aab0891ce1c3": "e4dac395-7db7-5e66-800c-09f9e5c42a54",
+      "557650a2-10fd-580a-b25b-4c6541f1bafb": "db6470ca-7b68-5196-b76f-a0c33dbe3c75",
+      "57893278-f7ed-50f2-a7ca-2ccf18f6761c": "0e43e0f6-77b6-5979-8d7e-0d063f608221",
+      "22496922-8835-52f4-b4a2-2de60b3b8bf9": "5e9d5edc-cab5-5aa2-9798-bc7740f49c8e",
+      "8736b791-9f04-5611-bb87-b655d065e63f": "366b3214-6429-52d8-a12d-b5592f915539"
+    },
+    "MeshPartsToHideWhenActive": [
+      {
+        "Key": "76437211-b71f-5db5-b70e-b4adbe71574c",
+        "Value": "Fracture_10-Chrome"
+      },
+      {
+        "Key": "fc83b4bc-ed39-5494-b36d-04a95c600ab5",
+        "Value": "Fracture_10-Copper"
+      },
+      {
+        "Key": "3d6d8960-6ceb-5b13-9ddc-31c8df7016bd",
+        "Value": "Fracture_10-MetalDull"
+      },
+      {
+        "Key": "4ea800f5-e6e7-5543-91d3-61ec9a4954e6",
+        "Value": "Fracture_10-VesperBlack"
+      },
+      {
+        "Key": "3026b488-ac97-5bc9-8c64-e51e6b96e1e3",
+        "Value": "Fracture_10-VesperGreyShip"
+      },
+      {
+        "Key": "a0a93f64-1ff5-5288-880d-2afa42f067b2",
+        "Value": "Fracture_10-VesperGunmetal"
+      },
+      {
+        "Key": "6fc4bccf-05fb-542a-900b-4eb4c6c53ac9",
+        "Value": "Fracture_10-VesperGunmetalEdge"
+      },
+      {
+        "Key": "ad345738-ef9f-5c57-8fd5-5f58fdf7e572",
+        "Value": "Fracture_10-VesperIron"
+      },
+      {
+        "Key": "b794291a-d739-5b45-a4b1-53daf78523dd",
+        "Value": "Fracture_10-VesperIronEdge"
+      },
+      {
+        "Key": "79ccd96a-9417-5153-af66-a3e7cdfd7ad4",
+        "Value": "Fracture_10-VesperLight"
+      },
+      {
+        "Key": "b694b6fd-7dd6-524f-aaa9-02ab78221c68",
+        "Value": "Fracture_10-VesperOrange"
+      },
+      {
+        "Key": "bbe48368-bfa9-5dc2-a447-43d8c2383478",
+        "Value": "Fracture_10-VesperOrangeEdge"
+      },
+      {
+        "Key": "f67202ce-067a-54e1-a732-fb7beb17e6a9",
+        "Value": "Fracture_10-VesperPearl"
+      },
+      {
+        "Key": "ee7739bf-8768-5a4f-949b-c36644706bd4",
+        "Value": "Fracture_10-VesperSheet"
+      },
+      {
+        "Key": "c5d3b026-dad0-51c7-b4e7-59e06be4a1d0",
+        "Value": "Moving-Chrome"
+      },
+      {
+        "Key": "ea23c98d-c25c-5059-9280-3b9171ab9f07",
+        "Value": "Moving-Copper"
+      },
+      {
+        "Key": "e7839d28-de91-5c9e-8c83-ac50b07b464a",
+        "Value": "Moving-MetalDull"
+      },
+      {
+        "Key": "dabde07a-024b-5c41-8f2b-280bd4d46b99",
+        "Value": "Moving-VesperBlack"
+      },
+      {
+        "Key": "cac9520a-0277-5f5a-b713-9f4c9e721300",
+        "Value": "Moving-VesperGreyShip"
+      },
+      {
+        "Key": "5e3e0b91-78ca-57bc-85cc-833285ff2525",
+        "Value": "Moving-VesperGunmetal"
+      },
+      {
+        "Key": "d1250797-7bfa-580f-bea0-328ffc4383cb",
+        "Value": "Moving-VesperGunmetalEdge"
+      },
+      {
+        "Key": "632982c1-2ce3-5e9d-befd-217ed0718406",
+        "Value": "Moving-VesperIron"
+      },
+      {
+        "Key": "fa2e0b7f-0047-581f-bd82-a5c7804341ec",
+        "Value": "Moving-VesperIronEdge"
+      },
+      {
+        "Key": "a788491a-fac2-531f-a3c8-e62da86b5a4d",
+        "Value": "Moving-VesperLight"
+      },
+      {
+        "Key": "bfbcb177-7a8a-58f5-968a-2f318ace6de1",
+        "Value": "Moving-VesperOrange"
+      },
+      {
+        "Key": "61816824-72ce-58af-af02-80bbc17436de",
+        "Value": "Moving-VesperOrangeEdge"
+      },
+      {
+        "Key": "d469c0da-42b9-5700-a5db-907692e2f966",
+        "Value": "Moving-VesperPearl"
+      },
+      {
+        "Key": "8e704d45-5cb2-5807-b028-57fc9b0e4b11",
+        "Value": "Moving-VesperSheet"
+      }
+    ]
+  }
+}

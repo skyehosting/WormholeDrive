@@ -7,6 +7,7 @@ using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Multiplayer;
 using Keen.VRage.Physics.Data;
+using SE2Core;
 using WormholeDrive.Rules;
 
 namespace WormholeDrive.Game.Server;
@@ -29,8 +30,12 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
         /// <summary>Who has come aboard since, and when that was last looked for.</summary>
         public HashSet<Entity> Joined { get; } = [];
         public double LookedAt { get; set; }
+        /// <summary>When everyone was last told that it goes in.</summary>
+        public double SaidAt { get; set; } = Since;
         /// <summary>Who was told that they are about to go in, and has to be told if they don't: their character may be dead by then, or off the ship.</summary>
         public List<ClientId> Told { get; init; } = [];
+        /// <summary>The wormhole was shut down before it was through: it isn't taken in, and only looked after until it is clear of the opening.</summary>
+        public bool NotTaken { get; set; }
         /// <summary>Every grid there was that isn't its own, just before.</summary>
         public HashSet<Entity> Others { get; set; } = [];
     }
@@ -60,8 +65,8 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
     /// <param name="crossed">Its middle has just gone through: last call, however it came there.</param>
     public void Near(Mouth mouth, Entity body, double now, bool crossed)
     {
-        if (_going.Any(b => b.Mouth == mouth && b.Group.Members.Contains(body)))
-            return;
+        if (mouth.Hole.End.Dropped || _going.Any(b => b.Mouth == mouth && b.Group.Members.Contains(body)))
+            return; // (one that was shut down takes nobody, though its opening takes a while to fall shut)
         double towards = Towards(mouth, body);
         if (!crossed && (_askAgain.TryGetValue((mouth.Key, body), out double wait) && now < wait || towards <= 0.2
             || mouth.Door.Depth(body.Data.GetWorldTransform().Position) < -(towards * Notice + NoticeMetres + Extent(body))))
@@ -97,10 +102,13 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
         _going.Add(boarder);
         Begins?.Invoke(mouth);
         news.ToPlayers(boarder.Told, new News { Boarding = new BoardingNews(mouth.Id, ship.HalfLength, On: true, mouth.Dark ? mouth.Door.Axis : null) });
-        news.ToAll(new News { Passing = new MouthPassing(mouth.Id, On: true, mouth.Dark) });
+        news.ToAll(new News { Passing = Entering(mouth) });
         if (mouth.Dark)
             news.ToPeople(group.People, new News { Notice = new Notice("Wormhole", "This is the wrong side of it. Turn away while you can.", Tone.Refused) });
     }
+
+    /// <summary>For everyone's game: a ship is on its way in through this one.</summary>
+    private static MouthPassing Entering(Mouth mouth) => new(mouth.Id, On: true, mouth.Dark);
 
     private void Remove(Boarder b)
     {
@@ -130,11 +138,18 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
         double pull = config().PullSpeed;
         foreach (Boarder b in _going.ToList())
         {
+            if (b.Mouth.Hole.End.Dropped && !b.NotTaken)
+                Refuse(b);
             if (b.CutAt is { } cut)
             {
                 LetThrough(b, now);
                 if (now - cut >= FallsApart)
                     Part(b);
+                continue;
+            }
+            if (b.NotTaken)
+            {
+                LookAfter(b, now);
                 continue;
             }
             bool gone = !b.Group.Alive;
@@ -152,7 +167,17 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
             if (!gone && depth > 0 && (depth >= b.HalfLength + Doorway.Deep(b.Mouth.Cycle.Radius) || shut))
             {
                 Remove(b);
-                Through?.Invoke(b.Mouth, b.Group, b.Dampers);
+                try
+                {
+                    Through?.Invoke(b.Mouth, b.Group, b.Dampers);
+                }
+                catch (Exception ex)
+                {
+                    // (Those behind it still go in, and this ship isn't left with its dampeners held.)
+                    b.Dampers?.Release();
+                    news.ToPlayers(b.Told, new News { Boarding = new BoardingNews(b.Mouth.Id, b.HalfLength, On: false) });
+                    Log.Write($"A ship couldn't be taken into wormhole {b.Mouth.Hole.Id}: {ex}");
+                }
                 continue;
             }
             if (!gone && !shut && depth + b.HalfLength > -PassSeconds * b.Group.Speed)
@@ -167,9 +192,44 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
                 b.Dampers?.Release();
                 news.ToPlayers(b.Told, new News { Boarding = new BoardingNews(b.Mouth.Id, b.HalfLength, On: false) });
             }
+            else if (now - b.SaidAt > MouthPassing.Again) // (a long ship with nothing to pull it in)
+            {
+                b.SaidAt = now;
+                news.ToAll(new News { Passing = Entering(b.Mouth) });
+            }
         }
         foreach (var key in _askAgain.Where(p => p.Value < now - 10).Select(p => p.Key).ToList())
             _askAgain.Remove(key);
+    }
+
+    /// <summary>
+    /// The wormhole was shut down with a ship half in it. It isn't taken: it is still really there, and flies on where it is, its pilot's
+    /// own again. Until it is clear of the opening it goes on passing through what stands there, and the closing edge can cut it.
+    /// </summary>
+    private void Refuse(Boarder b)
+    {
+        b.NotTaken = true;
+        b.Dampers?.Release();
+        (b.Dampers, b.Drawn) = (null, null);
+        news.ToPlayers(b.Told, new News { Boarding = new BoardingNews(b.Mouth.Id, b.HalfLength, On: false) }); // (else their own game would go on showing them the tunnel)
+        if (b.Group.Alive && b.Mouth.Door.Depth(b.Group.Measure(b.Mouth.Door.Axis).Centre) + b.HalfLength > 0)
+            news.ToPlayers(b.Told, new News { Notice = new Notice("Wormhole", b.Mouth.Hole.Collapsed ? ShutdownText.NotThroughCollapsed : ShutdownText.NotThrough, Tone.Refused) });
+    }
+
+    /// <summary>One that isn't taken any more, until it is clear of the opening, or that has shut.</summary>
+    private void LookAfter(Boarder b, double now)
+    {
+        if (b.Group.Alive && b.Mouth.Cycle.PhaseAt(b.Mouth.Age(now)) != MouthPhase.Closed)
+        {
+            Vector3D middle = b.Group.Measure(b.Mouth.Door.Axis).Centre;
+            double depth = b.Mouth.Door.Depth(middle);
+            if (Math.Abs(depth) < b.HalfLength + 2 && Off(b.Mouth, middle) < b.Mouth.Cycle.Radius * 1.5)
+            {
+                LetThrough(b, now, depth);
+                return;
+            }
+        }
+        Remove(b);
     }
 
     /// <summary>For a moment longer it touches nothing there is, whatever stands behind the opening: it goes right through it.</summary>
@@ -177,7 +237,7 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
     {
         if (!b.Group.Alive)
             return;
-        if (depth < b.HalfLength && now - b.LookedAt > 0.5 && b.Group.Grids.Any())
+        if (!b.NotTaken && depth < b.HalfLength && now - b.LookedAt > 0.5 && b.Group.Grids.Any())
         {
             bool first = b.LookedAt == 0;
             b.LookedAt = now;
@@ -243,6 +303,12 @@ internal sealed class Boarding(Session session, Func<WormholeConfig> config, Ser
     {
         Remove(b);
         b.Dampers?.Release();
+        if (b.NotTaken)
+        {
+            // Nobody is taken in any more: both halves stay where they are.
+            news.ToPlayers(b.Told, new News { Notice = new Notice("Wormhole", "The wormhole has shut on the ship.", Tone.Refused) });
+            return;
+        }
         Doorway door = b.Mouth.Door;
         double reach = 2 * b.HalfLength + Doorway.Deep(b.Mouth.Cycle.Radius) + 50;
         (double Depth, double Off, double Size) Seen(Entity e)

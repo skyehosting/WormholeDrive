@@ -1,0 +1,831 @@
+{
+  "Block": "WormholeDrivePrototechIndustrial",
+  "Box": [
+    -4,
+    -4,
+    -9,
+    5,
+    5,
+    10
+  ],
+  "Cells": [
+    [
+      -4,
+      -4,
+      -9,
+      5,
+      5,
+      10
+    ]
+  ],
+  "Mass": 2957.531,
+  "MaxHealth": 2366.025,
+  "Price": [
+    "Vanilla\\Components\\Hi-Tech\\UltraResistantPlate\\Ultra-resistantPlateItem Base_Client_FloatingObjectItem.def x24",
+    "Vanilla\\Components\\Complex\\GravityCore\\GravityCoreItem Base_Client_FloatingObjectItem.def x32",
+    "Vanilla\\Components\\Hi-Tech\\Mainframe\\MainframeItem Base_Client_FloatingObjectItem.def x26",
+    "Vanilla\\Components\\Hi-Tech\\IonAccelerator\\IonAcceleratorItem Base_Client_FloatingObjectItem.def x24",
+    "Vanilla\\Components\\Hi-Tech\\AdvancedCompressor\\AdvancedCompressorItem Base_Client_FloatingObjectItem.def x12",
+    "Vanilla\\Components\\Complex\\Laser\\LaserItem Base_Client_FloatingObjectItem.def x24",
+    "Vanilla\\Components\\Refined\\Superconductor\\SuperconductorItem Base_Client_FloatingObjectItem.def x15",
+    "Vanilla\\Components\\Complex\\TitaniumBlades\\TitaniumBlades Base_Client_FloatingObjectItem.def x6",
+    "Vanilla\\Components\\Refined\\RadiationShielding\\RadiationShieldingItem Base_Client_FloatingObjectItem.def x10",
+    "Vanilla\\Components\\Refined\\EnrichedUranium\\EnrichedUraniumItem Base_Client_FloatingObjectItem.def x36",
+    "Vanilla\\Components\\Complex\\ReactorCore\\ReactorCoreItem Base_Client_FloatingObjectItem.def x16",
+    "Vanilla\\Components\\Hi-Tech\\UltraResistantPlate\\Ultra-resistantPlateItem Base_Client_FloatingObjectItem.def x12",
+    "Vanilla\\Components\\Refined\\Superconductor\\SuperconductorItem Base_Client_FloatingObjectItem.def x75"
+  ],
+  "Pcu": 100,
+  "WorksFrom": 0.72115386,
+  "Faces": {
+    "Backward": [
+      {
+        "Box": [
+          -4,
+          -4,
+          10,
+          0,
+          5,
+          10
+        ],
+        "Piece": "Fracture_03"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          10,
+          5,
+          5,
+          10
+        ],
+        "Piece": "Fracture_06"
+      }
+    ],
+    "Down": [
+      {
+        "Box": [
+          -4,
+          -4,
+          -9,
+          0,
+          -4,
+          -4
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -3,
+          0,
+          -4,
+          3
+        ],
+        "Piece": "Fracture_02"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          4,
+          0,
+          -4,
+          10
+        ],
+        "Piece": "Fracture_03"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          -9,
+          5,
+          -4,
+          -3
+        ],
+        "Piece": "Fracture_04"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          -2,
+          5,
+          -4,
+          3
+        ],
+        "Piece": "Fracture_05"
+      },
+      {
+        "Box": [
+          1,
+          -4,
+          4,
+          5,
+          -4,
+          10
+        ],
+        "Piece": "Fracture_06"
+      }
+    ],
+    "Forward": [
+      {
+        "Box": [
+          -4,
+          -4,
+          -9,
+          -4,
+          -4,
+          -9
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          -9,
+          -4,
+          5,
+          -9
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          -9,
+          5,
+          -4,
+          -9
+        ],
+        "Piece": "Fracture_04"
+      },
+      {
+        "Box": [
+          5,
+          5,
+          -9,
+          5,
+          5,
+          -9
+        ],
+        "Piece": "Fracture_04"
+      }
+    ],
+    "Left": [
+      {
+        "Box": [
+          -4,
+          -3,
+          -7,
+          -4,
+          4,
+          -4
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -9,
+          -4,
+          -4,
+          -4
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          -9,
+          -4,
+          5,
+          -4
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          -3,
+          -4,
+          5,
+          3
+        ],
+        "Piece": "Fracture_02"
+      },
+      {
+        "Box": [
+          -4,
+          -4,
+          4,
+          -4,
+          5,
+          10
+        ],
+        "Piece": "Fracture_03"
+      },
+      {
+        "Box": [
+          -4,
+          -3,
+          -9,
+          -4,
+          4,
+          -8
+        ],
+        "Piece": "Fracture_07"
+      }
+    ],
+    "Right": [
+      {
+        "Box": [
+          5,
+          -4,
+          -9,
+          5,
+          5,
+          -3
+        ],
+        "Piece": "Fracture_04"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          -2,
+          5,
+          5,
+          3
+        ],
+        "Piece": "Fracture_05"
+      },
+      {
+        "Box": [
+          5,
+          -4,
+          4,
+          5,
+          5,
+          10
+        ],
+        "Piece": "Fracture_06"
+      }
+    ],
+    "Up": [
+      {
+        "Box": [
+          -4,
+          5,
+          -9,
+          0,
+          5,
+          -4
+        ],
+        "Piece": "Fracture_01"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          -3,
+          0,
+          5,
+          3
+        ],
+        "Piece": "Fracture_02"
+      },
+      {
+        "Box": [
+          -4,
+          5,
+          4,
+          0,
+          5,
+          10
+        ],
+        "Piece": "Fracture_03"
+      },
+      {
+        "Box": [
+          1,
+          5,
+          -9,
+          5,
+          5,
+          -3
+        ],
+        "Piece": "Fracture_04"
+      },
+      {
+        "Box": [
+          1,
+          5,
+          -2,
+          5,
+          5,
+          3
+        ],
+        "Piece": "Fracture_05"
+      },
+      {
+        "Box": [
+          1,
+          5,
+          4,
+          5,
+          5,
+          10
+        ],
+        "Piece": "Fracture_06"
+      }
+    ]
+  },
+  "Pieces": [
+    {
+      "Name": "Fracture_01",
+      "Critical": false,
+      "Health": 291.25,
+      "Middle": [
+        -0.5,
+        0.125,
+        -1.6
+      ]
+    },
+    {
+      "Name": "Fracture_02",
+      "Critical": false,
+      "Health": 357.02,
+      "Middle": [
+        -0.5,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "Name": "Fracture_03",
+      "Critical": false,
+      "Health": 291.25,
+      "Middle": [
+        -0.5,
+        0.125,
+        1.85
+      ]
+    },
+    {
+      "Name": "Fracture_04",
+      "Critical": false,
+      "Health": 291.2349,
+      "Middle": [
+        0.75,
+        0.125,
+        -1.6
+      ]
+    },
+    {
+      "Name": "Fracture_05",
+      "Critical": false,
+      "Health": 357.02,
+      "Middle": [
+        0.75,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "Name": "Fracture_06",
+      "Critical": false,
+      "Health": 291.25,
+      "Middle": [
+        0.75,
+        0.125,
+        1.85
+      ]
+    },
+    {
+      "Name": "Fracture_07",
+      "Critical": true,
+      "Health": 126.22,
+      "Middle": [
+        -0.095,
+        0.125,
+        -2.17
+      ]
+    },
+    {
+      "Name": "Fracture_08",
+      "Critical": false,
+      "Health": 123.7,
+      "Middle": [
+        0.125,
+        0.125,
+        2.42
+      ]
+    },
+    {
+      "Name": "Fracture_09",
+      "Critical": false,
+      "Health": 103.52,
+      "Middle": [
+        -0.405,
+        0.655,
+        0.125
+      ]
+    },
+    {
+      "Name": "Fracture_10",
+      "Critical": false,
+      "Health": 103.52,
+      "Middle": [
+        0.655,
+        0.655,
+        0.125
+      ]
+    },
+    {
+      "Name": "Fracture_11",
+      "Critical": false,
+      "Health": 28.89,
+      "Middle": [
+        -0.095,
+        0.125,
+        -2.15
+      ]
+    },
+    {
+      "Name": "Fracture_12",
+      "Critical": false,
+      "Health": 1.15,
+      "Middle": [
+        1,
+        -0.71,
+        -2.14
+      ]
+    }
+  ],
+  "PieceLinks": [
+    "Fracture_01 - Fracture_02",
+    "Fracture_01 - Fracture_04",
+    "Fracture_01 - Fracture_05",
+    "Fracture_01 - Fracture_07",
+    "Fracture_01 - Fracture_09",
+    "Fracture_01 - Fracture_11",
+    "Fracture_02 - Fracture_03",
+    "Fracture_02 - Fracture_04",
+    "Fracture_02 - Fracture_05",
+    "Fracture_02 - Fracture_06",
+    "Fracture_02 - Fracture_09",
+    "Fracture_03 - Fracture_05",
+    "Fracture_03 - Fracture_06",
+    "Fracture_03 - Fracture_08",
+    "Fracture_03 - Fracture_09",
+    "Fracture_04 - Fracture_05",
+    "Fracture_04 - Fracture_07",
+    "Fracture_04 - Fracture_10",
+    "Fracture_04 - Fracture_11",
+    "Fracture_04 - Fracture_12",
+    "Fracture_05 - Fracture_06",
+    "Fracture_05 - Fracture_10",
+    "Fracture_06 - Fracture_08",
+    "Fracture_06 - Fracture_10",
+    "Fracture_07 - Fracture_11",
+    "Fracture_07 - Fracture_12",
+    "Fracture_11 - Fracture_12"
+  ],
+  "Places": [
+    {
+      "Name": "ConstructionParticles",
+      "Type": "Vanilla\\System\\DummyTypes\\ConstructionStagesParticles.def",
+      "At": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "ConveyorBack01",
+      "Type": "Vanilla\\System\\DummyTypes\\UseConveyor.def",
+      "At": [
+        0.125,
+        0.125,
+        2.605
+      ],
+      "Turn": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "Piece": "Fracture_08"
+    },
+    {
+      "Name": "DoorLeft",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DoorLeft_DummyType.def",
+      "At": [
+        -0.767,
+        1.083,
+        -0.675
+      ],
+      "Turn": [
+        0.383,
+        0.924,
+        0,
+        0
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "DoorRight",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DoorRight_DummyType.def",
+      "At": [
+        1.017,
+        1.083,
+        -0.675
+      ],
+      "Turn": [
+        0.924,
+        0.383,
+        0,
+        0
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "DrumLeft",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DrumLeft_DummyType.def",
+      "At": [
+        -0.405,
+        0.655,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "DrumRight",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DrumRight_DummyType.def",
+      "At": [
+        0.655,
+        0.655,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "ExplosionCentre",
+      "Type": "Vanilla\\System\\DummyTypes\\ExplosionCentre_DummyType.def",
+      "At": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "EyeRing",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_EyeRing_DummyType.def",
+      "At": [
+        -0.095,
+        0.125,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "Fan",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_Fan_DummyType.def",
+      "At": [
+        1,
+        -0.71,
+        -2.127
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "FlankLeft",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_FlankLeft_DummyType.def",
+      "At": [
+        -0.965,
+        -0.448,
+        -0.675
+      ],
+      "Turn": [
+        -0.169,
+        0.686,
+        0.686,
+        -0.169
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "FlankRight",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_FlankRight_DummyType.def",
+      "At": [
+        1.215,
+        -0.448,
+        -0.675
+      ],
+      "Turn": [
+        0.686,
+        -0.169,
+        0.169,
+        -0.686
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "GateLeft",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_GateLeft_DummyType.def",
+      "At": [
+        -0.767,
+        1.083,
+        0.925
+      ],
+      "Turn": [
+        0,
+        0,
+        0.924,
+        0.383
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "GateRight",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_GateRight_DummyType.def",
+      "At": [
+        1.017,
+        1.083,
+        0.925
+      ],
+      "Turn": [
+        0,
+        0,
+        0.383,
+        0.924
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "Particles",
+      "Type": "Vanilla\\System\\DummyTypes\\ParticleEffects.def",
+      "At": [
+        0.125,
+        0.125,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "Terminal_01",
+      "Type": "Vanilla\\System\\DummyTypes\\UseTerminal.def",
+      "At": [
+        1,
+        0.96,
+        -2.33
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "Terminal_02",
+      "Type": "Vanilla\\System\\DummyTypes\\UseTerminal.def",
+      "At": [
+        -1.08,
+        0.105,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "Terminal_03",
+      "Type": "Vanilla\\System\\DummyTypes\\UseTerminal.def",
+      "At": [
+        1.33,
+        0.105,
+        0.125
+      ],
+      "Turn": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "WingLeft",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_WingLeft_DummyType.def",
+      "At": [
+        -0.965,
+        -0.448,
+        0.925
+      ],
+      "Turn": [
+        -0.169,
+        0.686,
+        0.686,
+        -0.169
+      ],
+      "Piece": null
+    },
+    {
+      "Name": "WingRight",
+      "Type": "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_WingRight_DummyType.def",
+      "At": [
+        1.215,
+        -0.448,
+        0.925
+      ],
+      "Turn": [
+        0.686,
+        -0.169,
+        0.169,
+        -0.686
+      ],
+      "Piece": null
+    }
+  ],
+  "MovingParts": [
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DoorLeft_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DoorLeft.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DoorRight_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DoorRight.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DrumLeft_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DrumLeft.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DrumRight_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_DrumRight.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_EyeRing_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_EyeRing.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_Fan_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_Fan.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_FlankLeft_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_FlankLeft.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_FlankRight_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_FlankRight.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_GateLeft_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_GateLeft.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_GateRight_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_GateRight.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_WingLeft_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_WingLeft.def",
+    "WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_WingRight_DummyType.def = WormholeDrive\\Blocks\\WormholeDrive\\WormholeDrivePrototechIndustrial_WingRight.def"
+  ],
+  "BuildStages": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.5333,
+    0.7667,
+    1
+  ]
+}

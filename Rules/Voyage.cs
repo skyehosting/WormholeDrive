@@ -17,14 +17,14 @@ public sealed class Voyage
     /// <summary>This close to the exit there is nothing to gain by leaving, and pilots reach for the throttle.</summary>
     public const double NearlyThere = 3;
 
-    public JumpPath Path { get; }
+    public WayRound Path { get; }
     public double StartedAt { get; }
     public double Seconds { get; }
 
     /// <param name="startedAt">Server clock, seconds.</param>
     /// <param name="graceSeconds">Pilot input is ignored for this long after entering, so flying in doesn't count as steering out.</param>
     /// <param name="inputHoldSeconds">Input must last this long to count, so a bumped key doesn't end a trip.</param>
-    public Voyage(JumpPath path, double startedAt, double metresPerSecond, double minimumSeconds, double graceSeconds, double inputHoldSeconds)
+    public Voyage(WayRound path, double startedAt, double metresPerSecond, double minimumSeconds, double graceSeconds, double inputHoldSeconds)
     {
         if (!(metresPerSecond > 0))
             throw new ArgumentOutOfRangeException(nameof(metresPerSecond));
@@ -39,6 +39,8 @@ public sealed class Voyage
     public double Remaining(double now) => Math.Max(0, Seconds - (now - StartedAt));
     public double MetresTravelled(double now) => Path.Distance * Progress(now);
     public Vector3D PositionAt(double now) => Path.At(MetresTravelled(now));
+    /// <summary>Which way it goes there: round a planet not the way it set out.</summary>
+    public Vector3D DirectionAt(double now) => Path.DirectionAt(MetresTravelled(now));
     public bool InGrace(double now) => now - StartedAt < _graceSeconds;
 
     /// <summary>

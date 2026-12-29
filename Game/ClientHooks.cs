@@ -10,6 +10,10 @@ internal static class ClientHooks
     public static object? Details(object locator, object? about) =>
         about is Drive.WormholeDriveDetailModel && locator is Keen.Game2.Client.UI.TerminalScreen.ControlPanel.BlockDetails.BlockStatusViewLocator ? Client.DriveStatusView.Create(about) : null;
 
+    /// <summary>Our own row in the middle of a drive's panel, where one of the game's would stand. Null: the game's stands.</summary>
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    public static object? Row(object? row) => Client.PlacesRow.Create(row) ?? Client.DriveButtonsRow.Create(row);
+
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     public static void Frame(object camera) => Client.WormholeClient.Frame((Keen.Game2.Client.GameSystems.CameraSystems.CameraComponent)camera);
 
@@ -37,6 +41,9 @@ internal static class ClientHooks
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     public static bool FlownThrough(Keen.VRage.DCS.Accessors.DEntity who) => Client.WhoPasses.FlownThrough.Contains(who);
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    public static void FrameEnds() => Client.DrawnPlaces.FrameEnds();
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     public static void Unload(Session session) => Client.WormholeClient.Unload(session);

@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 
 namespace WormholeDrive.Rules;
 
-/// <summary>Reads a settings file a person has edited: one value that makes no sense costs that setting only, not the whole file.</summary>
+/// <summary>Reads a settings file a person has edited: one value that makes no sense costs that setting only, not the whole file, and in a section not the rest of it.</summary>
 public static class LenientJson
 {
     /// <param name="wrong">What was left out, in words for whoever wrote it.</param>
@@ -22,21 +22,34 @@ public static class LenientJson
             {
                 return settings.Deserialize<T>(format) ?? new T();
             }
-            catch (JsonException ex) when (Culprit(settings, ex.Path) is { } name)
+            catch (JsonException ex) when (Culprit(settings, ex.Path) is { } wrongOne)
             {
-                string value = settings[name]?.ToJsonString() ?? "null";
-                left.Add($"\"{name}\": {(value.Length > 60 ? value[..60] + "..." : value)} is not what that setting takes, so it is at its default");
-                settings.Remove(name);
+                (JsonObject of, string name, string? section) = wrongOne;
+                string value = of[name]?.ToJsonString() ?? "null";
+                left.Add($"\"{name}\": {(value.Length > 60 ? value[..60] + "..." : value)}{(section == null ? "" : $" in \"{section}\"")} is not what that setting takes, so it is at its default");
+                of.Remove(name);
             }
         }
     }
 
-    /// <summary>The setting an error is about: the first name in its path ($.ShipMaxKm, $.Recipes.Large.Needed).</summary>
-    private static string? Culprit(JsonObject settings, string? path)
+    /// <summary>The setting an error is about: the first name in its path ($.CruiseSpeed), or the one after it where that is a section ($.IndustrialDrive.ChargeMW).
+    /// What stands deeper belongs together: a drive's recipe counts as it is written, or not at all ($.Recipes.Large.Needed).</summary>
+    private static (JsonObject Of, string Name, string? Section)? Culprit(JsonObject settings, string? path)
     {
-        if (path == null || !path.StartsWith('$'))
+        if (path is not ['$', .. string rest] || Next(settings, ref rest) is not { } first)
             return null;
-        return settings.Select(p => p.Key).Where(k => path.StartsWith("$." + k, StringComparison.Ordinal) || path.StartsWith($"$['{k}']", StringComparison.Ordinal)).MaxBy(k => k.Length);
+        return settings[first] is JsonObject section && Next(section, ref rest) is { } inside ? (section, inside, first) : (settings, first, null);
+    }
+
+    /// <summary>The name a path goes on with, taken off its front. Null if it doesn't go on with one of these.</summary>
+    private static string? Next(JsonObject names, ref string path)
+    {
+        string left = path;
+        var found = names.SelectMany(p => new[] { (p.Key, Step: "." + p.Key), (p.Key, Step: $"['{p.Key}']") }).Where(p => left.StartsWith(p.Step, StringComparison.OrdinalIgnoreCase))
+            .Where(p => left.Length == p.Step.Length || left[p.Step.Length] is '.' or '[').Select(p => ((string Key, string Step)?)p).FirstOrDefault();
+        if (found is { } step)
+            path = left[step.Step.Length..];
+        return found?.Key;
     }
 
     /// <summary>In words for a person: where the file stops making sense.</summary>

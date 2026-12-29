@@ -18,7 +18,7 @@ namespace WormholeDrive.Game.Client;
 /// aren't in there. A station never goes through anything: it is left to the rock's rules (<see cref="Rocks"/>, <see cref="RockProbe"/>).
 /// Another ship, or someone else, goes through only if they really fly through the opening (<see cref="Passer"/>).
 /// </summary>
-internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen)
+internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen, DrawnPlaces places)
 {
     private const double Deepest = 8, Widest = 1.2; // radii, as the shroud's box (FieldMesh.Shroud)
 
@@ -47,8 +47,8 @@ internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen)
 
     /// <summary>All that was met at each mouth since the passing began.</summary>
     private readonly Dictionary<long, Dictionary<Entity, Met>> _met = new();
-    /// <summary>Who goes through each mouth, as of this frame.</summary>
-    private readonly Dictionary<long, HashSet<Entity>> _through = new();
+    /// <summary>Who goes through each mouth, as of this frame, and who of them are in there by now, with some of them at least.</summary>
+    private readonly Dictionary<long, HashSet<Entity>> _through = new(), _within = new();
     /// <summary>The way it was looked at, at each mouth: it goes in from the front or from behind, and what stands beyond is another each time.</summary>
     private readonly Dictionary<long, Vector3D> _ways = new();
 
@@ -57,8 +57,8 @@ internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen)
     /// <summary>Who merely stands behind the opening that the player's own ship goes through: it flies right through them, and the view from outside it is not to stop at them.</summary>
     public static IReadOnlySet<DEntity> FlownThrough { get; private set; } = new HashSet<DEntity>();
 
-    /// <summary>The player's own ship and all that is joined to it, and the player: never taken for someone who only stands about.
-    /// What of it has gone in is the shroud's to hide, bit by bit; it is never gone as a whole.</summary>
+    /// <summary>The player's own ship and all that is joined to it, and the player: where it is they who go through, never taken for someone
+    /// who only stands about. What of it has gone in is the shroud's to hide, bit by bit; it is never gone as a whole.</summary>
     public IReadOnlySet<Entity> Own { get; set; } = new HashSet<Entity>();
 
     /// <summary>How far into the mouth last asked about the player's own ship reaches, stern and bow, in metres; null if it isn't near. For the log.</summary>
@@ -69,20 +69,26 @@ internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen)
 
     /// <param name="way">From the opening to where the ship is hidden.</param>
     /// <param name="enters">It goes in here. (At an exit the ship itself is suddenly there, behind the opening.)</param>
-    /// <returns>How deep and how wide the hidden room has to be, in radii; nothing of it while nobody is in there.</returns>
-    public (double Deep, double Wide) Room(long mouth, Vector3D centre, Vector3D way, double radius, bool enters, Vector3D eye, bool aboard, double now)
+    /// <returns>
+    /// How deep and how wide the hidden room has to be, in radii; nothing of it while nobody is in there. And how far behind the opening
+    /// all there is belongs to them, for what the shroud can't cover: as far as anyone is looked for (the shroud ends sooner, and a long
+    /// ship doesn't stop there), but while anyone else is about there as well only as deep as they reach.
+    /// </returns>
+    public (double Deep, double Wide, double Theirs) Room(long mouth, Vector3D centre, Vector3D way, double radius, bool enters, Vector3D eye, bool aboard, double now)
     {
         bool begins = !_met.TryGetValue(mouth, out Dictionary<Entity, Met>? met) || _ways.TryGetValue(mouth, out Vector3D was) && Vector3D.Dot(was, way) < 0;
         _ways[mouth] = way;
         if (begins)
             _met[mouth] = met = new Dictionary<Entity, Met>();
-        HashSet<Entity> through = _through[mouth] = new HashSet<Entity>();
-        double deep = 0, wide = 0;
+        HashSet<Entity> through = _through[mouth] = new HashSet<Entity>(), within = _within[mouth] = new HashSet<Entity>();
+        var behind = new List<(Entity Who, bool Goes, bool Own, double Low, double High, double Side, Vector3D Middle)>();
+        double deep = 0, wide = 0, about = Math.Sqrt(144 * radius * radius + 1e6);
         OwnReach = null;
         // (Ships before people: those who sit in a ship go through with it.)
         foreach (Entity e in session.GetEntitiesOfType<CubeGridComponent>().Concat(session.GetEntitiesOfType<CharacterComponent>()))
         {
-            if (e.Gone() || !e.Data.TryGet<WorldTransform>(out WorldTransform at) || (at.Position - centre).LengthSquared() > 144 * radius * radius + 1e6)
+            // (All of this by where they are seen: one that the server has taken out of here may be drawn flying on.)
+            if (e.Gone() || !places.Of(e, out WorldTransform at) || (at.Position - centre).Length() > about)
                 continue;
             bool own = Own.Contains(e);
             (double low, double high, double side, Vector3D middle) = Span(e, at, centre, way);
@@ -97,33 +103,54 @@ internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen)
                 OwnReach = OwnReach is { } r ? (Math.Min(r.Stern, low), Math.Max(r.Bow, high)) : (low, high);
             double along = Vector3D.Dot(middle - centre, way);
             if (!met!.TryGetValue(e, out Met? seen))
-                met[e] = seen = new Met(!own && low > 0 && (begins || enters), along, now);
+                met[e] = seen = new Met(low > 0 && (begins || enters), along, now);
             double? speed = Speed(seen, e, way, enters, along, now);
             if (speed >= Passer.Moving)
                 seen.Moved = true;
-            PassRole role = Passer.Of(false, own, Carrier(e) is { } carrier && through.Contains(carrier), seen.BehindAtFirst && !own, speed, seen.Moved);
+            PassRole role = places.Moves(e) ? PassRole.Through : Passer.Of(false, own, aboard, Carrier(e) is { } carrier && through.Contains(carrier), seen.BehindAtFirst, speed, seen.Moved);
+            if (high > 0.5)
+                behind.Add((e, role == PassRole.Through && side < 1.6 * radius, own, low, high, side, middle));
             if (role == PassRole.Stands)
             {
                 if (aboard)
                     _flownThrough.Add(e.DEntity);
-                if (Behind.SeenThrough(eye - centre, middle - centre, way, radius, aboard))
+                if (!own && Behind.SeenThrough(eye - centre, middle - centre, way, radius, aboard))
                     unseen.Hide(e);
                 continue;
             }
             through.Add(e);
-            if (high <= 0.5 || side >= 1.6 * radius)
-                continue;
-            // All of it is in there: nobody outside sees it at all, from either side, but through the opening. (While part of it is
-            // still, or already, out, the shroud hides the rest.)
-            if (!aboard && !own && low > 0 && high < Deepest * radius && !Behind.SeenThrough(eye - centre, middle - centre, way, 1.2 * radius + (high - low) / 2, false))
-                unseen.Hide(e);
-            (deep, wide) = (Math.Max(deep, high / radius), Math.Max(wide, side / radius));
         }
-        return (Math.Min(Deepest, deep + (deep > 0 ? 0.06 : 0)), Math.Min(Widest, wide + 0.04));
+        // From the opening on: a ship is never further in than the shroud reaches, but what is joined to the far end of a long one is, and
+        // so are those who sit there. (Whoever flies about by themselves that far off isn't in there, whichever way they came.)
+        bool others = false;
+        foreach (var it in behind.OrderBy(i => i.Low))
+        {
+            bool flies = places.Moves(it.Who); // (one that flies on may be further in than the shroud reaches)
+            if (!it.Goes || it.Low >= Math.Max(Deepest, deep + 1) * radius && !flies)
+            {
+                // (Not for one who is only off to the side. No corner of a box is further from its middle than the root says.)
+                double off = (it.Middle - centre - way * Vector3D.Dot(it.Middle - centre, way)).Length();
+                others |= off - Math.Sqrt(Math.Max(0, it.Side * it.Side - off * off)) < Widest * radius;
+                continue;
+            }
+            within.Add(it.Who);
+            // All of it is in there: nobody outside sees it at all, from either side, but through the opening. (While part of it is
+            // still, or already, out, the shroud hides the rest. And one that flies on is never seen past the opening's edge from before it.)
+            if ((!aboard || flies && Vector3D.Dot(eye - centre, way) < 0) && !it.Own && it.Low > 0 && !Behind.SeenThrough(eye - centre, it.Middle - centre, way, 1.2 * radius + (it.High - it.Low) / 2, false))
+                unseen.Hide(it.Who);
+            (deep, wide) = (Math.Max(deep, it.High / radius), Math.Max(wide, it.Side / radius));
+        }
+        deep += deep > 0 ? 0.06 : 0;
+        return (Math.Min(Deepest, deep), Math.Min(Widest, wide + 0.04), others ? deep : about / radius);
     }
 
     /// <summary>Who goes through a mouth this frame: all that was met there but what merely stands behind it. After <see cref="Room"/> for it.</summary>
-    public IEnumerable<Entity> Passers(long mouth) => _through.TryGetValue(mouth, out HashSet<Entity>? through) ? through.Where(e => !e.Gone()) : [];
+    public IEnumerable<Entity> Passers(long mouth) => Of(_through, mouth);
+
+    /// <summary>Those of them who are in there by now, with some of them at least. The others may still be a kilometre off.</summary>
+    public IEnumerable<Entity> Within(long mouth) => Of(_within, mouth);
+
+    private static IEnumerable<Entity> Of(Dictionary<long, HashSet<Entity>> all, long mouth) => all.TryGetValue(mouth, out HashSet<Entity>? them) ? them.Where(e => !e.Gone()) : [];
 
     /// <summary>Once a frame, after every mouth: forgets mouths nobody passes any more.</summary>
     public void Settle(Func<long, bool> passing)
@@ -134,7 +161,10 @@ internal sealed class WhoPasses(Session session, Solids solids, Unseen unseen)
             _ways.Remove(id);
         }
         foreach (long id in _through.Keys.Where(id => !passing(id)).ToList())
+        {
             _through.Remove(id);
+            _within.Remove(id);
+        }
         if (_flownThrough.Count + FlownThrough.Count > 0)
             FlownThrough = _flownThrough.ToHashSet();
         _flownThrough.Clear();

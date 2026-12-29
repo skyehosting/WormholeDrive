@@ -1,0 +1,25 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockGroupDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "4edfbcb2-f1ff-5588-866a-0cc6ba5c7e35",
+    "Name": "WormholeStation",
+    "Order": 0,
+    "Subcategories": [
+      {
+        "Key": "074088d6-aba1-540d-b9d1-9604ac37ab49",
+        "Value": "846e15ed-ed42-4761-a810-6dafb4dc696a"
+      }
+    ],
+    "BlockKinds": [
+      {
+        "Key": "16951508-ed5f-5415-ae23-462114165bed",
+        "Value": "49932414-2122-5a6b-89a7-1e2ccc30689d"
+      }
+    ]
+  }
+}

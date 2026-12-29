@@ -28,15 +28,20 @@ internal sealed class Dampeners
     public List<HeldOff> HeldNow() => _released ? [] : _on.Where(g => !g.Gone() && g.Data.TryGet<WorldTransform>(out _))
         .Select(g => new HeldOff(Name(g), g.Data.GetWorldTransform().Position)).ToList();
 
+    /// <summary>Whether it holds those of this grid off.</summary>
+    public bool Holds(Entity grid) => !_released && _on.Contains(grid);
+
     public static Dampeners Log(Travellers group) => new(group.Grids.Where(g => g.Data.Has<DampeningData>()).ToList());
 
     public static Dampeners LogStranded(Travellers group, IReadOnlyCollection<string> names) => new(group.Grids.Where(g => names.Contains(Name(g))).ToList());
 
-    /// <summary>Takes over what another has held of the same ship, so it all comes back on together.</summary>
-    public void Join(Dampeners other)
+    /// <summary>Takes over what another has held of the same ship, so it all comes back on together. What has left the ship since has its own back at once.</summary>
+    public void Join(Dampeners other, Travellers group)
     {
-        _on.AddRange(other._on.Except(_on).ToList());
+        List<Entity> left = other._on.Except(group.Grids).ToList();
+        _on.AddRange(other._on.Except(_on).Except(left).ToList());
         other._released = true;
+        new Dampeners(left).Release();
     }
 
     /// <summary>Off, whoever switches them on meanwhile.</summary>

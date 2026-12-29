@@ -51,6 +51,11 @@ vec3 MadeUpStars(vec3 d);
 // The game's sky at the demo's exposure (how bright it is in the game is a guess).
 vec3 Exposed(vec3 k){ k*=.16; float m=max(k.r,max(k.g,k.b)); return k/(1.+m*.9); }
 float3 SkyAlong(float3 dir, float lod){ return skyOn>.5?Exposed(textureLod(skyTex,dir,lod).rgb):MadeUpStars(dir); }
+// The game's skybox itself, as bright as the game draws it, sampled as finely as dx, dy say (WormholePixel.hlsl FarSkyLight: Citizen's walls).
+float3 FarSkyLight(float3 way, float3 dx, float3 dy){ return skyOn>.5?textureGrad(skyTex,way,dx,dy).rgb:MadeUpStars(way); }
+#define static
+#define ddx dFdx
+#define ddy dFdy
 /*FIELD*/
 // The sky: the game's own (Starfield, as loadSky read it), or made-up stars until it is in or if it can't be.
 vec3 Stars(vec3 d){ return skyOn>.5?Exposed(texture(skyTex,d).rgb):MadeUpStars(d); }
@@ -64,7 +69,7 @@ void Over(inout vec3 back, vec4 front){ back = back*(1.-front.w)+front.xyz; }
 void main(){
   vec2 px=(gl_FragCoord.xy-.5*size)/(.5*size.y); vec3 ray=normalize(view*vec3(px*tan(fov*.5),1.));
   WormholeLook look; look.rimTint=vec3(.10,.42,1.); look.deepTint=vec3(.20,.13,.42); look.lightTint=vec3(1.,.74,.66);
-  look.time=time; look.burst=0.; look.stage=stage; look.seed=seed; look.arcDir=arcDir; look.arcLife=arcLife; look.way=way; look.bend=1.; look.wakeAt=wakeAt; look.wakeAge=wakeAge; look.eyeOut=eyeOut; look.tunnelZ=tunnelZ; look.path=path; look.cells=cells; look.routeSeed=routeSeed; look.flies=0.; look.clearAt=4.; look.cleared=cleared; look.farSky=1.; look.sees=vec2(-1e5,1e5); look.ride=scene>=1?1.:0.;   // (farSky: the far side's own sky is drawn behind the exit's hole, below, as the game does)
+  look.time=time; look.burst=0.; look.stage=stage; look.seed=seed; look.arcDir=arcDir; look.arcLife=arcLife; look.way=way; look.bend=1.; look.wakeAt=wakeAt; look.wakeAge=wakeAge; look.eyeOut=eyeOut; look.tunnelZ=tunnelZ; look.path=path; look.begins=0.; look.cells=cells; look.routeSeed=routeSeed; look.flies=0.; look.clearAt=4.; look.cleared=cleared; look.farSky=1.; look.sees=vec2(-1e5,1e5); look.ride=scene>=1?1.:0.;   // (farSky: the far side's own sky is drawn behind the exit's hole, below, as the game does)
   look.dither=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   vec3 c;
   if(scene>=1){   // (the ride is the same tunnel with no ends in sight)
@@ -126,6 +131,20 @@ const STRIKES=(()=>{ let a=0x9e3779b9; const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let 
     const len=.22+.25*rnd(); out.push({at:t,dir:Math.floor(rnd()*64),len}); until=t+len; }
   return out; })();
 function StrikeAt(t){ for(let i=STRIKES.length-1;i>=0;i--){const k=STRIKES[i]; if(k.at<=t){ return t<k.at+k.len?{dir:k.dir,life:(t-k.at)/k.len,i}:null; }} return null; }
+// How brightly a mouth lights what is round it at a stage, as Rules/MouthCycle.cs has it (Shine, Flare, Dark), and what a bolt adds (MouthView.Show).
+const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}, bump=(x,at,w,h)=>h*Math.max(0,1-Math.abs(x-at)/w);
+const Flare=s=>Math.min(1.2,(s<.38?.3*s/.38:0)+bump(s,.39,.05,1)+bump(s,1,.06,.35)+bump(s,1.975,.03,1.2)), Dark=s=>s<1?1-ss(.43,.72,s):0;
+const Shine=(s,bolt)=>(1+3*(Flare(s)+bolt))*(1-.5*Dark(s))*Math.pow(1-Math.max(0,Math.min(1,(s-2)/.32*3)),3);
+const Flash=b=>b?1.2*Math.exp(-b.life*7)+.6*Math.max(0,1-Math.abs(b.life-.38)/.07):0;
+// How far out its edge is torn open, where it is furthest (MouthCycle.Reach, for the mouth's own seed).
+function Reach(s,seed){
+  if(s<=.38||s>=2)return 0;
+  const opens=s<1, k=opens?(s-.38)/.62:s-1, lurch=(u,n)=>{const x=Math.max(0,Math.min(1,u))*n,w=Math.floor(x);return w>=n?1:(w+ss(.35,1,x-w))/n}; let most=0;
+  for(let i=0;i<32;i++){
+    const h=slot=>{const h=(Math.imul(seed*97+i*7+slot,747796405)+2891336453)>>>0,w=Math.imul((h>>>((h>>>28)+4))^h,277803737)>>>0;return((w>>>22^w)>>>0)/4294967296};
+    const from=!opens?.15+.45*h(5):i===seed%32?0:.03+.5*h(1), p=lurch((k-from)/Math.min(opens?.22+.3*h(2):.30+.3*h(6),.97-from),4+Math.floor(h(3)*4));
+    most=Math.max(most,opens?Math.max(.07*ss(0,.12,k),p*(1+.10*h(4)*Math.sin(p*Math.PI))):(1-p)*(1-ss(.90,.97,k))); }
+  return Math.min(1,most); }
 // Distant thunder while it holds open (the game rolls it at random every 8-22 s).
 const THUNDER=[[OPEN+1.6,'thunder1',.9],[OPEN+6.2,'thunder3',.7]];
 function Cycle(t){ if(t<OPEN)return t/OPEN; if(t<OPEN+HOLD)return 1; if(t<OPEN+HOLD+CLOSE+AFTER)return 1+(t-OPEN-HOLD)/CLOSE; return 2+AFTER/CLOSE; }
@@ -161,7 +180,7 @@ void main(){ vec3 w=shipPos+rot*(aPos*scale); vWorld=w; vModel=aPos; vNrm=rot*aN
 const SFS=`#version 300 es
 precision highp float; precision highp int; precision highp sampler2DShadow; precision highp sampler3D;
 in vec3 vWorld,vModel,vNrm,vShadow; in vec4 vCol;
-uniform sampler2D armor; uniform sampler2DShadow shadow; uniform sampler3D noise; uniform vec3 eye,sun,glow,rim,deep; uniform float openR,backR,time,way,cabin,nearIn,backZ,frontZ; uniform vec3 shipPos; uniform mat3 rot; uniform int depthOnly,tunnel,glassPass;
+uniform sampler2D armor; uniform sampler2DShadow shadow; uniform sampler3D noise; uniform vec3 eye,sun,glow,spark,rim,deep; uniform float openR,backR,time,way,cabin,nearIn,backZ,frontZ; uniform vec3 shipPos; uniform mat3 rot; uniform int depthOnly,tunnel,glassPass;
 out vec4 colour;
 void main(){
   if(depthOnly==1){ colour=vec4(0.); return; }
@@ -203,9 +222,10 @@ void main(){
   if(mat==1) within.rgb=vec3(2.6,2.5,2.3);
   if(mat==3) within.rgb=albedo*.25+vec3(.35,.62,1.)*1.6;
   if(mat==2) within=vec4(rim*(.12+.5*stream)*(.3+fres)+vec3(.9,.95,1.)*bolt*fres*.3,.12+.7*fres);
-  // The mouth's light on whatever faces it, inside and out, from the same place whichever side the eye is.
-  vec3 toM=vec3(0.,0.,tunnel==0?0.:frontZ<100.?frontZ:backZ)-vWorld; float dm=length(toM); float wl=max(dot(n,toM/max(dm,1e-3)),0.)/(1.+dm*dm*.9);
-  if(mat==0) within.rgb+=albedo*glow*wl*.45;
+  // The mouth's light on whatever faces it, inside and out, from the same place whichever side the eye is: the flood that comes through
+  // the opening, and the light in its middle, which falls off within metres (a unit is 120).
+  vec3 toM=vec3(0.,0.,tunnel==0?0.:frontZ<100.?frontZ:backZ)-vWorld; float dm=length(toM); vec3 wl=max(dot(n,toM/max(dm,1e-3)),0.)*(glow/(1.+dm*dm*.9)+spark/(1.+dm*dm*14400.));
+  if(mat==0) within.rgb+=albedo*wl*.45;
   // How much of this spot is out in the open: past the mouth's plane, or past either end of the tunnel.
   float outside=1.-smoothstep(0.,.2,tunnel==1?min(vWorld.z-backZ,frontZ-vWorld.z):wz);
   if(outside<=0.){ colour=within; return; }
@@ -218,7 +238,7 @@ void main(){
     float glint=pow(max(dot(reflect(-V,n),L),0.),300.)*lit*6.;
     colour=vec4(vec3(.015,.025,.035)+vec3(.10,.13,.18)*fres+vec3(1.,.96,.9)*glint,min(1.,.10+.65*fres+glint)); colour=mix(within,colour,outside); return; }
   float diff=max(dot(n,L),0.)*lit, spec=pow(max(dot(n,H),0.),48.)*.45*lit;
-  vec3 col=albedo*(vec3(1.,.95,.88)*1.45*diff+vec3(.03,.035,.05)+glow*wl*2.2)+spec*vec3(1.,.96,.9)*.6+cab;
+  vec3 col=albedo*(vec3(1.,.95,.88)*1.45*diff+vec3(.03,.035,.05)+wl*2.2)+spec*vec3(1.,.96,.9)*.6+cab;
   if(mat==1) col=vec3(2.6,2.5,2.3);
   if(mat==3) col=albedo*.25+vec3(.35,.62,1.)*1.6;
   if(inside>0.){
@@ -277,8 +297,12 @@ function drawShip(P,w,h){
   gl.uniform3fv(g('lr'),lr);gl.uniform3fv(g('lu'),lu);gl.uniform3fv(g('lf'),lf);gl.uniform3fv(g('lc'),sp);gl.uniform1f(g('lhalf'),lhalf);
   gl.uniform1f(g('tanHalf'),Math.tan(P.fov/2));gl.uniform1f(g('aspect'),w/h);gl.uniform1f(g('scale'),s);gl.uniform3fv(g('sun'),lf);gl.uniform1f(g('backZ'),P.backZ);gl.uniform1f(g('frontZ'),P.frontZ);
   gl.uniform1f(g('nearZ'),P.near??.02);gl.uniform1f(g('farZ'),P.far??120);gl.uniform1f(g('cabin'),P.cabin??0);gl.uniform1i(g('tunnel'),o.tunnel?1:0);gl.uniform1f(g('nearIn'),o.nearIn??0);
-  const open=stage<=1?Math.max(0,(stage-.62)/.38):Math.max(0,1-(stage-1)/.9), glowK=.6*open*(o.glow??1); const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}, hot=o.tunnel?0:stage<1?1-ss(.58,.98,stage):stage<=2?ss(1.08,1.7,stage):0;
-  gl.uniform3fv(g('glow'),[.10,.42,1.].map((c,i)=>{ const h=c+([1,.40,.10][i]-c)*hot, dk=o.tunnel||stage>=1?0:1-ss(.43,.72,stage); return (h+([.46,.01,.02][i]-h)*dk)*glowK*3; }));
+  const open=stage<=1?Math.max(0,(stage-.62)/.38):Math.max(0,1-(stage-1)/.9), hot=o.tunnel?0:stage<1?1-ss(.58,.98,stage):stage<=2?ss(1.08,1.7,stage):0;
+  // Its light on the ship, by the game's curve (1.8 while it stands open). As in the game the flood is as strong as the mouth is torn open and
+  // leaves the lightning out; the light in the middle (80 times as strong, right at it) flashes with every bolt, and none strikes while a ship's
+  // ripples run.
+  const lights=k=>[.10,.42,1.].map((c,i)=>{ const h=c+([1,.40,.10][i]-c)*hot; return (h+([.46,.01,.02][i]-h)*(o.tunnel?0:Dark(stage)))*1.8*(o.glow??1)*k/Shine(1,0); });
+  gl.uniform3fv(g('glow'),lights(Shine(stage,0)*Reach(stage,S.seed??22))); gl.uniform3fv(g('spark'),lights(80*Shine(stage,P.wake>=0&&P.wake<7?0:Flash(P.bolt))*(o.lit??1)));
   gl.uniform1f(g('openR'),.97*Math.min(1,open*1.05));
   gl.uniform1f(g('backR'),stage<.38?0:stage<=1?1.14*Math.min(1,(stage-.38)/.5):1.14*(1-Math.min(1,Math.max(0,(stage-1.05)/.92)))); gl.uniform1f(g('time'),P.time); gl.uniform1f(g('way'),P.way);
   gl.uniform3fv(g('rim'),[.10,.42,1.]); gl.uniform3fv(g('deep'),[.20,.13,.42]);
@@ -454,7 +478,8 @@ function journeyFrame(now,time){
     if(phase==='T'&&jt-tl.tIn<.2) e[2]=Math.max(e[2],P.backZ+hair); if(phase==='T'&&tl.tOut-jt<.2) e[2]=Math.min(e[2],P.frontZ-hair); return e; };
   P.fieldEye=kept(2e-3); eye=kept(1e-5);
   P.flash=flash; P.fov=(pose.seat?1.25:1.05)+.17*kick; P.eye=eye; P.b=b; P.cabin=pose.seat?1:0; P.near=pose.seat?.002:.02; P.far=pose.seat?60:120;
-  P.ship={pos:centre,rot,tunnel:phase==='T',stage:P.stage,glow:P.glow??1,nearIn:phase==='A'?1-ease(.3,3.4,-eye[2]):0};
+  P.ship={pos:centre,rot,tunnel:phase==='T',stage:P.stage,glow:P.glow??1,nearIn:phase==='A'?1-ease(.3,3.4,-eye[2]):0,
+    lit:phase==='T'?Math.max(0,1-(jt-tl.tIn)/.25):phase==='E'?Math.min(1,(jt-tl.tOut)/.25):1};   // (the light in the middle is out while the camera is inside)
   P.eyeOut=phase!=='T'?Math.abs(eye[2]):99; P.tunnelZ=phase==='A'?-tl.zIn:-tl.zOut;
   // What the tunnel holds (Rules/TunnelRoute.cs): a bridge, a fork, two bridges; none near the exit.
   P.path=phase==='P'?-1:phase==='A'?0:phase==='T'?(jt-tl.tIn)*6:(tl.tOut-tl.tIn)*6; P.cells=Math.floor(((tl.tOut-tl.tIn)*6-42)/30+.5); P.routeSeed=S.routeSeed??3;

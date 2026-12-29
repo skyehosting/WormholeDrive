@@ -20,4 +20,24 @@ internal static class SafeFile
                 File.Delete(next);
         }
     }
+
+    /// <summary>
+    /// Leaves what a file said beside it, before an update writes the file anew: as .old, or with the time in its name if there is one already,
+    /// which an older version put back would otherwise write over. If it can't be, the update goes on all the same: it keeps every value.
+    /// </summary>
+    /// <returns>The name it has there.</returns>
+    public static string KeepOld(string path, string text)
+    {
+        string old = path + ".old";
+        try
+        {
+            if (File.Exists(old) && File.ReadAllText(old) != text)
+                old = $"{path}.{DateTime.Now:yyyy-MM-dd-HHmmss}.old";
+            File.WriteAllText(old, text);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+        }
+        return Path.GetFileName(old);
+    }
 }

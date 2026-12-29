@@ -14,7 +14,7 @@ public enum PassRole
 /// <summary>
 /// Who of those about an opening goes through it while a ship passes, and who only stands there. The ship going through, all that is
 /// joined to it and everyone aboard go through; so does anyone else who flies through the opening the way the ship goes. Whatever is
-/// fixed never does, and whatever else is there merely stands by.
+/// fixed never does, and whatever else is there merely stands by: the player's own ship too, while only somebody else goes through.
 /// </summary>
 public static class Passer
 {
@@ -23,15 +23,16 @@ public static class Passer
 
     /// <param name="station">Fixed, or joined to something fixed.</param>
     /// <param name="own">The player's own ship, what is joined to it, or the player.</param>
+    /// <param name="aboard">This is an opening the player's own trip goes through.</param>
     /// <param name="carried">It sits, or is held, in something that goes through.</param>
     /// <param name="behindAtFirst">It was wholly behind the opening already when it was first seen there.</param>
     /// <param name="through">How fast it moves through the opening the way the ship goes, in m/s; null where that isn't known.</param>
     /// <param name="movedThrough">It has been seen flying through already, while this passing lasts.</param>
-    public static PassRole Of(bool station, bool own, bool carried, bool behindAtFirst, double? through, bool movedThrough)
+    public static PassRole Of(bool station, bool own, bool aboard, bool carried, bool behindAtFirst, double? through, bool movedThrough)
     {
         if (station)
             return PassRole.Station;
-        if (own || carried)
+        if (own && aboard || carried)
             return PassRole.Through;
         if (behindAtFirst)
             return PassRole.Stands;
