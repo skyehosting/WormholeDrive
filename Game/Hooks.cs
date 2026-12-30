@@ -210,6 +210,7 @@ internal static class Hooks
             f.Postfix("Keen.VRage.Physics.Havok.HavokSessionComponent", "CollectDataForTransformDrivenKinematicBodies", typeof(Hooks), nameof(AfterSteered));
             f.NeedProperty(typeof(SessionComponent), "Session");
             f.NeedField("Keen.VRage.Physics.Havok.BodyProxy", "World");
+            f.Need("the way to read and set where a body is", () => JumpPlacing.Possible);
         });
         // Off, a ship docked to another can sit metres away from it from a jump on, if word of the jump of one came some steps after that of the other.
         InOneStep = Feature.Define("Docked ships jump in one step (players)", f =>

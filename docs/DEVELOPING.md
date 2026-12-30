@@ -14,6 +14,10 @@ dotnet run -c Release --project tools\loadcheck -- "<Game2 folder>" "<full path>
 bash tools\package.sh                     (all of the above, into release\)
 ```
 
+The build itself runs no program and takes in no other build file: the plugin catalog builds the DLL from this source on a machine of its own
+and allows neither (it refused 0.14.0 for a check that ran PowerShell). What has to be checked goes into `tests\RulesTests` or `tools\package.sh`;
+`BuildTests.cs` holds both to that, and only the `Game` folder to the game's own code.
+
 ## After a game update
 
 The package check (`tools\patchcheck`) also says whether Keen changed what is *inside* the game's methods we hook or count on,

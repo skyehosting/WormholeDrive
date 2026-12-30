@@ -104,6 +104,8 @@ internal static class SectionPlaces
             float most = 0;
             foreach ((RelativeTransform inShip, TId id) in parts.Data)
             {
+                if (!valid(ref *its, id)) // (the game lists none like that; what isn't there must never be read)
+                    continue;
                 RelativeTransform place = root * inShip; // (the parent comes first here, unlike with a place in the world)
                 float far = Apart(localOf(ref *bodyOf(ref *its, id)), place);
                 most = Math.Max(most, far);

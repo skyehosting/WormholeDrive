@@ -12,7 +12,7 @@
     <!-- 13, not latest: the game's code generators fail on newer language versions. -->
     <LangVersion>13</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.14.0</Version>
+    <Version>0.14.1</Version>
     <!-- Never raise this one. The game writes it into every message, and only a plugin with the same number or a higher one can read
          the message: with it fixed, server and players hear each other whatever version each has. Game\PluginVersion.cs says the real one. -->
     <AssemblyVersion>0.8.0.0</AssemblyVersion>
@@ -54,7 +54,6 @@
   <Target Name="CheckGame2Dir" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Game2Dir)\Game2.Simulation.dll')">
     <Error Text="Space Engineers 2 not found at '$(Game2Dir)'. Copy Game2Dir.local.props.example to Game2Dir.local.props and put your Game2 folder in it." />
   </Target>
-  <Import Project="SE2Core\SE2Core.targets" />
   <!-- Where NuGet keeps its packages. A build that restores in the same go (msbuild -t:Restore;Build) doesn't know it yet: then it is where NuGet puts them. -->
   <PropertyGroup>
     <HarmonyFrom>$(NuGetPackageRoot)</HarmonyFrom>

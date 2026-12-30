@@ -31,6 +31,9 @@ internal static class JumpPlacing
     internal static readonly Func<SessionComponent, Session> WorldOf = AccessTools.MethodDelegate<Func<SessionComponent, Session>>(AccessTools.PropertyGetter(typeof(SessionComponent), "Session"));
     private static readonly Lazy<Bodies> Game = new(Bind);
 
+    /// <summary>Whether this build of the game has all that is needed. Says what is missing by its error.</summary>
+    public static bool Possible => Game.Value != null;
+
     /// <summary>Whether something is about to jump, asked right before the game steers or puts it to its next place.</summary>
     public static bool Jumps(SessionComponent physics, DEntity body, in WorldTransform next)
     {
@@ -53,8 +56,8 @@ internal static class JumpPlacing
     {
         FieldInfo world = typeof(TProxy).GetField("World") ?? throw new MissingFieldException("BodyProxy.World");
         Type body = typeof(DEntity), place = typeof(WorldTransform).MakeByRefType(), speed = typeof(RigidBodyData).MakeByRefType(), its = typeof(TWorld).MakePointerType();
-        var put = typeof(TWorld).GetMethod("SetBodyInfo", [its, body, place, speed])!.CreateDelegate<Put<TWorld>>();
-        var get = typeof(TWorld).GetMethod("GetBodyInfo", [its, body, place, speed])!.CreateDelegate<Get<TWorld>>();
+        var put = typeof(TWorld).GetMethod("SetBodyInfo", [its, body, place, speed])?.CreateDelegate<Put<TWorld>>() ?? throw new MissingMethodException("HknpWorld.SetBodyInfo");
+        var get = typeof(TWorld).GetMethod("GetBodyInfo", [its, body, place, speed])?.CreateDelegate<Get<TWorld>>() ?? throw new MissingMethodException("HknpWorld.GetBodyInfo");
         return new Bodies(it =>
         {
             if (World(it) is var where && where == null)
